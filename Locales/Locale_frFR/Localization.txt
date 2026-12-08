@@ -1042,6 +1042,7 @@ strings =
 	(key = "SPELL_CAST_FAILED_NO_FREE_PET_SLOT", string = "Vous ne pouvez pas garder plus de familiers.")
 	(key = "SPELL_CAST_FAILED_NOT_TAMABLE", string = "Cette créature ne peut pas être apprivoisée.")
 	(key = "SPELL_CAST_FAILED_TARGET_TOO_HIGH_LEVEL", string = "Votre cible est de niveau trop élevé.")
+	(key = "SPELL_CAST_FAILED_EQUIPPED_ITEM_REQUIREMENT", string = "Vous n'avez pas l'arme requise d'équipée.")
 	(key = "PET_RESULT_INVALID_NAME", string = "Ce nom de familier n'est pas valide.")
 	(key = "PET_RESULT_NAMING_NOT_ALLOWED", string = "Ce familier ne peut pas être renommé.")
 	(key = "PET_RESULT_DISABLED", string = "Les familiers sont actuellement indisponibles.")

@@ -954,6 +954,7 @@ strings =
 	(key = "SPELL_CAST_FAILED_NO_FREE_PET_SLOT", string = "Вы не можете держать больше питомцев.")
 	(key = "SPELL_CAST_FAILED_NOT_TAMABLE", string = "Это существо нельзя приручить.")
 	(key = "SPELL_CAST_FAILED_TARGET_TOO_HIGH_LEVEL", string = "Уровень цели слишком высок.")
+	(key = "SPELL_CAST_FAILED_EQUIPPED_ITEM_REQUIREMENT", string = "У вас не экипировано нужное оружие.")
 	(key = "PET_RESULT_INVALID_NAME", string = "Недопустимое имя питомца.")
 	(key = "PET_RESULT_NAMING_NOT_ALLOWED", string = "Этого питомца нельзя переименовать.")
 	(key = "PET_RESULT_DISABLED", string = "Питомцы сейчас недоступны.")
