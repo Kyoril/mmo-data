@@ -1,0 +1,27 @@
+{
+  "defaultTags": [
+    "towerforest"
+  ],
+  "groups": [
+    {
+      "name": "Forest",
+      "properties": [
+        {
+          "default": {
+            "type": "float",
+            "value": 0.5
+          },
+          "description": "Share of candidate points kept before spacing (0-1)",
+          "enumValues": [],
+          "max": 1.0,
+          "min": 0.0,
+          "name": "density",
+          "type": "float"
+        }
+      ]
+    }
+  ],
+  "name": "Tower Forest",
+  "shape": "closedLoop",
+  "version": 1
+}
