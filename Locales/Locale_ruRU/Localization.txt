@@ -194,6 +194,11 @@ strings =
 	(key = "CHANNELED", string = "Channeled")
 	(key = "CHANNELED_FORMAT", string = "Channeled over %s")
 	(key = "LEVEL_REQUIREMENT_FORMAT", string = "Requires level %d")
+	(key = "SPELL_REQUIRES_SPEAR", string = "Требуется: копьё")
+	(key = "SPELL_REQUIRES_TWO_HANDED_WEAPON", string = "Требуется: двуручное оружие")
+	(key = "SPELL_REQUIRES_DUAL_WIELD", string = "Требуется: одноручное оружие в каждой руке")
+	(key = "SPELL_REQUIRES_SHIELD", string = "Требуется: щит")
+	(key = "SPELL_REQUIRES_MATCHING_WEAPON", string = "Требуется: подходящее оружие")
 
 	(key = "MANA", string = "Mana")
 	(key = "GLIDE_SPEED", string = "% скорость планирования")

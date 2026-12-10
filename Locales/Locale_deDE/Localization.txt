@@ -207,6 +207,11 @@ strings =
 	(key = "ENERGY", string = "Energie")
 	(key = "SPELL_BOOK_PAGE_FORMAT", string = "Seite %d")
 	(key = "LEVEL_REQUIREMENT_FORMAT", string = "Benötigt Stufe %d")
+	(key = "SPELL_REQUIRES_SPEAR", string = "Benötigt: Speer")
+	(key = "SPELL_REQUIRES_TWO_HANDED_WEAPON", string = "Benötigt: Zweihandwaffe")
+	(key = "SPELL_REQUIRES_DUAL_WIELD", string = "Benötigt: Einhandwaffe in jeder Hand")
+	(key = "SPELL_REQUIRES_SHIELD", string = "Benötigt: Schild")
+	(key = "SPELL_REQUIRES_MATCHING_WEAPON", string = "Benötigt: passende Waffe")
 
 	(key = "CHAT_FORMAT_SAY", string = "[%s] sagt: %s")
 	(key = "CHAT_FORMAT_YELL", string = "[%s] schreit: %s")

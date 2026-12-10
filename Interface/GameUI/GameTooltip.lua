@@ -747,6 +747,18 @@ function GameTooltip_AddSpellDetails(spell)
         GameTooltip_AddLine(string.format("%d", effectiveCost) .. " " .. Localize(PowerTypeNames[spell.powertype]), TOOLTIP_LINE_LEFT, costColor);
     end
 
+    -- Weapon requirement ("Requires: Spear"), red while the equipped weapons do not meet it
+    -- (a broken weapon counts as not equipped)
+    local weaponRequirement, weaponRequirementMet = GetSpellWeaponRequirement(spell.id);
+    if (weaponRequirement ~= nil) then
+        local requirementColor = nil;
+        if (not weaponRequirementMet) then
+            requirementColor = "FFFF2020";
+        end
+
+        GameTooltip_AddLine(weaponRequirement, TOOLTIP_LINE_LEFT, requirementColor);
+    end
+
     -- Line 2: Cast time and cooldown (use mod-adjusted values)
     if (IsPassiveSpell(spell)) then
         GameTooltip_AddLine(Localize("PASSIVE"), TOOLTIP_LINE_LEFT, "FF888888");
