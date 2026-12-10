@@ -23,6 +23,13 @@ local TALENT_MAX_ZOOM = 1.60
 local TALENT_BACKDROP_HALF_WIDTH = 1204
 local TALENT_BACKDROP_HALF_HEIGHT = 860
 
+-- Backdrop texture by the number of paths (path labels) of a tab; the rings, dividers and path
+-- markers differ per layout. Must match BACKDROP_TEXTURES in tools/talent_trees/make_backdrop.py.
+local TALENT_BACKDROP_TEXTURES = {
+    [3] = "Interface/GameUI/TalentConstellation.htex",
+    [4] = "Interface/GameUI/TalentConstellationFourPaths.htex",
+}
+
 -- Visual states for a talent node, used to convey at a glance whether a talent
 -- can be spent into right now.
 --   "maxed"       - fully ranked, nothing more to spend
@@ -284,7 +291,10 @@ end
 
 -- Backdrop, hub emblem and path labels of a tab with a hub.
 local function TalentFrame_CreateConstellation(tab)
+    local labelCount = GetNumTalentTabLabels(selectedTab - 1)
+
     local backdrop = TalentFrameBackdropTemplate:Clone()
+    backdrop:SetProperty("Art", TALENT_BACKDROP_TEXTURES[labelCount] or TALENT_BACKDROP_TEXTURES[3])
     backdrop:SetSize(TALENT_BACKDROP_HALF_WIDTH * 2 * talentZoom, TALENT_BACKDROP_HALF_HEIGHT * 2 * talentZoom)
     backdrop:ClearAnchors()
     backdrop:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, (tab.hubY - TALENT_BACKDROP_HALF_HEIGHT) * talentZoom)
@@ -302,7 +312,6 @@ local function TalentFrame_CreateConstellation(tab)
     hub:SetFrameLevel(8)
     TalentFrameCanvasContent:AddChild(hub)
 
-    local labelCount = GetNumTalentTabLabels(selectedTab - 1)
     for labelIndex = 0, labelCount - 1 do
         local info = GetTalentTabLabelInfo(selectedTab - 1, labelIndex)
         local label = TalentFrameLabelTemplate:Clone()

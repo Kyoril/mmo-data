@@ -3233,9 +3233,12 @@
 		</Visual>
 	</Frame>
 	<Frame name="ThemeTalentFrameBackdropTemplateVisual">
+		<Property name="Art" value="Interface/GameUI/TalentConstellation.htex" />
 		<Visual>
 			<ImagerySection name="Art">
-				<ImageComponent texture="Interface/GameUI/TalentConstellation.htex" tint="FFFFFFFF" />
+				<ImageComponent tint="FFFFFFFF">
+					<PropertyValue property="Art" />
+				</ImageComponent>
 			</ImagerySection>
 			<StateImagery name="Enabled">
 				<Layer>
