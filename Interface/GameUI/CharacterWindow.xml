@@ -259,7 +259,7 @@
 				<Anchor point="TOP" offset="184" />
 			</Area>
 		</Frame>
-		<Frame name="CharacterInvSlotChest" inherits="InventoryItemButtonTemplate" id="65283">
+		<Frame name="CharacterInvSlotChest" inherits="InventoryItemButtonTemplate" id="65284">
 			<Property name="Background" value="Interface/Icons/ItemSlots/icons_01_chest.htex" />
 			<Area>
 				<Size>
@@ -269,7 +269,7 @@
 				<Anchor point="TOP" offset="403" />
 			</Area>
 		</Frame>
-		<Frame name="CharacterInvSlotShirt" inherits="InventoryItemButtonTemplate" id="65284">
+		<Frame name="CharacterInvSlotShirt" inherits="InventoryItemButtonTemplate" id="65283">
 			<Property name="Background" value="Interface/Icons/ItemSlots/icons_01_shirt.htex" />
 			<Area>
 				<Size>
