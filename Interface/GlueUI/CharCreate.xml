@@ -145,7 +145,9 @@
 			</Area>
 		</Frame>
 
+		<!-- Not clickable: a press on the character reaches CharCreate, which turns it. -->
 		<Frame name="CharCreateModel" type="Model" renderer="ModelRenderer">
+			<Property name="Clickable" value="false" />
 			<Property name="Yaw" value="-120" />
 			<Property name="Animation" value="Idle" />
 			<Property name="Zoom" value="5.0" />
@@ -156,6 +158,43 @@
 				<Anchor point="TOP" offset="80" />
 				<Anchor point="BOTTOM" offset="-80" />
 			</Area>
+		</Frame>
+
+		<!-- Turning the character: drag anywhere beside the panel, or press or hold one of these buttons. -->
+		<Frame name="CharCreateRotateBar" renderer="DefaultRenderer">
+			<Property name="Clickable" value="false" />
+			<Visual>
+				<ImagerySection name="Backing">
+					<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="20" rightSize="20" topSize="20" bottomSize="20" tint="99070A0D" />
+				</ImagerySection>
+				<StateImagery name="Enabled"><Layer><Section section="Backing" /></Layer></StateImagery>
+			</Visual>
+			<Area>
+				<Anchor point="H_CENTER" relativePoint="H_CENTER" relativeTo="CharCreateModel" />
+				<Anchor point="BOTTOM" relativePoint="BOTTOM" relativeTo="CharCreateModel" offset="-40" />
+				<Size><AbsDimension x="720" y="88" /></Size>
+			</Area>
+			<Frame name="CharCreateRotateLeftButton" inherits="GlueIconButton">
+				<Property name="Icon" value="Interface/GlueUI/Art/RotateLeft.htex" />
+				<Area><Anchor point="LEFT" /><Anchor point="V_CENTER" /></Area>
+			</Frame>
+			<Frame name="CharCreateRotateRightButton" inherits="GlueIconButton">
+				<Property name="Icon" value="Interface/GlueUI/Art/RotateRight.htex" />
+				<Area><Anchor point="RIGHT" /><Anchor point="V_CENTER" /></Area>
+			</Frame>
+			<Frame name="CharCreateRotateHint" inherits="GlueTextSmall">
+				<Property name="Text" value="CHAR_CREATE_ROTATE_HINT" />
+				<Property name="HorzAlign" value="CENTER" />
+				<Property name="VertAlign" value="CENTER" />
+				<Property name="TextColor" value="FF9AA1A6" />
+				<Property name="Clickable" value="false" />
+				<Area>
+					<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="CharCreateRotateLeftButton" offset="16" />
+					<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="CharCreateRotateRightButton" offset="-16" />
+					<Anchor point="TOP" />
+					<Anchor point="BOTTOM" />
+				</Area>
+			</Frame>
 		</Frame>
 
 		<!-- The step panel. Content keeps 72 UI from its edge (1096 wide). -->
@@ -332,7 +371,9 @@
 		</Frame>
 
 		<Scripts>
-			<OnLoad>return function(this) CharCreate_OnLoad(this); end</OnLoad>
+			<OnLoad>return function(this) CharCreate_OnLoad(this); CharCreate_SetupRotation(); end</OnLoad>
+			<OnUpdate>return function(this, elapsed) CharCreate_OnUpdate(this, elapsed); end</OnUpdate>
+			<OnHide>return function(this) CharCreate_OnHide(this); end</OnHide>
 		</Scripts>
 	</Frame>
 </UiLayout>
