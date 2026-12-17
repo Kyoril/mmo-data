@@ -212,6 +212,7 @@ function CharCreate_Show()
 	OnGenderChanged();
 
 	CharSelect:Hide();
+	CharCreate_ResetRotation();
 	NewCharacterNameBox:SetText("");
 	GlueStage_Show("create");
 	CharCreate:Show();
@@ -319,6 +320,105 @@ function CharSelect_Cancel()
 		CharCreatePanel:Show();
 		CharList_Show();
 	end);
+end
+
+-- Turning the character. A drag anywhere beside the panel turns it (presses on the character and
+-- the backdrop reach CharCreate, the panel's own controls keep theirs), and so do the two buttons
+-- under it: holding one keeps turning, a short press turns by ROTATE_TAP_STEP.
+local LEFT_MOUSE_BUTTON = 1;
+local DEFAULT_YAW = -120;			-- matches the Yaw property of CharCreateModel
+local ROTATE_DEGREES_PER_PIXEL = 0.4;
+local ROTATE_DRAG_THRESHOLD = 6;	-- pixels before a press becomes a drag
+local ROTATE_HOLD_SPEED = 180;		-- degrees per second while a button is held
+local ROTATE_TAP_STEP = 45;			-- a press turns at least this far
+local ROTATE_TAP_EASE = 12;			-- how quickly the rest of that step is turned (per second)
+
+local rotateDrag = nil;		-- { x, rotating } while the left button is down beside the panel
+local rotateHold = nil;		-- { direction, turned } while a rotate button is held
+local rotatePending = 0;	-- degrees of short presses still to turn
+
+function CharCreate_ResetRotation()
+	rotateDrag = nil;
+	rotateHold = nil;
+	rotatePending = 0;
+	CharCreateModel:ResetYaw();
+	CharCreateModel:Yaw(DEFAULT_YAW);
+end
+
+local function CharCreate_OnMouseDown(self, button)
+	if button ~= LEFT_MOUSE_BUTTON or GlueDialog:IsVisible() then
+		return false;
+	end
+	rotateDrag = { x = GetCursorPosition().x, rotating = false };
+	return true;
+end
+
+local function CharCreate_OnMouseUp(self, button)
+	if button == LEFT_MOUSE_BUTTON then
+		rotateDrag = nil;
+	end
+end
+
+local function CharCreate_OnMouseMove(self, x, y, deltaX, deltaY)
+	if not rotateDrag then
+		return;
+	end
+	if not rotateDrag.rotating then
+		if math.abs(GetCursorPosition().x - rotateDrag.x) < ROTATE_DRAG_THRESHOLD then
+			return;
+		end
+		rotateDrag.rotating = true;
+		rotatePending = 0;
+	end
+	CharCreateModel:Yaw(deltaX * ROTATE_DEGREES_PER_PIXEL);
+end
+
+-- direction: 1 turns like a drag to the right, -1 like a drag to the left.
+local function SetupRotateButton(button, direction)
+	button:SetOnMouseDownHandler(function(self, mouseButton)
+		if mouseButton == LEFT_MOUSE_BUTTON then
+			rotateHold = { direction = direction, turned = 0 };
+		end
+	end);
+	button:SetOnMouseUpHandler(function(self, mouseButton)
+		if mouseButton == LEFT_MOUSE_BUTTON and rotateHold then
+			-- A short press still turns a noticeable step.
+			rotatePending = rotatePending + rotateHold.direction * math.max(0, ROTATE_TAP_STEP - rotateHold.turned);
+			rotateHold = nil;
+		end
+	end);
+end
+
+function CharCreate_OnUpdate(self, elapsed)
+	if rotateHold then
+		local degrees = ROTATE_HOLD_SPEED * elapsed;
+		rotateHold.turned = rotateHold.turned + degrees;
+		CharCreateModel:Yaw(rotateHold.direction * degrees);
+	end
+	if rotatePending ~= 0 then
+		local step = rotatePending * math.min(1, elapsed * ROTATE_TAP_EASE);
+		if math.abs(rotatePending - step) < 0.1 then
+			step = rotatePending;
+		end
+		rotatePending = rotatePending - step;
+		CharCreateModel:Yaw(step);
+	end
+end
+
+function CharCreate_OnHide(self)
+	rotateDrag = nil;
+	rotateHold = nil;
+	rotatePending = 0;
+end
+
+-- From OnLoad: the loader copies the templates' script handlers onto the buttons after this file
+-- ran, which would drop handlers set at file scope.
+function CharCreate_SetupRotation()
+	CharCreate:SetOnMouseDownHandler(CharCreate_OnMouseDown);
+	CharCreate:SetOnMouseUpHandler(CharCreate_OnMouseUp);
+	CharCreate:SetOnMouseMoveHandler(CharCreate_OnMouseMove);
+	SetupRotateButton(CharCreateRotateLeftButton, -1);
+	SetupRotateButton(CharCreateRotateRightButton, 1);
 end
 
 CharCreate:RegisterEvent("CHAR_CREATION_FAILED", function(self, errorCode)
