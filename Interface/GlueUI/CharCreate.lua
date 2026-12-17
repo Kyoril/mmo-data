@@ -37,11 +37,18 @@ function CharCreate_OnLoad(this)
 	GlueFields_Register(NewCharacterNameBox);
 end
 
+-- Keep the avatar's original property name for lookups and cycling.
+local function CustomizationLabel(name)
+	local key = "CHAR_CUSTOM_" .. string.upper(name):gsub(" ", "_");
+	local label = Localize(key);
+	return label ~= key and label or name;
+end
+
 function CustomizationPropertyButton_UpdateValue(this)
 	local propertyName = this.userData;
 	local value = GetCustomizationValue(propertyName);
 	if value then
-		this:GetChild(3):SetText(value);
+		this:GetChild(3):SetText(CustomizationLabel(value));
 	end
 end
 
@@ -53,19 +60,15 @@ function SetupCustomization()
 		local propertyName = GetCustomizationProperty(i);
 
 		local button = CustomizationPropertyButton:Clone();
-		button:GetChild(0):SetText(propertyName);
-
-		local value = GetCustomizationValue(propertyName);
-		if value then
-			button:GetChild(3):SetText(value);
-		end
+		button:GetChild(0):SetText(CustomizationLabel(propertyName));
+		button.userData = propertyName;
+		CustomizationPropertyButton_UpdateValue(button);
 
 		CharCreatePropertyList:AddChild(button);
 
 		button:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, i * PROPERTY_ROW_HEIGHT);
 		button:SetAnchor(AnchorPoint.LEFT, AnchorPoint.LEFT, nil, 0);
 		button:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, 0);
-		button.userData = propertyName;
 	end
 
 	CharCreatePropertyList:SetHeight(math.max(1, propertyCount) * PROPERTY_ROW_HEIGHT);
