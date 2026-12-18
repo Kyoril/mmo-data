@@ -52,6 +52,46 @@ function CustomizationPropertyButton_UpdateValue(this)
 	end
 end
 
+-- The appearance page frames the head, except while the height changes: that only shows on the whole
+-- body, in front of a camera which stands still.
+local function FramePreview(wholeBody)
+	CharCreateModel:SetProperty("Zoom", wholeBody and "5.0" or "2.25");
+	CharCreateModel:SetProperty("OffsetY", wholeBody and "1.00" or string.format("%.3f", 1.35 * GetCharacterHeight() / 100));
+end
+
+function CustomizationPropertyButton_Cycle(this, forward)
+	CycleCustomizationProperty(this.userData, forward);
+	CustomizationPropertyButton_UpdateValue(this);
+	FramePreview(false);
+end
+
+local function CreateHeightRow()
+	local row = CharacterHeightRow:Clone();
+	local valueLabel = row:GetChild(1);
+	local slider = row:GetChild(2);
+
+	row:GetChild(0):SetText(Localize("CHAR_HEIGHT"));
+	valueLabel:SetText(string.format("%d%%", GetCharacterHeight()));
+
+	-- The handler comes last, so that setting the range does not count as a choice.
+	slider:SetMaximum(GetMaxCharacterHeight());
+	slider:SetMinimum(GetMinCharacterHeight());
+	slider:SetStep(1);
+	slider:SetValue(GetCharacterHeight());
+	slider:SetOnValueChangedHandler(function(_, value)
+		local percent = math.floor(value + 0.5);
+		if percent == GetCharacterHeight() then
+			return;
+		end
+
+		SetCharacterHeight(percent);
+		valueLabel:SetText(string.format("%d%%", percent));
+		FramePreview(true);
+	end);
+
+	return row;
+end
+
 function SetupCustomization()
 	local propertyCount = GetNumCustomizationProperties();
 	CharCreatePropertyList:RemoveAllChildren();
@@ -71,7 +111,13 @@ function SetupCustomization()
 		button:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, 0);
 	end
 
-	CharCreatePropertyList:SetHeight(math.max(1, propertyCount) * PROPERTY_ROW_HEIGHT);
+	local heightRow = CreateHeightRow();
+	CharCreatePropertyList:AddChild(heightRow);
+	heightRow:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, propertyCount * PROPERTY_ROW_HEIGHT);
+	heightRow:SetAnchor(AnchorPoint.LEFT, AnchorPoint.LEFT, nil, 0);
+	heightRow:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, 0);
+
+	CharCreatePropertyList:SetHeight((propertyCount + 1) * PROPERTY_ROW_HEIGHT);
 end
 
 local function UpdateChecks(list, value)
@@ -248,8 +294,7 @@ function CharCreate_ShowCustomizationPage()
 	SetStep(2);
 	EnterPage(CharCreatePage2, true);
 	CharCreateShowOutfitButton:SetChecked(IsCharCreateOutfitVisible());
-	CharCreateModel:SetProperty("Zoom", "2.25");
-	CharCreateModel:SetProperty("OffsetY", "1.35");
+	FramePreview(false);
 	CharCreate:StopAnimation("BackgroundZoomOut");
 	CharCreate:PlayAnimation("BackgroundZoomIn");
 	charCreateBackdropZoomed = true;

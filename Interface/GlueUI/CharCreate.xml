@@ -82,7 +82,7 @@
 				<Anchor point="V_CENTER" />
 				<Size><AbsDimension x="80" y="80" /></Size>
 			</Area>
-			<Scripts><OnClick>return function(this) CycleCustomizationProperty(this:GetParent().userData, false); CustomizationPropertyButton_UpdateValue(this:GetParent()); end</OnClick></Scripts>
+			<Scripts><OnClick>return function(this) CustomizationPropertyButton_Cycle(this:GetParent(), false); end</OnClick></Scripts>
 		</Frame>
 		<Frame inherits="GlueIconButton" name="NextButton">
 			<Property name="Icon" value="Interface/GlueUI/Art/ChevronRight.htex" />
@@ -91,7 +91,7 @@
 				<Anchor point="V_CENTER" />
 				<Size><AbsDimension x="80" y="80" /></Size>
 			</Area>
-			<Scripts><OnClick>return function(this) CycleCustomizationProperty(this:GetParent().userData, true); CustomizationPropertyButton_UpdateValue(this:GetParent()); end</OnClick></Scripts>
+			<Scripts><OnClick>return function(this) CustomizationPropertyButton_Cycle(this:GetParent(), true); end</OnClick></Scripts>
 		</Frame>
 		<Frame inherits="GlueTextSmall" name="Label">
 			<Property name="HorzAlign" value="CENTER" />
@@ -102,6 +102,72 @@
 				<Anchor point="TOP" />
 				<Anchor point="BOTTOM" />
 			</Area>
+		</Frame>
+	</Frame>
+
+	<!-- The body height row: name on the left, the percentage and a slider between two chevrons.
+	     Child order is part of the Lua contract (0 name, 1 value, 2 slider), and the slider expects
+	     its own children in the order previous, next, thumb. -->
+	<Frame name="CharacterHeightRow" renderer="DefaultRenderer">
+		<Visual>
+			<ImagerySection name="Rule">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="1FD7C29A"><Area><Inset left="0" right="0" top="110" bottom="0" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Rule" /></Layer></StateImagery>
+		</Visual>
+		<Area><Size><AbsDimension x="1096" y="112" /></Size></Area>
+		<Frame inherits="GlueTextSmall" name="CharacterHeightName">
+			<Property name="VertAlign" value="CENTER" />
+			<Property name="TextColor" value="FFB8B1A3" />
+			<Area>
+				<Anchor point="LEFT" offset="8" />
+				<Anchor point="TOP" />
+				<Anchor point="BOTTOM" />
+				<Size><AbsDimension x="340" /></Size>
+			</Area>
+		</Frame>
+		<Frame inherits="GlueTextSmall" name="CharacterHeightValue">
+			<Property name="HorzAlign" value="RIGHT" />
+			<Property name="VertAlign" value="CENTER" />
+			<Area>
+				<Anchor point="RIGHT" offset="-584" />
+				<Anchor point="TOP" />
+				<Anchor point="BOTTOM" />
+				<Size><AbsDimension x="160" /></Size>
+			</Area>
+		</Frame>
+		<Frame name="CharacterHeightSlider" type="ScrollBar" renderer="DefaultRenderer">
+			<Property name="Orientation" value="HORIZONTAL" />
+			<Visual>
+				<ImagerySection name="Track">
+					<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="4DD7C29A"><Area><Inset left="96" right="96" top="38" bottom="38" /></Area></ImageComponent>
+				</ImagerySection>
+				<StateImagery name="Enabled"><Layer><Section section="Track" /></Layer></StateImagery>
+				<StateImagery name="Disabled"><Layer><Section section="Track" /></Layer></StateImagery>
+			</Visual>
+			<Area>
+				<Anchor point="RIGHT" offset="-8" />
+				<Anchor point="V_CENTER" />
+				<Size><AbsDimension x="544" y="80" /></Size>
+			</Area>
+			<Frame name="CharacterHeightPrevButton" inherits="GlueIconButton">
+				<Property name="Icon" value="Interface/GlueUI/Art/ChevronLeft.htex" />
+				<Area><Anchor point="LEFT" /><Anchor point="TOP" /><Size><AbsDimension x="80" y="80" /></Size></Area>
+			</Frame>
+			<Frame name="CharacterHeightNextButton" inherits="GlueIconButton">
+				<Property name="Icon" value="Interface/GlueUI/Art/ChevronRight.htex" />
+				<Area><Anchor point="RIGHT" /><Anchor point="TOP" /><Size><AbsDimension x="80" y="80" /></Size></Area>
+			</Frame>
+			<Frame name="CharacterHeightThumb" type="Thumb" renderer="ButtonRenderer">
+				<Visual>
+					<ImagerySection name="Bar"><ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="FFE3C78F"><Area><Inset left="18" right="18" top="14" bottom="14" /></Area></ImageComponent></ImagerySection>
+					<StateImagery name="Normal"><Layer><Section section="Bar" /></Layer></StateImagery>
+					<StateImagery name="Hovered"><Layer><Section section="Bar" color="FFFFF0CC" /></Layer></StateImagery>
+					<StateImagery name="Pushed"><Layer><Section section="Bar" color="FFFFF0CC" /></Layer></StateImagery>
+					<StateImagery name="Disabled"><Layer><Section section="Bar" color="40FFFFFF" /></Layer></StateImagery>
+				</Visual>
+				<Area><Anchor point="LEFT" offset="80" /><Anchor point="TOP" /><Size><AbsDimension x="48" y="80" /></Size></Area>
+			</Frame>
 		</Frame>
 	</Frame>
 

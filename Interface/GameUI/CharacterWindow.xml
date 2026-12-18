@@ -208,8 +208,8 @@
 			<Visual inherits="ThemeCharacterAttributesPageVisual" />
 			<Frame name="CharacterFrameModel" type="UnitModel" renderer="ModelRenderer">
 				<Property name="Yaw" value="-120" />
-				<Property name="Zoom" value="2.75" />
-				<Property name="OffsetY" value="1.0" />
+				<Property name="Zoom" value="3.3" />
+				<Property name="OffsetY" value="1.2" />
 				<Property name="Animation" value="Idle" />
 				<Area>
 					<Anchor point="LEFT" offset="296" />
