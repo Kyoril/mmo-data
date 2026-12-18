@@ -1431,4 +1431,10 @@ strings =
 	(key = "UNIT_IN_CUTSCENE", string = "Dans une cinématique")
 	(key = "CUTSCENE_SKIP_HINT", string = "Appuyez de nouveau sur Échap pour passer")
 	(key = "MAP_QUEST_AREA", string = "Zone de quête")
+	(key = "INVENTORY_SORT", string = "Trier")
+	(key = "SPLIT_ITEM_PROMPT", string = "Combien de %s voulez-vous séparer ? (1 à %d)")
+	(key = "SPLIT_ITEM_ACCEPT", string = "Séparer")
+	(key = "SPLIT_ITEM_INVALID", string = "Entrez un nombre entre 1 et %d.")
+	(key = "SPLIT_ITEM_NO_SPACE", string = "Aucun emplacement libre pour la nouvelle pile.")
+	(key = "HELP_CMD_SORT", string = "Empile et trie votre inventaire.")
 }

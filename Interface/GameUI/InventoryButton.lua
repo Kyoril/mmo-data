@@ -107,10 +107,17 @@ end
 function InventoryItemButton_OnClick(this, button)
     if (button == "LEFT") then        
         if (IsShiftKeyDown()) then
+            local item = GetInventorySlotItem("player", this.id);
+            if not item then
+                return;
+            end
+
             if (ChatInputFrame:IsVisible()) then
                 local hyperlink = "|c" .. ItemQualityColors[item:GetQuality()] .. "|Hitem:" .. item:GetId() .. "|h[" .. item:GetName() .. "]|h|r";
                 ChatInput:SetText(ChatInput:GetText() .. hyperlink);
                 ChatInput:CaptureInput();
+            elseif not CursorHasItem() then
+                SplitItemStack_Show(this.id);
             end
         else
             -- Activate item swap action

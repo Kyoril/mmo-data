@@ -1429,4 +1429,10 @@ strings =
 	(key = "UNIT_IN_CUTSCENE", string = "Смотрит ролик")
 	(key = "CUTSCENE_SKIP_HINT", string = "Нажмите Escape ещё раз, чтобы пропустить")
 	(key = "MAP_QUEST_AREA", string = "Район задания")
+	(key = "INVENTORY_SORT", string = "Сортировать")
+	(key = "SPLIT_ITEM_PROMPT", string = "Сколько отделить: %s? (от 1 до %d)")
+	(key = "SPLIT_ITEM_ACCEPT", string = "Разделить")
+	(key = "SPLIT_ITEM_INVALID", string = "Введите число от 1 до %d.")
+	(key = "SPLIT_ITEM_NO_SPACE", string = "Нет свободной ячейки для новой стопки.")
+	(key = "HELP_CMD_SORT", string = "Складывает и сортирует предметы в инвентаре.")
 }

@@ -1430,4 +1430,10 @@ strings =
 	(key = "UNIT_IN_CUTSCENE", string = "In a cutscene")
 	(key = "CUTSCENE_SKIP_HINT", string = "Press Escape again to skip")
 	(key = "MAP_QUEST_AREA", string = "Quest area")
+	(key = "INVENTORY_SORT", string = "Sort")
+	(key = "SPLIT_ITEM_PROMPT", string = "How many %s do you want to split off? (1 to %d)")
+	(key = "SPLIT_ITEM_ACCEPT", string = "Split")
+	(key = "SPLIT_ITEM_INVALID", string = "Enter a number between 1 and %d.")
+	(key = "SPLIT_ITEM_NO_SPACE", string = "There is no free slot for the new stack.")
+	(key = "HELP_CMD_SORT", string = "Stacks up and sorts your inventory.")
 }
