@@ -1,0 +1,1057 @@
+<?xml version="1.0" ?>
+<!-- Wayfinder's appearance of the shared controls. Each WayfinderXSkin has the sections, states and bound
+     properties of ThemeXVisual and replaces it in Skins.lua, before GameTemplates.xml is loaded. -->
+<UiLayout>
+	<Frame name="WayfinderGlueButtonSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<ImagerySection name="Caption">
+				<TextComponent color="FFE5D3AD" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="Image">
+				<ImageComponent><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="ImageDisabled">
+				<ImageComponent tint="80888888"><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="HoveredCaption">
+				<TextComponent color="FFFFF3DC" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="DisabledCaption">
+				<TextComponent color="FF78818A" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Image" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Image" /><Section section="HoveredCaption" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Image" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="ImageDisabled" /><Section section="DisabledCaption" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderRoundIconButtonSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<ImagerySection name="Caption">
+				<ImageComponent><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+				<TextComponent color="FFE5D3AD" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="CaptionDisabled">
+				<ImageComponent tint="AE888888"><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+				<TextComponent color="FF78818A" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="CaptionDisabled" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderIconButtonSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<ImagerySection name="Caption">
+				<ImageComponent><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="Caption" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderThumbButtonTemplateSkin">
+		<Visual>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="6" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6"><Area><Inset left="22" right="22" top="4" bottom="4" /></Area></BorderComponent>
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="6" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6"><Area><Inset left="22" right="22" top="4" bottom="4" /></Area></BorderComponent>
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="6" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA"><Area><Inset left="22" right="22" top="4" bottom="4" /></Area></BorderComponent>
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="6" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6"><Area><Inset left="22" right="22" top="4" bottom="4" /></Area></BorderComponent>
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47"><Area><Inset left="22" right="22" top="4" bottom="4" /></Area></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="6" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888"><Area><Inset left="22" right="22" top="4" bottom="4" /></Area></BorderComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderGameTextFieldSkin">
+		<Visual>
+			<ImagerySection name="Frame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="Caret">
+				<ImageComponent texture="Interface/GlueUI/Caret.htex" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Frame" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Frame" /></Layer></StateImagery>
+			<StateImagery name="Caret"><Layer><Section section="Caret" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderCraftingButtonSkin">
+		<Property name="CraftingTextColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="NormalSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalSurface" /></Layer></StateImagery>
+			<ImagerySection name="HoveredSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredSurface" /></Layer></StateImagery>
+			<ImagerySection name="PushedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Pushed"><Layer><Section section="PushedSurface" /></Layer></StateImagery>
+			<ImagerySection name="DisabledSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+				<TextComponent color="FF78818A" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledSurface" /></Layer></StateImagery>
+			<ImagerySection name="NormalCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="NormalChecked"><Layer><Section section="NormalCheckedSurface" /></Layer></StateImagery>
+			<ImagerySection name="HoveredCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="HoveredChecked"><Layer><Section section="HoveredCheckedSurface" /></Layer></StateImagery>
+			<ImagerySection name="PushedCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="PushedChecked"><Layer><Section section="PushedCheckedSurface" /></Layer></StateImagery>
+			<ImagerySection name="DisabledCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<TextComponent color="FF78818A" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="20" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="DisabledChecked"><Layer><Section section="DisabledCheckedSurface" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderCraftingCategoryButtonSkin">
+		<Visual>
+			<ImagerySection name="NormalSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<TextComponent color="FFE5D3AD" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalSurface" /></Layer></StateImagery>
+			<ImagerySection name="HoveredSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+				<TextComponent color="FFE5D3AD" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredSurface" /></Layer></StateImagery>
+			<ImagerySection name="PushedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+				<TextComponent color="FFE5D3AD" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Pushed"><Layer><Section section="PushedSurface" /></Layer></StateImagery>
+			<ImagerySection name="DisabledSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+				<TextComponent color="FFE5D3AD" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="20" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledSurface" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderCraftingProfessionCardSkin">
+		<Visual>
+			<ImagerySection name="NormalSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalSurface" /></Layer></StateImagery>
+			<ImagerySection name="HoveredSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredSurface" /></Layer></StateImagery>
+			<ImagerySection name="PushedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<StateImagery name="Pushed"><Layer><Section section="PushedSurface" /></Layer></StateImagery>
+			<ImagerySection name="DisabledSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledSurface" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderCharacterClassButtonTemplateSkin">
+		<Visual>
+			<ImagerySection name="NormalBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="SelectedBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+			</ImagerySection>
+			<ImagerySection name="DisabledBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalBg" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredBg" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedBg" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledBg" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="SelectedBg" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="SelectedBg" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="SelectedBg" /></Layer></StateImagery>
+			<StateImagery name="DisabledChecked"><Layer><Section section="SelectedBg" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderLootMethodRowTemplateSkin">
+		<Property name="CaptionColor" value="FFFFFFFF" />
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="NormalSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="CheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+			</ImagerySection>
+			<ImagerySection name="IconSlot" />
+			<ImagerySection name="IconImage">
+				<ImageComponent tiling="NONE">
+					<Area>
+						<Inset left="26" top="24" />
+						<Size>
+							<AbsDimension x="84" y="84" />
+						</Size>
+					</Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Caption">
+				<TextComponent color="$CaptionColor" horzAlign="LEFT" vertAlign="CENTER" wrap="false"><Area><Inset left="140" top="8" right="16" bottom="8" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="CaptionHovered">
+				<TextComponent color="FFFFF3DC" horzAlign="LEFT" vertAlign="CENTER" wrap="false"><Area><Inset left="140" top="8" right="16" bottom="8" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalSurface" /><Section section="IconSlot" /><Section section="IconImage" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredSurface" /><Section section="IconSlot" /><Section section="IconImage" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedSurface" /><Section section="IconSlot" /><Section section="IconImage" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="CheckedSurface" /><Section section="IconSlot" /><Section section="IconImage" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="CheckedSurface" /><Section section="IconSlot" /><Section section="IconImage" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="CheckedSurface" /><Section section="IconSlot" /><Section section="IconImage" /><Section section="Caption" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderLootComboBoxTemplateSkin">
+		<Visual>
+			<ImagerySection name="NormalBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="OpenBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+			</ImagerySection>
+			<ImagerySection name="DisabledBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<ImagerySection name="CaptionNormal">
+				<TextComponent color="FFE5D3AD" horzAlign="LEFT" vertAlign="CENTER" wrap="false"><Area><Inset left="20" right="80" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="CaptionHovered">
+				<TextComponent color="FFFFF3DC" horzAlign="LEFT" vertAlign="CENTER" wrap="false"><Area><Inset left="20" right="80" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="CaptionDisabled">
+				<TextComponent color="FF78818A" horzAlign="LEFT" vertAlign="CENTER" wrap="false"><Area><Inset left="20" right="80" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalBg" /><Section section="CaptionNormal" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredBg" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="Open"><Layer><Section section="OpenBg" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledBg" /><Section section="CaptionDisabled" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderOptionsComboBoxWidgetSkin">
+		<Visual>
+			<ImagerySection name="NormalBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="OpenBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+			</ImagerySection>
+			<ImagerySection name="DisabledBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<ImagerySection name="CaptionNormal">
+				<TextComponent color="FFE5D3AD" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="16" right="56" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="CaptionHovered">
+				<TextComponent color="FFFFF3DC" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="16" right="56" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="CaptionDisabled">
+				<TextComponent color="FF78818A" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="16" right="56" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalBg" /><Section section="CaptionNormal" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredBg" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="Open"><Layer><Section section="OpenBg" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledBg" /><Section section="CaptionDisabled" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderOptionsCheckboxTemplateSkin">
+		<Visual>
+			<ImagerySection name="FrameNormal">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="FrameHovered">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="FramePushed">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="FrameDisabled">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<ImagerySection name="CheckIcon">
+				<ImageComponent texture="Interface/Icons/fg4_iconsGold_checkMark_result.htex" tiling="NONE"><Area><Inset all="10" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="FrameNormal" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="FrameHovered" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="FramePushed" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="FrameDisabled" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="FramePushed" /><Section section="CheckIcon" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="FrameHovered" /><Section section="CheckIcon" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="FramePushed" /><Section section="CheckIcon" /></Layer></StateImagery>
+			<StateImagery name="DisabledChecked"><Layer><Section section="FrameDisabled" /><Section section="CheckIcon" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderOptionsSliderTemplateSkin">
+		<Visual>
+			<ImagerySection name="Border">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Border" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Border" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTrainerFilterTemplateSkin">
+		<Visual>
+			<ImagerySection name="Normal">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="Selected">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/Icons/fg4_iconsGold_checkMark_result.htex"><Area><Inset left="10" right="390" top="8" bottom="8" /></Area></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Label">
+				<TextComponent color="FFE8D8B7" vertAlign="CENTER"><Area><Inset left="52" right="8" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Normal" /><Section section="Label" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Normal" /><Section section="Label" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Normal" /><Section section="Label" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="Selected" /><Section section="Label" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="Selected" /><Section section="Label" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="Selected" /><Section section="Label" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTrainerIconTemplateSkin">
+		<Property name="Icon" value="" />
+		<Property name="IconTint" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="Icon">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent tint="$IconTint"><Area><Inset all="8" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Icon" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderVendorItemIconTemplateSkin">
+		<Property name="Icon" value="" />
+		<Property name="QualityColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="Image">
+				<ImageComponent><Area><Inset all="8" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Text">
+				<TextComponent horzAlign="RIGHT" vertAlign="BOTTOM"><Area><Inset all="8" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderLootButtonTemplateSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="Image">
+				<ImageComponent><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Text">
+				<TextComponent horzAlign="RIGHT" vertAlign="BOTTOM"><Area><Inset all="8" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTradeOtherMoneyRowSkin">
+		<Visual>
+			<ImagerySection name="Background">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderQuestRewardSlotTemplateSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="Image">
+				<ImageComponent tiling="NONE"><Area><Inset all="14" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Count">
+				<TextComponent color="FFFFF3DC" horzAlign="RIGHT" vertAlign="BOTTOM"><Area><Inset all="10" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="SelectedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="NormalFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="SelectedFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="SelectedFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="SelectedFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+			<StateImagery name="DisabledChecked"><Layer><Section section="SelectedFrame" /><Section section="Image" /><Section section="Count" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTalentFrameTalentTemplateSkin">
+		<Property name="GlowTint" value="FFFFFFFF" />
+		<Property name="Icon" value="" />
+		<Property name="IconTint" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="Glow">
+				<ImageComponent texture="Interface/GlueUI/GlowYellow.htex" tint="$GlowTint"><Area><Inset all="-16" /></Area></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoverFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<ImagerySection name="Icon">
+				<ImageComponent tint="$IconTint"><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="DisabledIcon">
+				<ImageComponent tint="FF676B72"><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Glow" /><Section section="NormalFrame" /><Section section="Icon" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Glow" /><Section section="HoverFrame" /><Section section="Icon" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Glow" /><Section section="PushedFrame" /><Section section="Icon" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="HoverFrame" /><Section section="Icon" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="PushedFrame" /><Section section="Icon" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="PushedFrame" /><Section section="Icon" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="DisabledIcon" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderRankSkin">
+		<Property name="TextColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="Background">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<TextComponent color="$TextColor" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTalentFrameHubTemplateSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="Hub">
+				<ImageComponent texture="Interface/GlueUI/GlowYellow.htex" tint="88FFD58A"><Area><Inset all="-40" /></Area></ImageComponent>
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent tint="FFFFFFFF"><Area><Inset all="22" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Hub" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTalentFrameCanvasViewportSkin">
+		<Property name="Background" value="" />
+		<Visual>
+			<ImagerySection name="Canvas">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent tint="FF777E86"><Area><Inset all="12" /></Area><PropertyValue property="Background" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Canvas" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTalentFramePointsCounterSkin">
+		<Property name="GlowTint" value="FFFFFFFF" />
+		<Property name="TextColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="Counter">
+				<ImageComponent texture="Interface/GlueUI/GlowYellow.htex" tint="$GlowTint"><Area><Inset all="-26" /></Area></ImageComponent>
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<TextComponent color="$TextColor" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Counter" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderAuraBarButtonTemplateSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="Image">
+				<ImageComponent><Area><Inset all="8" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Text">
+				<TextComponent color="FFFFF3DC" horzAlign="RIGHT" vertAlign="BOTTOM"><Area><Inset all="8" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderCraftingReagentIconTemplateSkin">
+		<Property name="Background" value="" />
+		<Property name="BackgroundColor" value="FFFFFFFF" />
+		<Property name="Icon" value="" />
+		<Property name="IconColor" value="FFFFFFFF" />
+		<Property name="QualityColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="Background">
+				<ImageComponent tint="$BackgroundColor"><Area><Inset all="8" /></Area><PropertyValue property="Background" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Image">
+				<ImageComponent tint="$IconColor"><Area><Inset all="8" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Text">
+				<TextComponent horzAlign="RIGHT" vertAlign="BOTTOM"><Area><Inset all="16" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="30FFFFFF" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<ImagerySection name="PushedFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="826A5B47" />
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="50000000" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SlotRim.htex" borderSize="14" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="$QualityColor" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFrame" /><Section section="Background" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFrame" /><Section section="Background" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFrame" /><Section section="Background" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFrame" /><Section section="Background" /><Section section="Image" /><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderBugReportIconTemplateSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="Well">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="Image">
+				<ImageComponent><Area><Inset all="12" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Well" /><Section section="Image" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Well" /><Section section="Image" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Well" /><Section section="Image" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Well" /><Section section="Image" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderLootMethodDetailIconSkin">
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="SlotBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="Image">
+				<ImageComponent tiling="NONE"><Area><Inset all="22" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="SlotBg" /><Section section="Image" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderCraftingRecipeButtonSkin">
+		<Property name="CraftingTextColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="NormalSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalSurface" /></Layer></StateImagery>
+			<ImagerySection name="HoveredSurface">
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="6C7A603F" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredSurface" /></Layer></StateImagery>
+			<ImagerySection name="PushedSurface">
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="8C7A603F" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Pushed"><Layer><Section section="PushedSurface" /></Layer></StateImagery>
+			<ImagerySection name="DisabledSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledSurface" /></Layer></StateImagery>
+			<ImagerySection name="NormalCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="876C5434"><Area><Inset all="5" /></Area></ImageComponent>
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="NormalChecked"><Layer><Section section="NormalCheckedSurface" /></Layer></StateImagery>
+			<ImagerySection name="HoveredCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="876C5434"><Area><Inset all="5" /></Area></ImageComponent>
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="HoveredChecked"><Layer><Section section="HoveredCheckedSurface" /></Layer></StateImagery>
+			<ImagerySection name="PushedCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="876C5434"><Area><Inset all="5" /></Area></ImageComponent>
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="PushedChecked"><Layer><Section section="PushedCheckedSurface" /></Layer></StateImagery>
+			<ImagerySection name="DisabledCheckedSurface">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="876C5434"><Area><Inset all="5" /></Area></ImageComponent>
+				<TextComponent color="$CraftingTextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="40" right="16" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="DisabledChecked"><Layer><Section section="DisabledCheckedSurface" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderMailListRowTemplateSkin">
+		<Visual>
+			<ImagerySection name="NormalBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+			</ImagerySection>
+			<ImagerySection name="HoveredBg">
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="6C7A603F" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+			</ImagerySection>
+			<ImagerySection name="PushedBg">
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="8C7A603F" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+			</ImagerySection>
+			<ImagerySection name="SelectedBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="876C5434"><Area><Inset all="5" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalBg" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredBg" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedBg" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="SelectedBg" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="SelectedBg" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="SelectedBg" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderTrainerRowTemplateSkin">
+		<Visual>
+			<ImagerySection name="Normal">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+			</ImagerySection>
+			<ImagerySection name="Hover">
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="6C7A603F" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+			</ImagerySection>
+			<ImagerySection name="Selected">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF" />
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="876C5434"><Area><Inset all="5" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Normal" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Hover" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Hover" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="Selected" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="Selected" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="Selected" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderComboBoxItemTemplateSkin">
+		<Property name="TextColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="NormalBg">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+			</ImagerySection>
+			<ImagerySection name="HoveredBg">
+				<ImageComponent texture="Interface/GlueUI/GlueListFade.htex" tint="6C7A603F" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Underline.htex" borderSize="8" leftSize="12" rightSize="12" topSize="12" bottomSize="12" tint="706C6F70" />
+			</ImagerySection>
+			<ImagerySection name="CaptionNormal">
+				<TextComponent color="$TextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="16" right="8" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="CaptionHovered">
+				<TextComponent color="FFFFF3DC" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="16" right="8" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalBg" /><Section section="CaptionNormal" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredBg" /><Section section="CaptionHovered" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="HoveredBg" /><Section section="CaptionHovered" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderDamageMeterRowTemplateSkin">
+		<Visual>
+			<ImagerySection name="Caption">
+				<TextComponent color="FFFFF3DC" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="12" right="12" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="Background">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="Progress">
+				<ImageComponent texture="Interface/fg4_gradientWhiteV1_result.htex" tiling="HORZ" tint="FF8C2F12"><Area><Inset all="5" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Progress"><Layer><Section section="Progress" /></Layer></StateImagery>
+			<StateImagery name="Overlay"><Layer><Section section="Caption" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderCraftingBarSkin">
+		<Visual>
+			<ImagerySection name="Background">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<ImagerySection name="Progress">
+				<ImageComponent texture="Interface/fg4_gradientWhiteV1_result.htex" tiling="HORZ" tint="FFFFFFFF"><Area><Inset all="5" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Progress"><Layer><Section section="Progress" /></Layer></StateImagery>
+			<ImagerySection name="Overlay">
+				<TextComponent color="FFF3EAD2" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Overlay"><Layer><Section section="Overlay" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderClassRowExperienceSkin">
+		<Visual>
+			<ImagerySection name="Caption">
+				<TextComponent color="FFFFF3DC" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="Background">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="Border" />
+			<ImagerySection name="Progress">
+				<ImageComponent texture="Interface/fg4_gradientWhiteV1_result.htex" tiling="HORZ" tint="FF9E5E22"><Area><Inset all="6" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Progress"><Layer><Section section="Progress" /></Layer></StateImagery>
+			<StateImagery name="Overlay"><Layer><Section section="Border" /><Section section="Caption" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderNameplateCastBarTemplateSkin">
+		<Visual>
+			<ImagerySection name="Background">
+				<ImageComponent texture="Interface/fg4_gradientWhiteV1_result.htex" tiling="HORZ" tint="D8101010" />
+			</ImagerySection>
+			<ImagerySection name="Progress">
+				<ImageComponent texture="Interface/fg4_gradientWhiteV1_result.htex" tiling="HORZ" tint="FFFFFFFF"><Area><Inset all="3" /></Area></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Border" />
+			<ImagerySection name="Caption">
+				<TextComponent color="FFFFF3DC" horzAlign="CENTER" vertAlign="CENTER" wrap="false" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Progress"><Layer><Section section="Progress" /></Layer></StateImagery>
+			<StateImagery name="Overlay"><Layer><Section section="Border" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="OverlayDisabled"><Layer><Section section="Border" /><Section section="Caption" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderPlayerCastBarSkin">
+		<Visual>
+			<ImagerySection name="Caption">
+				<TextComponent color="FFFFF3DC" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="Background">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+			</ImagerySection>
+			<ImagerySection name="Border" />
+			<ImagerySection name="Progress">
+				<ImageComponent texture="Interface/fg4_gradientWhiteV1_result.htex" tiling="HORZ" tint="FF888800"><Area><Inset all="8" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Progress"><Layer><Section section="Progress" /></Layer></StateImagery>
+			<StateImagery name="Overlay"><Layer><Section section="Border" /><Section section="Caption" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- Nameplates in the shape of the unit frames' health meter. The highlight follows its pointed ends. -->
+	<Frame name="WayfinderNameplateHealthBarTemplateSkin">
+		<Visual>
+			<ImagerySection name="Background">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/MeterWell.htex" borderSize="15" leftSize="56" rightSize="56" topSize="60" bottomSize="60" />
+			</ImagerySection>
+			<ImagerySection name="Progress">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/MeterFill.htex" borderSize="11" leftSize="56" rightSize="56" topSize="60" bottomSize="60" tint="FFFFFFFF">
+					<Area><Inset all="4" /></Area>
+				</BorderComponent>
+			</ImagerySection>
+			<ImagerySection name="Border">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/MeterRim.htex" borderSize="15" leftSize="56" rightSize="56" topSize="60" bottomSize="60" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Background" /></Layer></StateImagery>
+			<StateImagery name="Progress"><Layer><Section section="Progress" /></Layer></StateImagery>
+			<StateImagery name="Overlay"><Layer><Section section="Border" /></Layer></StateImagery>
+			<StateImagery name="OverlayDisabled"><Layer><Section section="Border" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="WayfinderNameplateHighlightTemplateSkin">
+		<Visual>
+			<ImagerySection name="Fill">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/MeterFill.htex" borderSize="19" leftSize="56" rightSize="56" topSize="60" bottomSize="60" tint="FFFFFFFF" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Fill" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Fill" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- The pet bar's buttons: WayfinderActionSlot without the empty slot and the counter. -->
+	<Frame name="WayfinderPetActionSlot">
+		<Property name="ActiveGlowTint" value="00000000" />
+		<Property name="Icon" value="" />
+		<Visual>
+			<ImagerySection name="ActiveGlow">
+				<ImageComponent texture="Interface/GlueUI/GlowYellow.htex" tint="$ActiveGlowTint">
+					<Area><Inset all="-4" /></Area>
+				</ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Image">
+				<ImageComponent>
+					<Area><Inset all="8" /></Area>
+					<PropertyValue property="Icon" />
+				</ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="NormalFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="16" leftSize="32" rightSize="32" topSize="32" bottomSize="32" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="16" leftSize="32" rightSize="32" topSize="32" bottomSize="32" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFrame">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="16" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FF626C7A" />
+			</ImagerySection>
+			<ImagerySection name="PushedOverlay">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="60000000">
+					<Area><Inset all="8" /></Area>
+				</ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal">
+				<Layer>
+					<Section section="ActiveGlow" />
+					<Section section="NormalFrame" />
+					<Section section="Image" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Hovered">
+				<Layer>
+					<Section section="ActiveGlow" />
+					<Section section="NormalFrame" />
+					<Section section="HoveredFrame" />
+					<Section section="Image" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Pushed">
+				<Layer>
+					<Section section="ActiveGlow" />
+					<Section section="NormalFrame" />
+					<Section section="Image" />
+					<Section section="PushedOverlay" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Disabled">
+				<Layer>
+					<Section section="DisabledFrame" />
+					<Section section="Image" />
+				</Layer>
+			</StateImagery>
+		</Visual>
+	</Frame>
+</UiLayout>

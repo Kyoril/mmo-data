@@ -165,6 +165,10 @@ SlashCmdList["LOOTMETHOD"] = function(msg)
 	SetLootMethod(methodId, "");
 end
 
+SlashCmdList["SORTINVENTORY"] = function(msg)
+	InventoryFrame_Sort();
+end
+
 SlashCmdList["RESETINSTANCES"] = function(msg)
 	ResetInstances();
 end
@@ -254,6 +258,7 @@ ChatFrame_HelpCommands = {
 	{ name = "FRIENDLIST", description = "HELP_CMD_FRIENDLIST" },
 	{ name = "RANDOM",     description = "HELP_CMD_RANDOM" },
 	{ name = "EMOTELIST",  description = "HELP_CMD_EMOTELIST" },
+	{ name = "SORTINVENTORY", description = "HELP_CMD_SORT" },
 	{ name = "PLAYED",     description = "HELP_CMD_PLAYED" },
 	{ name = "LOGOUT",     description = "HELP_CMD_LOGOUT" },
 };
