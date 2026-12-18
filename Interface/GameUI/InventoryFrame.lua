@@ -183,6 +183,68 @@ function InventoryFrame_UpdateMoney(self)
     RefreshMoneyFrame("PlayerMoneyFrame", money, false, false, true, INVENTORY_SCALE);
 end
 
+-- Sorting moves items to other slots. Everything that remembers an item by its slot has to let go
+-- first, or it would act on whatever lies there afterwards.
+function InventoryFrame_Sort()
+    if StaticDialog:IsVisible() and (StaticDialog.which == "DESTROY_ITEM" or StaticDialog.which == "SPLIT_ITEM") then
+        StaticDialog_Hide();
+    end
+    if CursorHasItem() then
+        ClearCursorItem();
+    end
+    MailFrame_ClearAttachment();
+
+    SortInventory();
+end
+
+local splitSlot = nil;
+local splitItemId = nil;
+
+-- Asks how much of the stack in a slot to split off.
+function SplitItemStack_Show(slotId)
+    local item = GetInventorySlotItem("player", slotId);
+    if not item or item:GetStackCount() < 2 then
+        return;
+    end
+
+    splitSlot = slotId;
+    splitItemId = item:GetId();
+    if StaticDialog_Show("SPLIT_ITEM", item:GetName(), item:GetStackCount() - 1) then
+        StaticDialog.editBox:SetText(tostring(math.floor(item:GetStackCount() / 2)));
+    end
+end
+
+-- Moves the entered amount into a free slot, in the bank if the stack lies there.
+function SplitItemStack_Accept(text)
+    local slotId = splitSlot;
+    splitSlot = nil;
+
+    -- The slot may hold something else by now.
+    local item = slotId and GetInventorySlotItem("player", slotId);
+    if not item or item:GetId() ~= splitItemId then
+        return;
+    end
+
+    local count = tonumber(text);
+    if not count or count ~= math.floor(count) or count < 1 or count >= item:GetStackCount() then
+        UIErrorFrame_AddMessage(string.format(Localize("SPLIT_ITEM_INVALID"), item:GetStackCount() - 1), "FFFF1900");
+        return;
+    end
+
+    local freeSlot;
+    if BankFrame_IsBankSlot(slotId) then
+        freeSlot = BankFrame_FindFreeBankSlot();
+    else
+        freeSlot = BankFrame_FindFreeInventorySlot();
+    end
+    if not freeSlot then
+        UIErrorFrame_AddMessage(Localize("SPLIT_ITEM_NO_SPACE"), "FFFF1900");
+        return;
+    end
+
+    SplitContainerItem(slotId, count, freeSlot);
+end
+
 function OpenInventory()
     if ( not CanOpenPanels() ) then
         return;

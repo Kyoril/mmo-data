@@ -1431,4 +1431,10 @@ strings =
 	(key = "UNIT_IN_CUTSCENE", string = "In einer Zwischensequenz")
 	(key = "CUTSCENE_SKIP_HINT", string = "Erneut Escape drücken, um zu überspringen")
 	(key = "MAP_QUEST_AREA", string = "Questgebiet")
+	(key = "INVENTORY_SORT", string = "Sortieren")
+	(key = "SPLIT_ITEM_PROMPT", string = "Wie viel möchtet Ihr von %s abteilen? (1 bis %d)")
+	(key = "SPLIT_ITEM_ACCEPT", string = "Teilen")
+	(key = "SPLIT_ITEM_INVALID", string = "Gebt eine Zahl zwischen 1 und %d ein.")
+	(key = "SPLIT_ITEM_NO_SPACE", string = "Es ist kein Platz für den abgeteilten Stapel frei.")
+	(key = "HELP_CMD_SORT", string = "Stapelt und sortiert Euer Inventar.")
 }

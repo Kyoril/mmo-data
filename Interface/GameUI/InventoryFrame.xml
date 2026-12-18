@@ -55,6 +55,25 @@
 			</Scripts>
 		</Frame>
 
+		<Frame name="InventorySortButton" inherits="GlueButton">
+			<Property name="Text" value="INVENTORY_SORT" />
+			<Property name="Font" value="InventoryCountFont" />
+
+			<Area>
+				<Anchor point="LEFT" relativeTo="PlayerMoney" offset="0" />
+				<Anchor point="V_CENTER" relativeTo="PlayerMoney" offset="0" />
+				<Size><AbsDimension x="200" y="57.6" /></Size>
+			</Area>
+
+			<Scripts>
+				<OnClick>
+					return function(this)
+						InventoryFrame_Sort();
+					end
+				</OnClick>
+			</Scripts>
+		</Frame>
+
 		<Frame name="BagContainer">
 			<Area>
 				<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="InventoryTitleBar" offset="0" />

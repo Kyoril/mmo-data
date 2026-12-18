@@ -358,6 +358,7 @@ local function SetupSearchWindows()
 		container:SetAnchor(A.TOP, A.BOTTOM, InventoryTitleBar, 72);
 	end
 	WayfinderEmpty:CopyVisuals(PlayerMoney);
+	WayfinderButton:CopyVisuals(InventorySortButton);
 
 	SpellBook:SetHeight(1344);
 	Wayfinder_CreateSearch(SpellBookBackground, 103, 40, "WAYFINDER_SPELL_SEARCH", SpellBook_SetSearch);
@@ -389,6 +390,48 @@ local function SetupSearchWindows()
 		button:SetAnchor(A.BOTTOM, A.BOTTOM, SpellBookBackground, -32);
 	end
 	SpellBookPageLabel:SetProperty("TextColor", "FFCCB58D");
+end
+
+-- Labels that get the bright classic gold from the shared XML, which Wayfinder replaces by its own.
+local function SoftenGoldLabels(frame)
+	if frame:GetProperty("TextColor") == "FFFFD100" then
+		frame:SetProperty("TextColor", "FFE4C38A");
+	end
+	for i = 0, frame:GetChildCount() - 1 do
+		SoftenGoldLabels(frame:GetChild(i));
+	end
+end
+
+-- Windows that mostly get their look from Skins.lua and only need a detail changed.
+local function SetupRemainingWindows()
+	SoftenGoldLabels(GameParent);
+	for _, template in ipairs({ TextSmall, ComboBoxItemTemplate }) do
+		template:SetProperty("TextColor", "FFE4C38A");
+	end
+	WayfinderEmpty:CopyVisuals(VendorFooter);
+	WayfinderEmpty:CopyVisuals(TrainerFooter);
+	WayfinderButton:CopyVisuals(VendorBuybackTabButton);
+	for i, button in ipairs({ EmoteListPrevPageButton, EmoteListNextPageButton }) do
+		WayfinderUtility:CopyVisuals(button);
+		button:SetProperty("Icon", Wayfinder_Art(i == 1 and "GlyphChevronLeft" or "GlyphChevronRight"));
+	end
+	for i = 1, 11 do
+		WayfinderPetActionSlot:CopyVisuals(_G["PetActionButton" .. i]);
+	end
+	WayfinderLevelXP:CopyVisuals(VigorBar);
+	VigorBar:SetProperty("Font", "WayfinderXPFont");
+end
+
+-- The one dialog all prompts share (invitations, destroying items, splitting stacks, ...).
+local function SetupStaticDialog()
+	WayfinderPanel:CopyVisuals(StaticDialog);
+	StaticDialogLabel:SetProperty("TextColor", "FFF1DFBE");
+	WayfinderSearchField:CopyVisuals(StaticDialogEditBox);
+	StaticDialogEditBox:SetProperty("EnabledTextColor", "FFF0E5D1");
+	StaticDialogEditBox:SetTextAreaOffset(Rect(20, 0, 20, 0));
+	for _, button in ipairs({ StaticDialogButton1, StaticDialogButton2, StaticDialogButton3 }) do
+		WayfinderButton:CopyVisuals(button);
+	end
 end
 
 local function SetupSystemWindows()
@@ -454,6 +497,8 @@ function Wayfinder_ApplyLayout()
 	SetupQuestWindows();
 	SetupSearchWindows();
 	SetupSystemWindows();
+	SetupStaticDialog();
+	SetupRemainingWindows();
 	SetupMinimap();
 	SetupQuestTracker();
 	for _, tooltip in ipairs({ GameTooltip, ItemCompareTooltip }) do

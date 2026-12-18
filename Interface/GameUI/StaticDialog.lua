@@ -1,6 +1,9 @@
 
 StaticDialogs = {}
 
+-- Space between the text (or edit box) and the buttons below it.
+local BUTTON_SPACING = 24;
+
 StaticDialogs["DEATH"] = {
 	text = Localize("YOU_DIED"),
 	button1 = Localize("DEATH_RELEASE"),
@@ -113,6 +116,18 @@ StaticDialogs["DESTROY_ITEM"] = {
 	OnCancel = function()
 		-- User cancelled, just clear the cursor
 		ClearCursorItem();
+	end,
+	timeout = 0,
+	exclusive = false
+};
+
+StaticDialogs["SPLIT_ITEM"] = {
+	text = Localize("SPLIT_ITEM_PROMPT"),
+	button1 = Localize("SPLIT_ITEM_ACCEPT"),
+	button2 = Localize("CANCEL"),
+	hasEditBox = true,
+	OnAccept = function()
+		SplitItemStack_Accept(StaticDialog.editBox:GetText());
 	end,
 	timeout = 0,
 	exclusive = false
@@ -280,7 +295,7 @@ function StaticDialog_Show(which, text_arg1, text_arg2)
 		button2:ClearAnchors();
 		button3:ClearAnchors();
 
-		button2:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, lastElement, 8);
+		button2:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, lastElement, BUTTON_SPACING);
 		button2:SetAnchor(AnchorPoint.H_CENTER, AnchorPoint.H_CENTER, lastElement, 0);
 		button2:SetWidth(180);
 		button2:SetText(StaticDialogs[which].button2);
@@ -298,7 +313,7 @@ function StaticDialog_Show(which, text_arg1, text_arg2)
 	   ( not StaticDialogs[which].DisplayButton2 or StaticDialogs[which].DisplayButton2() ) ) then
 		button1:ClearAnchors();
 		button2:ClearAnchors();
-		button1:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, lastElement, 8);
+		button1:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, lastElement, BUTTON_SPACING);
 		button1:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.H_CENTER, lastElement, -6);
 		button2:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, button1, 0);
 		button2:SetAnchor(AnchorPoint.LEFT, AnchorPoint.RIGHT, button1, 16);
@@ -313,7 +328,7 @@ function StaticDialog_Show(which, text_arg1, text_arg2)
 		button3:Hide();
 	else
 		button1:ClearAnchors();
-		button1:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, lastElement, 8);
+		button1:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, lastElement, BUTTON_SPACING);
 		button1:SetAnchor(AnchorPoint.H_CENTER, AnchorPoint.H_CENTER, lastElement, 0);
 		button2:Hide();
 		button3:Hide();
@@ -351,7 +366,7 @@ function StaticDialog_Show(which, text_arg1, text_arg2)
 	if (dialog.editBox) then
 		dialogHeight = dialogHeight + dialog.editBox:GetHeight() + 16;
 	end
-	dialogHeight = dialogHeight + 8 + button1:GetHeight() + 32;
+	dialogHeight = dialogHeight + BUTTON_SPACING + button1:GetHeight() + 32;
 	dialog:SetHeight(dialogHeight);
 
 	-- Show the glue dialog
