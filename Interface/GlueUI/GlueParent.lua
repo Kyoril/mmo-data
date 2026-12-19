@@ -16,6 +16,9 @@ local DRIFT_PAN_Y = 20;
 local PARALLAX_X = 46;					-- UI units at the screen edge
 local PARALLAX_Y = 26;
 local PARALLAX_FOLLOW = 2.5;			-- 1/s: how quickly the parallax follows the cursor
+-- The hall is a place around the character: there the drift and the cursor move the camera instead of
+-- the painting. World units per UI unit of the offsets above.
+local HALL_SWAY = 0.0022;
 local BACKDROP_WIDTH = 4100;
 local BACKDROP_HEIGHT = 2306;
 
@@ -157,5 +160,8 @@ function GlueParent_OnUpdate(this, elapsed)
 	local x = DRIFT_PAN_X * math.sin(stageTime * 0.043) + parallaxX;
 	local y = DRIFT_PAN_Y * math.cos(stageTime * 0.031) + parallaxY;
 	UpdateBackdrop(GlueBackdropGate, zoom, x, y);
-	UpdateBackdrop(GlueBackdropHall, zoom, x * 0.6, y * 0.6);
+	if GlueBackdropHall:IsVisible() then
+		GlueBackdropHall:SetProperty("SwayX", string.format("%.5f", x * HALL_SWAY));
+		GlueBackdropHall:SetProperty("SwayY", string.format("%.5f", -y * HALL_SWAY));
+	end
 end

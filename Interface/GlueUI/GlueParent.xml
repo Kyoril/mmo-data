@@ -26,12 +26,26 @@
 			</Visual>
 		</Frame>
 
-		<Frame name="GlueBackdropHall" inherits="GlueBackdropTemplate">
+		<!-- The hall as ground and wall around the selected character, seen by the camera of
+		     CharSelectPreview: the emblem on the floor (AnchorU/V) stays under the feet. GlueParent.lua
+		     lets the camera sway. Same painting as CharCreateBackdrop. -->
+		<Frame name="GlueBackdropHall" type="StageBackdrop" setAllPoints="true">
 			<Property name="Visible" value="false" />
-			<Visual>
-				<ImagerySection name="Art"><ImageComponent texture="Interface/GlueUI/BackgroundPH.htex" tint="FFA9AEB5" /></ImagerySection>
-				<StateImagery name="Enabled"><Layer><Section section="Art" /></Layer></StateImagery>
-			</Visual>
+			<Property name="Clickable" value="false" />
+			<Property name="MousePassThrough" value="true" />
+			<Property name="ModelFrame" value="CharSelectPreview" />
+			<Property name="Texture" value="Interface/GlueUI/BackgroundPH.htex" />
+			<Property name="Tint" value="FFA9AEB5" />
+			<Property name="ReferenceDistance" value="4.0" />
+			<Property name="ReferenceHeight" value="1.0" />
+			<Property name="AnchorU" value="0.5055" />
+			<Property name="AnchorV" value="0.710" />
+			<Property name="WallV" value="0.612" />
+			<Property name="PaintingScale" value="1.18" />
+			<Property name="ShadowTexture" value="Interface/GlueUI/Art/Glow.htex" />
+			<Property name="ShadowRadius" value="1.4" />
+			<Property name="ContactRadius" value="0.5" />
+			<Property name="ShadowColor" value="FF020304" />
 		</Frame>
 
 		<!-- Front door: what login and realm selection share. The screens themselves only own their column. -->
