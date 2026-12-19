@@ -18,8 +18,6 @@ CLASS_ICONS[2] = "Interface/GameUI/Themes/Wayfinder/Textures/Cleric.htex"
 CLASS_ICONS[3] = "Interface/GameUI/Themes/Wayfinder/Textures/Acolyte.htex"
 CLASS_ICONS[4] = "Interface/GameUI/Themes/Wayfinder/Textures/Scout.htex"
 
-charCreateBackdropZoomed = false;
-
 -- Two columns of choices, 536 wide with a 24 gap (the panel's content is 1096 wide).
 local COLUMN_STEP = 560;
 local CHOICE_HEIGHT = 104;
@@ -53,7 +51,8 @@ function CustomizationPropertyButton_UpdateValue(this)
 end
 
 -- The appearance page frames the head, except while the height changes: that only shows on the whole
--- body, in front of a camera which stands still.
+-- body, in front of a camera which stands still. CharCreateBackdrop is drawn through this camera, so it
+-- follows by itself.
 local function FramePreview(wholeBody)
 	CharCreateModel:SetProperty("Zoom", wholeBody and "5.0" or "2.25");
 	CharCreateModel:SetProperty("OffsetY", wholeBody and "1.00" or string.format("%.3f", 1.35 * GetCharacterHeight() / 100));
@@ -262,7 +261,7 @@ function CharCreate_Show()
 	NewCharacterNameBox:SetText("");
 	GlueStage_Show("create");
 	CharCreate:Show();
-	CharCreate_ShowSelectionPage(charCreateBackdropZoomed);
+	CharCreate_ShowSelectionPage();
 
 	-- The panel slides in from the left, the light comes up behind the character.
 	CharCreatePanel:SetOpacity(0);
@@ -274,19 +273,12 @@ function CharCreate_Show()
 	GlueMotion.Fade(CharCreateBackdrop, 1, 0.6);
 end
 
-function CharCreate_ShowSelectionPage(animateBackdrop)
+function CharCreate_ShowSelectionPage()
 	NewCharacterNameBox:ReleaseInput();
 	CharCreatePage2:Hide();
 	SetStep(1);
 	EnterPage(CharCreatePage1, false);
-	CharCreateModel:SetProperty("Zoom", "5.0");
-	CharCreateModel:SetProperty("OffsetY", "1.00");
-
-	if animateBackdrop ~= false and charCreateBackdropZoomed then
-		CharCreate:StopAnimation("BackgroundZoomIn");
-		CharCreate:PlayAnimation("BackgroundZoomOut");
-	end
-	charCreateBackdropZoomed = false;
+	FramePreview(true);
 end
 
 function CharCreate_ShowCustomizationPage()
@@ -295,9 +287,6 @@ function CharCreate_ShowCustomizationPage()
 	EnterPage(CharCreatePage2, true);
 	CharCreateShowOutfitButton:SetChecked(IsCharCreateOutfitVisible());
 	FramePreview(false);
-	CharCreate:StopAnimation("BackgroundZoomOut");
-	CharCreate:PlayAnimation("BackgroundZoomIn");
-	charCreateBackdropZoomed = true;
 	NewCharacterNameBox:CaptureInput();
 end
 

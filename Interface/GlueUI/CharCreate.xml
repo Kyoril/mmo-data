@@ -173,28 +173,24 @@
 
 	<Frame name="CharCreate" parent="GlueParent" setAllPoints="true">
 		<Property name="Visible" value="false" />
-		<Animations>
-			<Animation name="BackgroundZoomIn" duration="1.6" loop="false">
-				<Track property="Width" target="CharCreateBackdrop"><Keyframe time="0" value="3840" /><Keyframe time="0.1" value="4696" /><Keyframe time="0.2" value="5330" /><Keyframe time="0.3" value="5800" /><Keyframe time="0.4" value="6147" /><Keyframe time="0.5" value="6405" /><Keyframe time="0.65" value="6672" /><Keyframe time="0.8" value="6842" /><Keyframe time="1" value="6978" /><Keyframe time="1.25" value="7064" /><Keyframe time="1.6" value="7142" /></Track>
-				<Track property="Height" target="CharCreateBackdrop"><Keyframe time="0" value="2160" /><Keyframe time="0.1" value="2642" /><Keyframe time="0.2" value="2998" /><Keyframe time="0.3" value="3263" /><Keyframe time="0.4" value="3458" /><Keyframe time="0.5" value="3603" /><Keyframe time="0.65" value="3754" /><Keyframe time="0.8" value="3849" /><Keyframe time="1" value="3925" /><Keyframe time="1.25" value="3974" /><Keyframe time="1.6" value="4018" /></Track>
-				<Track property="PositionX" target="CharCreateBackdrop"><Keyframe time="0" value="0" /><Keyframe time="0.1" value="-428" /><Keyframe time="0.2" value="-745" /><Keyframe time="0.3" value="-980" /><Keyframe time="0.4" value="-1154" /><Keyframe time="0.5" value="-1283" /><Keyframe time="0.65" value="-1416" /><Keyframe time="0.8" value="-1501" /><Keyframe time="1" value="-1569" /><Keyframe time="1.25" value="-1612" /><Keyframe time="1.6" value="-1651" /></Track>
-				<Track property="PositionY" target="CharCreateBackdrop"><Keyframe time="0" value="0" /><Keyframe time="0.1" value="-201" /><Keyframe time="0.2" value="-349" /><Keyframe time="0.3" value="-459" /><Keyframe time="0.4" value="-541" /><Keyframe time="0.5" value="-601" /><Keyframe time="0.65" value="-664" /><Keyframe time="0.8" value="-704" /><Keyframe time="1" value="-735" /><Keyframe time="1.25" value="-756" /><Keyframe time="1.6" value="-774" /></Track>
-			</Animation>
-			<Animation name="BackgroundZoomOut" duration="1.6" loop="false">
-				<Track property="Width" target="CharCreateBackdrop"><Keyframe time="0" value="7142" /><Keyframe time="0.1" value="6286" /><Keyframe time="0.2" value="5652" /><Keyframe time="0.3" value="5182" /><Keyframe time="0.4" value="4835" /><Keyframe time="0.5" value="4577" /><Keyframe time="0.65" value="4310" /><Keyframe time="0.8" value="4140" /><Keyframe time="1" value="4004" /><Keyframe time="1.25" value="3918" /><Keyframe time="1.6" value="3840" /></Track>
-				<Track property="Height" target="CharCreateBackdrop"><Keyframe time="0" value="4018" /><Keyframe time="0.1" value="3536" /><Keyframe time="0.2" value="3180" /><Keyframe time="0.3" value="2915" /><Keyframe time="0.4" value="2720" /><Keyframe time="0.5" value="2575" /><Keyframe time="0.65" value="2424" /><Keyframe time="0.8" value="2329" /><Keyframe time="1" value="2253" /><Keyframe time="1.25" value="2204" /><Keyframe time="1.6" value="2160" /></Track>
-				<Track property="PositionX" target="CharCreateBackdrop"><Keyframe time="0" value="-1651" /><Keyframe time="0.1" value="-1223" /><Keyframe time="0.2" value="-906" /><Keyframe time="0.3" value="-671" /><Keyframe time="0.4" value="-497" /><Keyframe time="0.5" value="-368" /><Keyframe time="0.65" value="-235" /><Keyframe time="0.8" value="-150" /><Keyframe time="1" value="-82" /><Keyframe time="1.25" value="-39" /><Keyframe time="1.6" value="0" /></Track>
-				<Track property="PositionY" target="CharCreateBackdrop"><Keyframe time="0" value="-774" /><Keyframe time="0.1" value="-573" /><Keyframe time="0.2" value="-425" /><Keyframe time="0.3" value="-315" /><Keyframe time="0.4" value="-233" /><Keyframe time="0.5" value="-173" /><Keyframe time="0.65" value="-110" /><Keyframe time="0.8" value="-70" /><Keyframe time="1" value="-39" /><Keyframe time="1.25" value="-18" /><Keyframe time="1.6" value="0" /></Track>
-			</Animation>
-		</Animations>
-
-		<Frame name="CharCreateBackdrop" renderer="DefaultRenderer">
+		<!-- The painting as ground and wall around the character, seen by the camera of CharCreateModel: the
+		     emblem on the floor (AnchorU/V) stays under the feet whatever the camera does. The reference
+		     camera is the whole-body view, WallV the foot of the wall in the painting. -->
+		<Frame name="CharCreateBackdrop" type="StageBackdrop" setAllPoints="true">
 			<Property name="Clickable" value="false" />
-			<Area><Position><AbsDimension x="0" y="0" /></Position><Size><AbsDimension x="3840" y="2160" /></Size></Area>
-			<Visual>
-				<ImagerySection name="Art"><ImageComponent texture="Interface/GlueUI/BackgroundPH.htex" tint="FF9DA3AA" /></ImagerySection>
-				<StateImagery name="Enabled"><Layer><Section section="Art" /></Layer></StateImagery>
-			</Visual>
+			<Property name="ModelFrame" value="CharCreateModel" />
+			<Property name="Texture" value="Interface/GlueUI/BackgroundPH.htex" />
+			<Property name="Tint" value="FF9DA3AA" />
+			<Property name="ReferenceDistance" value="5.0" />
+			<Property name="ReferenceHeight" value="1.0" />
+			<Property name="AnchorU" value="0.5055" />
+			<Property name="AnchorV" value="0.710" />
+			<Property name="WallV" value="0.612" />
+			<Property name="PaintingScale" value="1.05" />
+			<Property name="ShadowTexture" value="Interface/GlueUI/Art/Glow.htex" />
+			<Property name="ShadowRadius" value="1.4" />
+			<Property name="ContactRadius" value="0.5" />
+			<Property name="ShadowColor" value="FF020304" />
 		</Frame>
 
 		<Frame name="CharCreateVeil" inherits="GlueVeilLeft">
@@ -219,10 +215,10 @@
 			<Property name="Zoom" value="5.0" />
 			<Property name="OffsetY" value="1.00" />
 			<Area>
-				<Anchor point="LEFT" offset="1360" />
-				<Anchor point="RIGHT" offset="-120" />
-				<Anchor point="TOP" offset="80" />
-				<Anchor point="BOTTOM" offset="-80" />
+				<Anchor point="LEFT" offset="1240" />
+				<Anchor point="RIGHT" />
+				<Anchor point="TOP" />
+				<Anchor point="BOTTOM" />
 			</Area>
 		</Frame>
 
@@ -237,7 +233,7 @@
 			</Visual>
 			<Area>
 				<Anchor point="H_CENTER" relativePoint="H_CENTER" relativeTo="CharCreateModel" />
-				<Anchor point="BOTTOM" relativePoint="BOTTOM" relativeTo="CharCreateModel" offset="-40" />
+				<Anchor point="BOTTOM" relativePoint="BOTTOM" relativeTo="CharCreateModel" offset="-120" />
 				<Size><AbsDimension x="720" y="88" /></Size>
 			</Area>
 			<Frame name="CharCreateRotateLeftButton" inherits="GlueIconButton">
