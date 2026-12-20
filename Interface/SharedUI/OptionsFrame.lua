@@ -1,4 +1,20 @@
 -- Copyright (C) 2019 - 2025, Kyoril. All rights reserved.
+-- The options dialog, shared by the GameUI and the GlueUI (login, character selection). The layout
+-- is OptionsFrame.xml; the look comes from the Theme*Visual frames and control templates of the UI
+-- that loads it (see the list at the top of OptionsFrame.xml).
+--
+-- Whatever differs between the two UIs is behind OptionsHost, which each fills in after loading this
+-- file (GameUI/OptionsHost.lua, GlueUI/GlueOptions.lua):
+--   categories          -> optional list of category ids to offer (nil = all of OPTIONS_CATEGORIES)
+--   Show(frame)         -> brings the dialog up
+--   Hide(frame)         -> closes it
+--   ShowTooltip(row, lines) -> shows the description of a setting next to the dialog; row is the
+--                          hovered row frame, lines a list of { text = ..., color = "AARRGGBB" }
+--   HideTooltip()
+--   ShowRestartNotice() -> tells the player that a changed setting needs a client restart
+--   OnOptionChanged(opt) -> optional; called after a cvar was written, for settings the UI has to
+--                          apply itself (the engine only watches its own console variables)
+OptionsHost = {};
 
 local ROW_HEIGHT = 80
 local HEADER_HEIGHT = 96
@@ -18,7 +34,6 @@ local LABEL_COLOR_DISABLED = "FF6A6A6A"
 local ROW_HIGHLIGHT_TINT = "30FFD100"
 local ROW_NO_HIGHLIGHT_TINT = "00000000"
 
-local TOOLTIP_WIDTH = 760
 local TOOLTIP_TITLE_COLOR = "FFFFFFFF"
 local TOOLTIP_TEXT_COLOR = "FFFFD100"
 local TOOLTIP_VALUE_COLOR = "FFD0D0D0"
@@ -48,8 +63,6 @@ local TOOLTIP_NOTE_COLOR = "FFAAAAAA"
 --                   while it is false
 --   indent       -> indent level of the label (1 for settings refining the one above)
 --   invert       -> (toggle) the checkbox shows the opposite of the boolean cvar
---   onChange     -> function called after the cvar was written, for settings the UI has to
---                   apply itself (the engine only watches its own console variables)
 --   needsRestart -> changing the setting takes effect after a client restart
 local OPTIONS_CATEGORIES;
 
@@ -640,7 +653,6 @@ OPTIONS_CATEGORIES = {
 				tooltipKey = "OPTIONS_TT_SHOW_ACTION_BAR_2",
 				cvar = "ShowActionBar2",
 				defaultValue = "0",
-				onChange = function() ActionBar_UpdateSecondBarVisibility(); end,
 			},
 			{
 				type = "toggle",
@@ -648,7 +660,6 @@ OPTIONS_CATEGORIES = {
 				tooltipKey = "OPTIONS_TT_SHOW_ACTION_COST",
 				cvar = "ActionBarShowCost",
 				defaultValue = "0",
-				onChange = function() ActionBar_UpdateButtons(); end,
 			},
 
 			{ type = "header", labelKey = "OPTIONS_HEADER_NAMEPLATES" },
@@ -821,6 +832,10 @@ OPTIONS_CATEGORIES = {
 	},
 }
 
+-- The categories this UI offers (OptionsHost.categories), in OPTIONS_CATEGORIES order. Built on load.
+local offeredCategories = {}
+local keyBindingsOffered = false
+
 local currentCategoryIndex = 1
 local categoryButtons = {}
 local originalValues = {}
@@ -864,8 +879,8 @@ local function OnOptionChanged(opt)
 		SetCVar("gxQuality", "custom");
 	end
 
-	if opt.onChange then
-		opt.onChange();
+	if OptionsHost.OnOptionChanged then
+		OptionsHost.OnOptionChanged(opt);
 	end
 
 	-- Other rows may depend on this one (enabled state, resolution list, render scale labels).
@@ -915,33 +930,19 @@ end
 -- Tooltips and row hover
 -- ─────────────────────────────────────────────────────────────
 
--- Places the tooltip right of the options window, level with the hovered row: the rows span the
--- whole window, so anchoring to the row itself would cover the settings.
-local function AnchorOptionTooltip(row)
-	GameTooltip_AnchorToFrame(OptionsFrame, "RIGHT");
-
-	local scale = GetUIScale();
-	local parent = GameTooltip:GetParent();
-	local parentHeight = parent:GetHeight() / scale.y;
-	local top = row:GetRect().top / scale.y;
-	local maxTop = parentHeight - GameTooltip:GetHeight() - 8;
-	if top > maxTop then top = maxTop; end
-	if top < 8 then top = 8; end
-
-	GameTooltip:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, parent, top);
-end
-
 local function ShowOptionTooltip(entry)
 	local opt = entry.opt;
 	if not opt.tooltipKey then
 		return;
 	end
 
-	GameTooltip_Clear();
-	GameTooltip:SetWidth(TOOLTIP_WIDTH);
+	local lines = {};
+	local function AddLine(text, color)
+		lines[#lines + 1] = { text = text, color = color };
+	end
 
-	GameTooltip_AddLine(Localize(opt.labelKey), TOOLTIP_LINE_LEFT, TOOLTIP_TITLE_COLOR);
-	GameTooltip_AddLine(Localize(opt.tooltipKey), TOOLTIP_LINE_LEFT, TOOLTIP_TEXT_COLOR);
+	AddLine(Localize(opt.labelKey), TOOLTIP_TITLE_COLOR);
+	AddLine(Localize(opt.tooltipKey), TOOLTIP_TEXT_COLOR);
 
 	-- What each choice does, the current one highlighted.
 	if opt.items then
@@ -950,25 +951,25 @@ local function ShowOptionTooltip(entry)
 		for _, item in ipairs(opt.items) do
 			if item.tipKey then
 				if first then
-					GameTooltip_AddLine(" ", TOOLTIP_LINE_LEFT, TOOLTIP_VALUE_COLOR);
+					AddLine(" ", TOOLTIP_VALUE_COLOR);
 					first = false;
 				end
 				local isCurrent = current ~= nil and ValuesEqual(item.value, current);
-				GameTooltip_AddLine(Localize(item.labelKey) .. ": " .. Localize(item.tipKey), TOOLTIP_LINE_LEFT,
+				AddLine(Localize(item.labelKey) .. ": " .. Localize(item.tipKey),
 					isCurrent and TOOLTIP_CURRENT_COLOR or TOOLTIP_VALUE_COLOR);
 			end
 		end
 	end
 
 	if not entry.enabled and opt.dependsOn then
-		GameTooltip_AddLine(" ", TOOLTIP_LINE_LEFT, TOOLTIP_NOTE_COLOR);
-		GameTooltip_AddLine(Localize(opt.type == "resolution" and "OPTIONS_TT_RESOLUTION_FULLSCREEN" or "OPTIONS_TT_REQUIRES_PARENT"),
-			TOOLTIP_LINE_LEFT, TOOLTIP_NOTE_COLOR);
+		AddLine(" ", TOOLTIP_NOTE_COLOR);
+		AddLine(Localize(opt.type == "resolution" and "OPTIONS_TT_RESOLUTION_FULLSCREEN" or "OPTIONS_TT_REQUIRES_PARENT"),
+			TOOLTIP_NOTE_COLOR);
 	end
 
 	if opt.needsRestart then
-		GameTooltip_AddLine(" ", TOOLTIP_LINE_LEFT, TOOLTIP_NOTE_COLOR);
-		GameTooltip_AddLine(Localize("OPTIONS_TT_NEEDS_RESTART"), TOOLTIP_LINE_LEFT, TOOLTIP_NOTE_COLOR);
+		AddLine(" ", TOOLTIP_NOTE_COLOR);
+		AddLine(Localize("OPTIONS_TT_NEEDS_RESTART"), TOOLTIP_NOTE_COLOR);
 	end
 
 	-- What the hardware detection recommends, like the quality presets assign it.
@@ -979,12 +980,11 @@ local function ShowOptionTooltip(entry)
 		recommended = FormatOptionValue(opt, recommendedPresetValues[opt.cvar]);
 	end
 	if recommended then
-		GameTooltip_AddLine(" ", TOOLTIP_LINE_LEFT, TOOLTIP_VALUE_COLOR);
-		GameTooltip_AddLine(Localize("OPTIONS_TT_RECOMMENDED") .. " |c" .. TOOLTIP_CURRENT_COLOR .. recommended, TOOLTIP_LINE_LEFT, TOOLTIP_TITLE_COLOR);
+		AddLine(" ", TOOLTIP_VALUE_COLOR);
+		AddLine(Localize("OPTIONS_TT_RECOMMENDED") .. " |c" .. TOOLTIP_CURRENT_COLOR .. recommended, TOOLTIP_TITLE_COLOR);
 	end
 
-	AnchorOptionTooltip(entry.row);
-	GameTooltip:Show();
+	OptionsHost.ShowTooltip(entry.row, lines);
 end
 
 local function UpdateRowVisual(entry)
@@ -1010,7 +1010,7 @@ end
 local function OnRowLeave(entry)
 	entry.hovered = false;
 	UpdateRowVisual(entry);
-	GameTooltip:Hide();
+	OptionsHost.HideTooltip();
 end
 
 -- Hovering any part of a row (label, widget, the slider's buttons ...) counts as hovering the row.
@@ -1391,7 +1391,7 @@ end
 
 local function BuildContent(options)
 	ComboBox_Close();
-	GameTooltip:Hide();
+	OptionsHost.HideTooltip();
 	OptionsScrollContent:RemoveAllChildren();
 	settingRows = {};
 
@@ -1635,14 +1635,36 @@ function OptionsFrame_SelectCategory(index)
 	OptionsKeyWarningFrame:Hide();
 	UpdateScrollClipTop();
 
-	local cat = OPTIONS_CATEGORIES[index];
+	local cat = offeredCategories[index];
 	if cat then
 		if cat.type == "keybinding" then
 			settingRows = {};
-			GameTooltip:Hide();
+			OptionsHost.HideTooltip();
 			BuildKeyBindingContent();
 		else
 			BuildContent(cat.options);
+		end
+	end
+end
+
+-- Picks the categories this UI offers. Without OptionsHost.categories that is all of them.
+local function CollectOfferedCategories()
+	local wanted = nil;
+	if OptionsHost.categories then
+		wanted = {};
+		for _, id in ipairs(OptionsHost.categories) do
+			wanted[id] = true;
+		end
+	end
+
+	offeredCategories = {};
+	keyBindingsOffered = false;
+	for _, cat in ipairs(OPTIONS_CATEGORIES) do
+		if wanted == nil or wanted[cat.id] then
+			offeredCategories[#offeredCategories + 1] = cat;
+			if cat.type == "keybinding" then
+				keyBindingsOffered = true;
+			end
 		end
 	end
 end
@@ -1651,7 +1673,7 @@ local function BuildCategoryButtons()
 	categoryButtons = {};
 	local yOffset = 8;
 
-	for i, cat in ipairs(OPTIONS_CATEGORIES) do
+	for i, cat in ipairs(offeredCategories) do
 		local btn = OptionsCatButtonTemplate:Clone();
 		btn:SetText(Localize(cat.labelKey));
 		btn:SetCheckable(true);
@@ -1696,10 +1718,10 @@ end
 -- Frame lifecycle
 -- ─────────────────────────────────────────────────────────────
 
--- Calls fn(cvar, defaultValue) for every cvar an option stores, including the switch of a
+-- Calls fn(cvar, defaultValue) for every cvar an offered option stores, including the switch of a
 -- toggle-slider row.
 local function ForEachOptionCvar(fn)
-	for _, cat in ipairs(OPTIONS_CATEGORIES) do
+	for _, cat in ipairs(offeredCategories) do
 		if cat.options then
 			for _, opt in ipairs(cat.options) do
 				if opt.cvar then
@@ -1713,7 +1735,16 @@ local function ForEachOptionCvar(fn)
 	end
 end
 
+-- Adding the frame to its parent from Lua runs OnLoad at once, and the load of the whole UI runs
+-- it again.
+local loaded = false;
+
 function OptionsFrame_OnLoad(self)
+	if loaded then
+		return;
+	end
+	loaded = true;
+
 	OptionsTitleBar:GetChild(0):SetClickedHandler(function()
 		OptionsFrame_Cancel();
 	end);
@@ -1733,6 +1764,7 @@ function OptionsFrame_OnLoad(self)
 		OptionsContentScrollBar:SetValue(OptionsContentScrollBar:GetValue() - delta * OptionsContentScrollBar:GetStep());
 	end);
 
+	CollectOfferedCategories();
 	BuildCategoryButtons();
 end
 
@@ -1743,8 +1775,8 @@ function OptionsFrame_OnShow(self)
 		originalValues[cvar] = GetCVar(cvar) or defaultValue or "";
 	end);
 
-	-- Snapshot key bindings.
-	originalKeyBindings = GetKeyBindings() or {};
+	-- Snapshot key bindings. A UI that does not offer them leaves them alone entirely.
+	originalKeyBindings = keyBindingsOffered and GetKeyBindings() or {};
 
 	OptionsKeyWarningFrame:Hide();
 	UpdateScrollClipTop();
@@ -1759,15 +1791,15 @@ function OptionsFrame_Toggle()
 	if OptionsFrame:IsVisible() then
 		OptionsFrame_Cancel();
 	else
-		ShowUIPanel(OptionsFrame);
+		OptionsHost.Show(OptionsFrame);
 	end
 end
 
 local function CloseOptions()
 	ComboBox_Close();
-	GameTooltip:Hide();
+	OptionsHost.HideTooltip();
 	settingRows = {};
-	HideUIPanel(OptionsFrame);
+	OptionsHost.Hide(OptionsFrame);
 end
 
 function OptionsFrame_Okay()
@@ -1786,11 +1818,13 @@ function OptionsFrame_Okay()
 	end);
 
 	RunConsoleCommand("saveconfig");
-	SaveBindings();
+	if keyBindingsOffered then
+		SaveBindings();
+	end
 	CloseOptions();
 
 	if restartNeeded then
-		StaticDialog_Show("RESTART_REQUIRED");
+		OptionsHost.ShowRestartNotice();
 	end
 end
 
@@ -1809,19 +1843,21 @@ function OptionsFrame_Cancel()
 	end
 
 	-- Revert key bindings: wipe all current bindings, re-apply originals.
-	local currentBindings = GetKeyBindings() or {};
-	for key, _ in pairs(currentBindings) do
-		UnbindKey(key);
-	end
-	for key, action in pairs(originalKeyBindings) do
-		SetBinding(key, action);
+	if keyBindingsOffered then
+		local currentBindings = GetKeyBindings() or {};
+		for key, _ in pairs(currentBindings) do
+			UnbindKey(key);
+		end
+		for key, action in pairs(originalKeyBindings) do
+			SetBinding(key, action);
+		end
 	end
 
 	CloseOptions();
 end
 
 function OptionsFrame_Defaults()
-	local cat = OPTIONS_CATEGORIES[currentCategoryIndex];
+	local cat = offeredCategories[currentCategoryIndex];
 	if not cat then return; end
 
 	if cat.type == "keybinding" then

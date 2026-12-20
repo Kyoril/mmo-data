@@ -1,0 +1,272 @@
+<?xml version="1.0" ?>
+<!-- Copyright (C) 2019 - 2025, Kyoril. All rights reserved. -->
+<!-- The Glue look of the windows shared with the GameUI (Interface/SharedUI: the options dialog and
+     the combo box popup). Those layouts name their imagery and a few templates by the GameUI's theme
+     names (Theme*Visual, TitleBar); this file provides them in the Glue design language, so it has to
+     load before the shared layouts. Buttons, scroll bar and thumb come from GlueTemplates.xml, which
+     uses the same template names as the GameUI on purpose. -->
+<UiLayout>
+	<!-- Window title bar: Cinzel title on the left, a hairline below. Child 0 = close button. -->
+	<Frame name="TitleBar" renderer="DefaultRenderer">
+		<Property name="Font" value="AlestiaWindowTitleFont" />
+		<Visual>
+			<ImagerySection name="Title">
+				<TextComponent color="FFEDE3CF" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="24" right="96" bottom="10" /></Area></TextComponent>
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="4DD7C29A"><Area><Inset left="8" right="8" top="86" bottom="2" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Title" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Title" /></Layer></StateImagery>
+		</Visual>
+		<Area><Size><AbsDimension x="1000" y="90" /></Size></Area>
+
+		<Frame name="CloseButton" inherits="GlueScrollArrow">
+			<Property name="Icon" value="Interface/Icons/fg4_iconsGold_close_result.htex" />
+			<Area>
+				<Anchor point="TOP" offset="8" />
+				<Anchor point="RIGHT" offset="-8" />
+				<Size><AbsDimension x="64" y="64" /></Size>
+			</Area>
+		</Frame>
+	</Frame>
+
+	<!-- ===== Window ====================================================================================== -->
+
+	<Frame name="ThemeLootFrameVisual">
+		<Visual>
+			<ImagerySection name="Surface">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="28" rightSize="28" topSize="28" bottomSize="28" tint="F70E1217" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="28" rightSize="28" topSize="28" bottomSize="28" tint="73D7C29A" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Surface" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Surface" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- The two wells of the dialog: the category list and the settings. -->
+	<Frame name="ThemeOptionsCategoryPanelVisual">
+		<Visual>
+			<ImagerySection name="Well">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="24" rightSize="24" topSize="24" bottomSize="24" tint="8007090C" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="24" rightSize="24" topSize="24" bottomSize="24" tint="26D7C29A" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Well" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeOptionsContentPanelVisual">
+		<Visual>
+			<ImagerySection name="Well">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="24" rightSize="24" topSize="24" bottomSize="24" tint="8007090C" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="24" rightSize="24" topSize="24" bottomSize="24" tint="26D7C29A" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Well" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- The wells have rims of their own, so the separator between them stays empty here. -->
+	<Frame name="ThemeOptionsSeparatorVisual">
+		<Visual>
+			<StateImagery name="Enabled" />
+		</Visual>
+	</Frame>
+
+	<!-- ===== Categories ================================================================================== -->
+
+	<!-- Category entry (checked = selected): the list row look, a warm fade and a gold bar when chosen. -->
+	<Frame name="ThemeOptionsCatButtonTemplateVisual">
+		<Visual>
+			<ImagerySection name="HoverFade"><ImageComponent texture="Interface/GlueUI/Art/FadeH.htex" tint="1FFFF2D9" /></ImagerySection>
+			<ImagerySection name="SelectedFade">
+				<ImageComponent texture="Interface/GlueUI/Art/FadeH.htex" tint="66C99A4E" />
+				<BorderComponent texture="Interface/GlueUI/GlueListAccent.htex" borderSize="12" tint="FFE3C78F"><Area><Inset top="14" bottom="14" /></Area></BorderComponent>
+			</ImagerySection>
+			<ImagerySection name="Caption">
+				<TextComponent color="FFCFC6B4" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="32" right="0" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoverFade" /><Section section="Caption" color="FFFFF6E2" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="HoverFade" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Caption" color="FF666D73" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="SelectedFade" /><Section section="Caption" color="FFFFF0D0" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="SelectedFade" /><Section section="Caption" color="FFFFF6E2" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="SelectedFade" /><Section section="Caption" color="FFFFF0D0" /></Layer></StateImagery>
+			<StateImagery name="DisabledChecked"><Layer><Section section="SelectedFade" /><Section section="Caption" color="FF8A8A8A" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- ===== Rows ======================================================================================== -->
+
+	<!-- Section header: gold capitals over a hairline. -->
+	<Frame name="ThemeOptionsHeaderRowLabelVisual">
+		<Visual>
+			<ImagerySection name="Text">
+				<TextComponent color="FFE3C78F" horzAlign="LEFT" vertAlign="BOTTOM"><Area><Inset bottom="14" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeOptionsHeaderRowRuleVisual">
+		<Visual>
+			<ImagerySection name="Rule"><ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="59D7C29A" /></ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Rule" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- Row label: LabelColor follows the row state (OptionsFrame.lua). -->
+	<Frame name="ThemeOptionsRowLabelTemplateVisual">
+		<Property name="LabelColor" value="FFFFFFFF" />
+		<Visual>
+			<ImagerySection name="Text"><TextComponent color="$LabelColor" horzAlign="LEFT" vertAlign="CENTER" /></ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- Row background: a fade from the left while the row is hovered (HighlightTint, set from Lua). -->
+	<Frame name="ThemeOptionsToggleRowTemplateVisual">
+		<Property name="HighlightTint" value="00000000" />
+		<Visual>
+			<ImagerySection name="Highlight"><ImageComponent texture="Interface/GlueUI/Art/FadeH.htex" tint="$HighlightTint" /></ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Highlight" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Highlight" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- Value next to a slider ("80%"). -->
+	<Frame name="ThemeOptionsValueLabelTemplateVisual">
+		<Visual>
+			<ImagerySection name="Text"><TextComponent color="FFE3C78F" horzAlign="RIGHT" vertAlign="CENTER" /></ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Text" color="FF666D73" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- ===== Widgets ===================================================================================== -->
+
+	<!-- Checkbox, as GlueCheckbox draws it: ink box, hairline rim, a gold square when checked. -->
+	<Frame name="ThemeOptionsCheckboxTemplateVisual">
+		<Visual>
+			<ImagerySection name="Box">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="14" rightSize="14" topSize="14" bottomSize="14" tint="D90A0D11" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="14" rightSize="14" topSize="14" bottomSize="14" tint="80D7C29A" />
+			</ImagerySection>
+			<ImagerySection name="Hover">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="14" rightSize="14" topSize="14" bottomSize="14" tint="FFE3C78F" />
+			</ImagerySection>
+			<ImagerySection name="Check">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="10" rightSize="10" topSize="10" bottomSize="10" tint="FFE3C78F"><Area><Inset all="16" /></Area></BorderComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Box" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Box" /><Section section="Hover" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Box" /><Section section="Hover" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Box" color="80FFFFFF" /></Layer></StateImagery>
+			<StateImagery name="NormalChecked"><Layer><Section section="Box" /><Section section="Check" /></Layer></StateImagery>
+			<StateImagery name="HoveredChecked"><Layer><Section section="Box" /><Section section="Hover" /><Section section="Check" /></Layer></StateImagery>
+			<StateImagery name="PushedChecked"><Layer><Section section="Box" /><Section section="Hover" /><Section section="Check" /></Layer></StateImagery>
+			<StateImagery name="DisabledChecked"><Layer><Section section="Box" color="80FFFFFF" /><Section section="Check" color="66FFFFFF" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- Slider: a hairline track between the two arrow buttons; the thumb is ThumbButtonTemplate. -->
+	<Frame name="ThemeOptionsSliderTemplateVisual">
+		<Visual>
+			<ImagerySection name="Track">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="59D7C29A"><Area><Inset left="80" right="80" top="39" bottom="39" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Track" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Track" color="66FFFFFF" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- Combo box: the text field look, the rim turning gold while hovered or open. -->
+	<Frame name="ThemeOptionsComboBoxWidgetVisual">
+		<Visual>
+			<ImagerySection name="Field">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="D90A0D11" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="66D7C29A" />
+			</ImagerySection>
+			<ImagerySection name="FieldActive">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="E6141A21" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="FFE3C78F" />
+			</ImagerySection>
+			<ImagerySection name="Caption">
+				<TextComponent color="FFE6DAC2" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="24" right="60" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Field" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="FieldActive" /><Section section="Caption" color="FFFFF6E2" /></Layer></StateImagery>
+			<StateImagery name="Open"><Layer><Section section="FieldActive" /><Section section="Caption" color="FFFFF6E2" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Field" color="80FFFFFF" /><Section section="Caption" color="FF666D73" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeOptionsComboArrowIconVisual">
+		<Visual>
+			<ImagerySection name="Glyph"><ImageComponent texture="Interface/GlueUI/Art/ChevronDown.htex" tint="FFB8B1A3" /></ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Glyph" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Glyph" color="40FFFFFF" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- The popup of a combo box and its entries. -->
+	<Frame name="ThemeComboBoxDropdownFrameVisual">
+		<Visual>
+			<ImagerySection name="Surface">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="FA0E1217" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="B3D7C29A" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Surface" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeComboBoxItemTemplateVisual">
+		<Property name="TextColor" value="FFE6DAC2" />
+		<Visual>
+			<ImagerySection name="Hover"><ImageComponent texture="Interface/GlueUI/Art/FadeH.htex" tint="59C99A4E" /></ImagerySection>
+			<ImagerySection name="Caption">
+				<TextComponent color="$TextColor" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="16" right="8" /></Area></TextComponent>
+			</ImagerySection>
+			<ImagerySection name="CaptionHover">
+				<TextComponent color="FFFFF6E2" horzAlign="LEFT" vertAlign="CENTER"><Area><Inset left="16" right="8" /></Area></TextComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Hover" /><Section section="CaptionHover" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Hover" /><Section section="CaptionHover" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Caption" color="FF666D73" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<!-- ===== Key bindings ================================================================================ -->
+
+	<!-- Not offered on the Glue screens today, but the shared layout declares the rows. -->
+	<Frame name="ThemeKeyBindSlot1ButtonVisual">
+		<Visual>
+			<ImagerySection name="Rest">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="B3121820" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="66D7C29A" />
+			</ImagerySection>
+			<ImagerySection name="Hover">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="D91C232B" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="FFE3C78F" />
+			</ImagerySection>
+			<ImagerySection name="Caption"><TextComponent color="FFE6DAC2" horzAlign="CENTER" vertAlign="CENTER" /></ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Rest" /><Section section="Caption" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Hover" /><Section section="Caption" color="FFFFF6E2" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Hover" /><Section section="Caption" color="FFD9CCB2" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Rest" /><Section section="Caption" color="FF666D73" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeOptionsKeyWarningFrameVisual">
+		<Visual>
+			<ImagerySection name="Surface">
+				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="CC2A1410" />
+				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="18" rightSize="18" topSize="18" bottomSize="18" tint="99E58B78" />
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Surface" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeOptionsKeyWarningTextVisual">
+		<Visual>
+			<ImagerySection name="Text"><TextComponent color="FFE58B78" horzAlign="CENTER" vertAlign="CENTER" /></ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Text" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+</UiLayout>

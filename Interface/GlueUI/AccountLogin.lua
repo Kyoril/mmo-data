@@ -40,6 +40,17 @@ local function FocusFirstEmptyField()
 	end
 end
 
+-- For whatever opens above the login screen (the options dialog): gives up the keyboard, and takes
+-- it back afterwards.
+function AccountLogin_ReleaseFields()
+	AccountNameField:ReleaseInput();
+	AccountPasswordField:ReleaseInput();
+end
+
+function AccountLogin_FocusFields()
+	FocusFirstEmptyField();
+end
+
 -- Shows the login screen (with its entrance) on the gate stage.
 function AccountLogin_Show()
 	GlueStage_Show("gate");

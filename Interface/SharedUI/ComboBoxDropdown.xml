@@ -16,11 +16,13 @@
 	</Frame>
 
 	<!--
-		Global dropdown popup frame.
-		parent="GameParent" ensures it renders above all other game UI frames.
-		Positioned and sized in Lua (ComboBox_Open) based on the clicked ComboBox.
+		Global dropdown popup frame, shared by the GameUI and the GlueUI. It has no parent: the UI
+		adds it to a full-screen frame while its TOC loads (GameUI/OptionsHost.lua,
+		GlueUI/GlueOptions.lua), so it renders above the windows of that UI.
+		Positioned and sized in C++ (ComboBox::Open) based on the clicked ComboBox.
+		The UI provides ThemeComboBoxItemTemplateVisual and ThemeComboBoxDropdownFrameVisual.
 	-->
-	<Frame name="ComboBoxDropdownFrame" parent="GameParent" renderer="DefaultRenderer">
+	<Frame name="ComboBoxDropdownFrame" renderer="DefaultRenderer">
 		<Property name="Visible" value="false" />
 
 		<Visual inherits="ThemeComboBoxDropdownFrameVisual" />

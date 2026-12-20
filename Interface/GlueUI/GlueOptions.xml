@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<!-- Copyright (C) 2019 - 2025, Kyoril. All rights reserved. -->
+<!-- Where the shared options dialog lives on the Glue screens: a layer above the screens and below the
+     message dialogs, which dims what is behind it while the dialog is open. GlueOptions.lua adds the
+     shared frames (OptionsFrame, ComboBoxDropdownFrame) to it and fills in OptionsHost. -->
+<UiLayout>
+	<Script file="GlueOptions.lua" />
+
+	<!-- One line of the tooltip; the text wraps at the tooltip's width. -->
+	<Frame name="GlueOptionsTooltipLine" inherits="GlueNote">
+		<Property name="TextColor" value="FFEDE3CF" />
+	</Frame>
+
+	<Frame name="GlueOptionsLayer" parent="GlueParent" setAllPoints="true" frameLevel="7">
+		<Property name="Visible" value="false" />
+
+		<!-- Swallows clicks, so nothing behind the dialog reacts while it is open. -->
+		<Frame name="GlueOptionsDim" inherits="GlueFill" setAllPoints="true">
+			<Property name="FillColor" value="A6040608" />
+			<Property name="Clickable" value="true" />
+			<Property name="MousePassThrough" value="false" />
+		</Frame>
+
+		<!-- What a setting does, shown right of the dialog while its row is hovered. GlueOptions.lua
+		     fills it with one GlueOptionsTooltipLine per line. -->
+		<Frame name="GlueOptionsTooltip" inherits="GluePanel">
+			<Property name="Visible" value="false" />
+			<Property name="Clickable" value="false" />
+			<Property name="MousePassThrough" value="true" />
+			<Property name="FillColor" value="F70E1217" />
+			<Property name="RimColor" value="73D7C29A" />
+			<Area>
+				<Anchor point="LEFT" />
+				<Anchor point="TOP" />
+				<Size><AbsDimension x="720" y="200" /></Size>
+			</Area>
+		</Frame>
+	</Frame>
+</UiLayout>

@@ -4,7 +4,6 @@ Wayfinder.toc
 #Themes/Legacy/Theme.toc
 GameTemplates.xml
 GameParent.xml
-ComboBoxDropdown.xml
 ZoneText.xml
 ArrivalFrame.xml
 CutsceneFrame.xml
@@ -51,7 +50,12 @@ LootRollFrame.xml
 DamageMeter.xml
 
 GameMenu.xml
-OptionsFrame.xml
+
+# Shared with the GlueUI (Interface/SharedUI); OptionsHost.lua puts them under GameParent.
+../SharedUI/ComboBoxDropdown.xml
+../SharedUI/OptionsFrame.xml
+OptionsHost.lua
+
 LootMethodFrame.xml
 ContextMenu.xml
 GameTooltip.xml

@@ -94,18 +94,17 @@
 					<Size><AbsDimension x="1600" y="38" /></Size>
 				</Area>
 			</Frame>
+		</Frame>
 
-			<!-- Leaving is always available on the front door, out of the way at the bottom right. -->
-			<Frame name="GlueQuitButton" inherits="GlueLinkButton">
-				<Property name="Text" value="QUIT" />
-				<Area>
-					<Anchor point="RIGHT" offset="-120" />
-					<Anchor point="BOTTOM" offset="-56" />
-				</Area>
-				<Scripts>
-					<OnClick>return function(this) RunConsoleCommand("quit"); end</OnClick>
-				</Scripts>
-			</Frame>
+		<!-- Settings and leaving are always available on the front door, out of the way at the bottom
+		     right. Not part of GlueFrontdoor: the screens are full-screen frames above it, and a hit
+		     test never falls through one of those to a sibling below. So this sits above the screens
+		     (and below the options and dialogs), no larger than its two links. -->
+		<Frame name="GlueFrontdoorActions" inherits="GlueSystemButtons" frameLevel="5">
+			<Area>
+				<Anchor point="RIGHT" offset="-120" />
+				<Anchor point="BOTTOM" offset="-56" />
+			</Area>
 		</Frame>
 
 		<!-- Covers everything at start-up and fades out once the screens are ready. Above the screens. -->

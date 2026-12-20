@@ -19,6 +19,7 @@
        danger     FFE58B78  destructive hover -->
 <UiLayout xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://mmo-dev.net/ Ui.xsd">
 	<Script file="GlueMotion.lua" />
+	<Script file="GlueTemplates.lua" />
 
 	<!-- Fonts. DefaultSmall and DefaultHeader keep their names: the client and older code refer to them. -->
 	<Font name="DefaultSmall" file="Interface/GameUI/Themes/BlueGold/Fonts/PTSerif-Regular.ttf" size="32" outline="0" shadowX="1.0" shadowY="1.0" />
@@ -28,6 +29,11 @@
 	<Font name="GlueButtonFont" file="Interface/GameUI/Themes/BlueGold/Fonts/Cinzel.ttf" size="32" outline="0" shadowX="0" shadowY="0" />
 	<Font name="GlueButtonLargeFont" file="Interface/GameUI/Themes/BlueGold/Fonts/Cinzel.ttf" size="40" outline="0" shadowX="0" shadowY="0" />
 	<Font name="GlueTitleFont" file="Interface/GameUI/Themes/BlueGold/Fonts/Cinzel.ttf" size="66" outline="0" shadowX="2.0" shadowY="2.0" />
+	<!-- The fonts the shared options dialog (Interface/SharedUI) asks for by their GameUI names. -->
+	<Font name="SmallLabelFont" file="Interface/GameUI/Themes/BlueGold/Fonts/PTSerif-Regular.ttf" size="28" outline="0" shadowX="1.0" shadowY="1.0" />
+	<Font name="AlestiaWindowTitleFont" file="Interface/GameUI/Themes/BlueGold/Fonts/Cinzel.ttf" size="40" outline="0" shadowX="1.0" shadowY="1.0" />
+	<!-- Values inside the dialog's combo boxes, which are sized for the GameUI's smaller body text. -->
+	<Font name="GlueOptionsValueFont" file="Interface/GameUI/Themes/BlueGold/Fonts/PTSerif-Regular.ttf" size="25" outline="0" shadowX="1.0" shadowY="1.0" />
 	<Font name="GlueHeroFont" file="Interface/GameUI/Themes/BlueGold/Fonts/Cinzel.ttf" size="108" outline="0" shadowX="3.0" shadowY="3.0" />
 
 	<!-- ===== Text ======================================================================================== -->
@@ -159,10 +165,11 @@
 
 	<!-- ===== Buttons ===================================================================================== -->
 
-	<!-- Secondary button: flat ink, hairline rim that turns gold on hover. -->
+	<!-- Secondary button: flat ink, hairline rim that turns gold on hover. Icon is optional: a small
+	     square button shows it instead of a caption (the slider arrows of the options dialog). -->
 	<Frame name="GlueButton" type="Button" renderer="ButtonRenderer">
 		<Property name="Font" value="GlueButtonFont" />
-		<Property name="Icon" />
+		<Property name="Icon" value="" />
 		<Visual>
 			<ImagerySection name="Rest">
 				<BorderComponent texture="Interface/GlueUI/Art/PanelFill.htex" borderSize="24" leftSize="24" rightSize="24" topSize="24" bottomSize="24" tint="B3121820" />
@@ -181,10 +188,13 @@
 				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="24" rightSize="24" topSize="24" bottomSize="24" tint="26A0A0A0" />
 			</ImagerySection>
 			<ImagerySection name="Caption"><TextComponent color="FFE6DAC2" horzAlign="CENTER" vertAlign="CENTER" /></ImagerySection>
-			<StateImagery name="Normal"><Layer><Section section="Rest" /><Section section="Caption" /></Layer></StateImagery>
-			<StateImagery name="Hovered"><Layer><Section section="Hover" /><Section section="Caption" color="FFFFF6E2" /></Layer></StateImagery>
-			<StateImagery name="Pushed"><Layer><Section section="Press" /><Section section="Caption" color="FFD9CCB2" /></Layer></StateImagery>
-			<StateImagery name="Disabled"><Layer><Section section="Off" /><Section section="Caption" color="FF666D73" /></Layer></StateImagery>
+			<ImagerySection name="Glyph">
+				<ImageComponent><Area><Inset all="16" /></Area><PropertyValue property="Icon" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="Rest" /><Section section="Caption" /><Section section="Glyph" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="Hover" /><Section section="Caption" color="FFFFF6E2" /><Section section="Glyph" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="Press" /><Section section="Caption" color="FFD9CCB2" /><Section section="Glyph" color="FFC8C8C8" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Off" /><Section section="Caption" color="FF666D73" /><Section section="Glyph" color="66808080" /></Layer></StateImagery>
 		</Visual>
 		<Area><Size><AbsDimension x="440" y="112" /></Size></Area>
 	</Frame>
@@ -270,6 +280,25 @@
 			<StateImagery name="Disabled"><Layer><Section section="Caption" color="FF5E656B" /></Layer></StateImagery>
 		</Visual>
 		<Area><Size><AbsDimension x="320" y="72" /></Size></Area>
+	</Frame>
+
+	<!-- Settings and Quit side by side: what every Glue screen offers in a corner. Anchor it by its
+	     RIGHT edge; GlueSystemButtons_OnLoad (GlueParent.lua) fits the links to their captions, lines
+	     them up from the right and wires the clicks. Child 0 = Settings, child 1 = Quit. -->
+	<Frame name="GlueSystemButtons">
+		<Property name="Clickable" value="false" />
+		<Area><Size><AbsDimension x="640" y="72" /></Size></Area>
+		<Frame name="GlueSystemSettingsLink" inherits="GlueLinkButton">
+			<Property name="Text" value="SETTINGS" />
+			<Area><Anchor point="RIGHT" /><Anchor point="TOP" /></Area>
+		</Frame>
+		<Frame name="GlueSystemQuitLink" inherits="GlueLinkButton">
+			<Property name="Text" value="QUIT" />
+			<Area><Anchor point="RIGHT" /><Anchor point="TOP" /></Area>
+		</Frame>
+		<Scripts>
+			<OnLoad>return function(this) GlueSystemButtons_OnLoad(this); end</OnLoad>
+		</Scripts>
 	</Frame>
 
 	<!-- Square icon button (paging, customization arrows). Icon is a white glyph, tinted per state. -->

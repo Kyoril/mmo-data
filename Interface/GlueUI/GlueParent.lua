@@ -48,11 +48,6 @@ local function GlueFields_Update()
 	end
 end
 
--- Fits a link button to its caption.
-function GlueLink_Fit(button)
-	button:SetWidth(button:GetTextWidth() + 48);
-end
-
 -- Shows the stage of a screen: "gate" (login, realms: gate art and the front door), "hall"
 -- (characters) or "create" (character creation draws its own backdrop).
 function GlueStage_Show(stage)
@@ -64,8 +59,10 @@ function GlueStage_Show(stage)
 	if stage == "gate" then
 		GlueMotion.Fade(GlueBackdropGate, 1, STAGE_FADE_SECONDS);
 		GlueMotion.Fade(GlueFrontdoor, 1, STAGE_FADE_SECONDS * 0.6);
+		GlueMotion.Fade(GlueFrontdoorActions, 1, STAGE_FADE_SECONDS * 0.6);
 	else
 		GlueMotion.Fade(GlueFrontdoor, 0, STAGE_FADE_SECONDS * 0.4);
+		GlueMotion.Fade(GlueFrontdoorActions, 0, STAGE_FADE_SECONDS * 0.4);
 	end
 
 	if stage == "hall" then
@@ -96,7 +93,6 @@ end
 
 function GlueParent_OnLoad(this)
 	GlueSceneFade:SetOpacity(1);
-	GlueLink_Fit(GlueQuitButton);
 
 	-- The client fires this once the screens can show (at once with the painted stage).
 	this:RegisterEvent("GLUE_SCENE_READY", function(frame)

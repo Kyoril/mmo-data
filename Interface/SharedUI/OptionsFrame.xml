@@ -1,5 +1,20 @@
 <?xml version="1.0" ?>
 <UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
+	<!--
+		The options dialog, shared by the GameUI and the GlueUI. Layout and logic live here; the look
+		and the surroundings come from the UI that loads this file, which has to provide:
+
+		  Templates   GlueButton, TitleBar (child 0 = close button), VerticalScrollBar,
+		              ThumbButtonTemplate
+		  Visuals     ThemeLootFrameVisual, ThemeKeyBindSlot1ButtonVisual and the ThemeOptions*Visual
+		              frames referenced below
+		  Fonts       DefaultSmall, SmallLabelFont, AlestiaWindowTitleFont
+		  Lua         the OptionsHost functions (see OptionsFrame.lua), ComboBox_Toggle / ComboBox_Close
+		              (ComboBoxDropdown.xml)
+
+		OptionsFrame has no parent: the UI adds it to the frame it belongs under while its TOC loads
+		(GameUI/OptionsHost.lua, GlueUI/GlueOptions.lua).
+	-->
 	<Script file="OptionsFrame.lua" />
 
 	<!-- Category button template (radio-style: checked = selected) -->
@@ -400,7 +415,7 @@
 	<!-- ══════════════════════════════════════════════════════════
 	     Main Options Frame — same border style as TalentFrame / LootMethodFrame
 	     ══════════════════════════════════════════════════════════ -->
-	<Frame name="OptionsFrame" parent="GameParent" renderer="DefaultRenderer">
+	<Frame name="OptionsFrame" renderer="DefaultRenderer">
 		<Property name="Visible" value="false" />
 
 		<Visual inherits="ThemeLootFrameVisual" />

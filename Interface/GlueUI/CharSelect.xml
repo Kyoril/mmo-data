@@ -135,16 +135,14 @@
 				</Frame>
 			</Frame>
 
-			<!-- Top corners: back to the realms on the left, quit on the right. -->
+			<!-- Top corners: back to the realms on the left, settings and quit on the right. -->
 			<Frame name="ChangeRealmButton" inherits="GlueLinkButton">
 				<Property name="Text" value="CHANGE_REALM" />
 				<Area><Anchor point="LEFT" offset="120" /><Anchor point="TOP" offset="72" /></Area>
 				<Scripts><OnClick>return function(this) CharSelect_ChangeRealm(); end</OnClick></Scripts>
 			</Frame>
-			<Frame name="CharSelectQuitButton" inherits="GlueLinkButton">
-				<Property name="Text" value="QUIT" />
+			<Frame name="CharSelectSystemButtons" inherits="GlueSystemButtons">
 				<Area><Anchor point="RIGHT" offset="-120" /><Anchor point="TOP" offset="72" /></Area>
-				<Scripts><OnClick>return function(this) RunConsoleCommand("quit"); end</OnClick></Scripts>
 			</Frame>
 
 			<!-- The card strip. CharSelect.lua sizes it to the visible cards and places them. -->

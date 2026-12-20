@@ -9,3 +9,11 @@ CharSelect.xml
 CharCreate.xml
 
 GlueDialog.xml
+
+# The options dialog and its dropdown are shared with the GameUI (Interface/SharedUI). They take their
+# look from GlueOptionsSkin.xml, which therefore loads first; GlueOptions.xml then gives them a place
+# above the screens and below the dialogs (it adds a dialog of its own, hence after GlueDialog.xml).
+GlueOptionsSkin.xml
+../SharedUI/ComboBoxDropdown.xml
+../SharedUI/OptionsFrame.xml
+GlueOptions.xml

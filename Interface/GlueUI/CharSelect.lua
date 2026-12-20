@@ -378,7 +378,7 @@ local function CharSelect_OnMouseMove(self, x, y, deltaX, deltaY)
 end
 
 local function CharSelect_OnKeyDown(frame, key, isRepeat)
-	if not CharSelect:IsVisible() or GlueDialog:IsVisible() or CharCreate:IsVisible() or enteringWorld then
+	if not CharSelect:IsVisible() or GlueDialog:IsVisible() or GlueOptions_IsOpen() or CharCreate:IsVisible() or enteringWorld then
 		return
 	end
 
@@ -417,7 +417,6 @@ function CharSelect_OnLoad(self)
 	end
 
 	GlueLink_Fit(ChangeRealmButton)
-	GlueLink_Fit(CharSelectQuitButton)
 	GlueLink_Fit(CharDeleteButton)
 end
 
@@ -447,7 +446,7 @@ local function PlayEntrance()
 		end
 	end
 
-	for index, frame in ipairs({ CharSelectEnterButton, ChangeRealmButton, CharSelectQuitButton, CharDeleteButton, CharRosterHint }) do
+	for index, frame in ipairs({ CharSelectEnterButton, ChangeRealmButton, CharSelectSystemButtons, CharDeleteButton, CharRosterHint }) do
 		frame:SetOpacity(0)
 		GlueMotion.Fade(frame, 1, 0.4, 0.45 + index * 0.04)
 	end
@@ -506,7 +505,7 @@ end
 -- character screen is the active screen and the selected character is allowed into the world, so
 -- it behaves exactly like clicking the enter button.
 function CharSelect_OnEnterWorldRequested()
-	if not CharSelect:IsVisible() or CharCreate:IsVisible() or GlueDialog:IsVisible() then
+	if not CharSelect:IsVisible() or CharCreate:IsVisible() or GlueDialog:IsVisible() or GlueOptions_IsOpen() then
 		return
 	end
 

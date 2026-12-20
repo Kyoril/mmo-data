@@ -188,7 +188,7 @@ local function MoveSelection(step)
 end
 
 local function RealmList_OnKeyDown(frame, key, isRepeat)
-	if not RealmListFrame:IsVisible() or GlueDialog:IsVisible() then
+	if not RealmListFrame:IsVisible() or GlueDialog:IsVisible() or GlueOptions_IsOpen() then
 		return
 	end
 
