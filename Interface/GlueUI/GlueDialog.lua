@@ -209,6 +209,35 @@ GlueDialogs["ENTER_WORLD_FAILED"] = {
 }
 
 
+-- The world is full: the character waits for a place and enters by itself.
+GlueDialogs["LOGIN_QUEUE"] = {
+	busy = true,
+	text = "LOGIN_QUEUE_TEXT",
+	button1 = "CANCEL",
+	button2 = nil,
+	OnAccept = function()
+		realmConnector:LeaveLoginQueue()
+	end,
+	OnCancel = function()
+	end
+}
+
+-- Shows the position in the login queue. An open dialog only changes its text.
+function LoginQueue_OnStatus(frame, position)
+	local text = string.format(Localize("LOGIN_QUEUE_TEXT"), position)
+	if GlueDialog.which == "LOGIN_QUEUE" then
+		GlueDialogLabel:SetText(text)
+	else
+		GlueDialog_Show("LOGIN_QUEUE", text)
+	end
+end
+
+-- There is a place for the character that waited. The client has selected it.
+function LoginQueue_OnReady()
+	GlueDialog_Hide()
+	EnterWorld()
+end
+
 -- Indexed by mmo::auth::session_kick_reason: why a server terminated the session. Used when the
 -- disconnect was deliberate, so the player is told what happened instead of seeing the generic
 -- REALM_DISCONNECTED text. An unknown code falls back to that generic text.
