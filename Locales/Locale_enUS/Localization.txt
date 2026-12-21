@@ -71,6 +71,8 @@ strings =
 	(key = "REALM_SHUTDOWN_IN_MINUTE", string = "[System] Realm shutdown in %s minute.")
 	(key = "REALM_SHUTDOWN_IN_SECONDS", string = "[System] Realm shutdown in %s seconds.")
 	(key = "REALM_SHUTDOWN_CANCELLED", string = "[System] Realm shutdown cancelled.")
+	(key = "WORLD_NOTICE_GROUP_FULL", string = "There is no room in your group's world right now. You will join them as soon as there is.")
+	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "You have changed worlds too often. You will join your group later.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "You have been disconnected because the realm is shutting down.")
 	(key = "CHAR_DISABLED", string = "Disabled")
 	(key = "CHAR_COUNT_FORMAT", string = "Characters: %d")
