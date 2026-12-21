@@ -41,6 +41,14 @@ function UnitLevel_GetColor(unit)
     return UNIT_LEVEL_COLOR_TRIVIAL;
 end
 
+local function SetLevelVisible(frame, visible)
+    if visible then
+        frame:Show();
+    else
+        frame:Hide();
+    end
+end
+
 -- Shows the target's level: in the diamond on the health bar (Wayfinder, which hides the portrait)
 -- and in the portrait caption of the other themes. A skull stands in for hostile targets far above.
 function TargetFrame_UpdateLevel(target)
@@ -48,19 +56,21 @@ function TargetFrame_UpdateLevel(target)
     local levelText = skull and "" or tostring(target:GetLevel());
     local color = UnitLevel_GetColor(target);
 
-    TargetPortraitLevel:SetText(skull and "??" or levelText);
+    local elite = target:IsElite();
+    local wayfinder = GameUITheme and GameUITheme.Wayfinder;
+    local caption = elite and TargetPortraitEliteLevel or TargetPortraitLevel;
+    caption:SetText(skull and "??" or levelText);
+    SetLevelVisible(TargetPortraitLevel, not elite);
+    SetLevelVisible(TargetPortraitEliteLevel, elite);
 
-    if GameUITheme and GameUITheme.Wayfinder then
-        TargetLevelBadge:SetText(levelText);
-        TargetLevelBadge:SetProperty("TextColor", color);
-        if skull then
-            TargetLevelSkull:Show();
-        else
-            TargetLevelSkull:Hide();
-        end
-        TargetLevelBadge:Show();
-    else
-        TargetLevelBadge:Hide();
+    SetLevelVisible(TargetLevelBadge, wayfinder and not elite);
+    SetLevelVisible(TargetEliteLevelBadge, wayfinder and elite);
+    if wayfinder then
+        local badge = elite and TargetEliteLevelBadge or TargetLevelBadge;
+        local icon = elite and TargetEliteLevelSkull or TargetLevelSkull;
+        badge:SetText(levelText);
+        badge:SetProperty("TextColor", color);
+        SetLevelVisible(icon, skull);
     end
 end
 

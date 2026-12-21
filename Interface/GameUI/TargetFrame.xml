@@ -42,6 +42,18 @@
 					<Anchor point="BOTTOM" offset="18" />
 				</Area>
 			</Frame>
+			<Frame name="TargetPortraitEliteLevel" renderer="DefaultRenderer">
+				<Property name="Visible" value="false" />
+				<Property name="Clickable" value="false" />
+				<Property name="Font" value="TargetLevelFont" />
+				<Property name="TextColor" value="FFFFFFFF" />
+				<Area>
+					<Size><AbsDimension x="84" y="62" /></Size>
+					<Anchor point="H_CENTER" offset="0" />
+					<Anchor point="BOTTOM" offset="25" />
+				</Area>
+				<Visual inherits="NameplateEliteLevelTemplate" />
+			</Frame>
 		</Frame>
 		<Frame name="TargetName" inherits="TextSmall">
 			<Property name="TextColor" value="FFF0E7D6" />
@@ -170,6 +182,28 @@
 						</Layer>
 					</StateImagery>
 				</Visual>
+			</Frame>
+		</Frame>
+		<Frame name="TargetEliteLevelBadge" renderer="DefaultRenderer">
+			<Property name="Visible" value="false" />
+			<Property name="Clickable" value="false" />
+			<Property name="Enabled" value="false" />
+			<Property name="Font" value="TargetLevelFont" />
+			<Property name="TextColor" value="FFFFD24F" />
+			<Area>
+				<Size><AbsDimension x="96" y="76" /></Size>
+				<Anchor point="RIGHT" offset="2" relativeTo="TargetHealthBar" relativePoint="LEFT" />
+				<Anchor point="V_CENTER" offset="0" relativeTo="TargetHealthBar" relativePoint="V_CENTER" />
+			</Area>
+			<Visual inherits="NameplateEliteLevelTemplate" />
+			<Frame name="TargetEliteLevelSkull" inherits="NameplateSkullTemplate">
+				<Property name="Visible" value="false" />
+				<Property name="Clickable" value="false" />
+				<Area>
+					<Size><AbsDimension x="38" y="38" /></Size>
+					<Anchor point="H_CENTER" offset="0" />
+					<Anchor point="V_CENTER" offset="0" />
+				</Area>
 			</Frame>
 		</Frame>
 		<Frame name="TargetFrameClick" setAllPoints="true">

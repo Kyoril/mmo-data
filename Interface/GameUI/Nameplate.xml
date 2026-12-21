@@ -77,6 +77,27 @@
 		</Area>
 	</Frame>
 
+	<!-- Both target layouts reuse this crest. Keep the template childless for NameplateFrame. -->
+	<Frame name="NameplateEliteLevelTemplate" renderer="DefaultRenderer">
+		<Property name="Font" value="NameplateLevelFont" />
+		<Property name="TextColor" value="FFFFD24F" />
+		<Area>
+			<Size><AbsDimension x="72" y="56" /></Size>
+		</Area>
+		<Visual>
+			<ImagerySection name="Crest">
+				<ImageComponent texture="Interface/GameUI/EliteLevel.htex" />
+				<TextComponent color="$TextColor" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Enabled">
+				<Layer><Section section="Crest" /></Layer>
+			</StateImagery>
+			<StateImagery name="Disabled">
+				<Layer><Section section="Crest" /></Layer>
+			</StateImagery>
+		</Visual>
+	</Frame>
+
 	<Frame name="NameplateSkullTemplate" renderer="DefaultRenderer">
 		<Visual>
 			<ImagerySection name="Skull">
