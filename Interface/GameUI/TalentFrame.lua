@@ -502,6 +502,7 @@ end
 
 function TalentFrame_OnLoad(self)
     self:RegisterEvent("PLAYER_TALENT_UPDATE", TalentFrame_Update)
+    self:RegisterEvent("PLAYER_CHANGED_SHARD", TalentFrame_Update)
     self:RegisterEvent("PLAYER_LEVEL_UP", TalentFrame_Update)
     self:RegisterEvent("PLAYER_ENTER_WORLD", function(frame)
         -- Another character may use another class with another canvas.

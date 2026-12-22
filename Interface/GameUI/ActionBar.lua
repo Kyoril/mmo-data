@@ -582,6 +582,7 @@ function ActionBar_OnLoad(self)
     self:RegisterEvent("SPELL_LEARNED", ActionBar_UpdateButtons);
     self:RegisterEvent("PLAYER_SPELLS_CHANGED", ActionBar_UpdateButtons);
     self:RegisterEvent("PLAYER_ENTER_WORLD", ActionBar_UpdateButtons);
+    self:RegisterEvent("PLAYER_CHANGED_SHARD", ActionBar_UpdateButtons);
     self:RegisterEvent("ACTION_BAR_CHANGED", ActionBar_UpdateButtons);
     
     self:RegisterEvent("LOOT_ITEM_RECEIVED", ActionBar_UpdateButtons);

@@ -224,6 +224,7 @@ function EmoteList_OnLoad(self)
     -- Rebuild the list whenever the known emote set changes (login sync, new unlock).
     self:RegisterEvent("EMOTES_CHANGED", EmoteList_EmotesChanged);
     self:RegisterEvent("PLAYER_ENTER_WORLD", EmoteList_EmotesChanged);
+    self:RegisterEvent("PLAYER_CHANGED_SHARD", EmoteList_EmotesChanged);
 
     for i = 1, EMOTES_PER_PAGE do
         local button = _G["EmoteListButton" .. string.format("%02d", i)];

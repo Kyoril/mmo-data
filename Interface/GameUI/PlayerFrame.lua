@@ -55,6 +55,7 @@ end
 
 function PlayerFrame_OnLoad(self)
     self:RegisterEvent("PLAYER_ENTER_WORLD", PlayerFrame_OnEnterWorld);
+    self:RegisterEvent("PLAYER_CHANGED_SHARD", PlayerFrame_Update);
     self:RegisterEvent("COMBAT_MODE_CHANGED", PlayerFrame_OnCombatModeChanged);
     self:RegisterEvent("PLAYER_HEALTH_CHANGED", PlayerFrame_Update);
     self:RegisterEvent("PLAYER_POWER_CHANGED", PlayerFrame_Update);
