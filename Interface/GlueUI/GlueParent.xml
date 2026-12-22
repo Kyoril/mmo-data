@@ -96,15 +96,39 @@
 			</Frame>
 		</Frame>
 
-		<!-- Settings and leaving are always available on the front door, out of the way at the bottom
-		     right. Not part of GlueFrontdoor: the screens are full-screen frames above it, and a hit
-		     test never falls through one of those to a sibling below. So this sits above the screens
-		     (and below the options and dialogs), no larger than its two links. -->
-		<Frame name="GlueFrontdoorActions" inherits="GlueSystemButtons" frameLevel="5">
+		<!-- What every screen offers, in one bar at the top centre: Change Realm (characters only),
+		     Settings and Quit. The screens are full-screen frames, and a hit test never falls through one
+		     of those to a sibling below. So the bar sits above the screens (and below the options and
+		     dialogs), no larger than its links: GlueSystemBar_Update sizes and places them. -->
+		<Frame name="GlueSystemBar" renderer="DefaultRenderer" frameLevel="5">
+			<Property name="Clickable" value="false" />
+			<Visual>
+				<ImagerySection name="Backing">
+					<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="99070A0D" />
+					<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="4DD7C29A"><Area><Inset left="0" right="0" top="90" bottom="0" /></Area></ImageComponent>
+				</ImagerySection>
+				<StateImagery name="Enabled"><Layer><Section section="Backing" /></Layer></StateImagery>
+			</Visual>
 			<Area>
-				<Anchor point="RIGHT" offset="-120" />
-				<Anchor point="BOTTOM" offset="-56" />
+				<Anchor point="H_CENTER" />
+				<Anchor point="TOP" />
+				<Size><AbsDimension x="800" y="92" /></Size>
 			</Area>
+			<Frame name="GlueChangeRealmLink" inherits="GlueLinkButton">
+				<Property name="Text" value="CHANGE_REALM" />
+				<Area><Anchor point="LEFT" /><Anchor point="TOP" offset="14" /></Area>
+				<Scripts><OnClick>return function(this) CharSelect_ChangeRealm(); end</OnClick></Scripts>
+			</Frame>
+			<Frame name="GlueSettingsLink" inherits="GlueLinkButton">
+				<Property name="Text" value="SETTINGS" />
+				<Area><Anchor point="LEFT" /><Anchor point="TOP" offset="14" /></Area>
+				<Scripts><OnClick>return function(this) GlueOptions_Show(); end</OnClick></Scripts>
+			</Frame>
+			<Frame name="GlueQuitLink" inherits="GlueLinkButton">
+				<Property name="Text" value="QUIT" />
+				<Area><Anchor point="LEFT" /><Anchor point="TOP" offset="14" /></Area>
+				<Scripts><OnClick>return function(this) RunConsoleCommand("quit"); end</OnClick></Scripts>
+			</Frame>
 		</Frame>
 
 		<!-- Covers everything at start-up and fades out once the screens are ready. Above the screens. -->

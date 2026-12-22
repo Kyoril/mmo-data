@@ -50,18 +50,45 @@ function CustomizationPropertyButton_UpdateValue(this)
 	end
 end
 
+-- The camera moves between two framings: the whole body and a close-up of the head. They are also the
+-- limits of the player's own zoom, which moves on the line between them.
+local BODY_DISTANCE = 5.0;
+local BODY_OFFSET = 1.0;
+local HEAD_DISTANCE = 2.25;
+local HEAD_OFFSET = 1.35;			-- at 100% body height
+
+local previewZoom = 0;				-- 0 = whole body, 1 = head
+local previewZoomChosen = false;	-- the player zoomed, so changing an option leaves the camera alone
+
+-- The model frame eases the camera to its new place. CharCreateBackdrop is drawn through this camera,
+-- so it follows by itself.
+local function SetPreviewZoom(zoom)
+	previewZoom = math.max(0, math.min(1, zoom));
+	local headOffset = HEAD_OFFSET * GetCharacterHeight() / 100;
+	CharCreateModel:SetProperty("Zoom", string.format("%.3f", BODY_DISTANCE + (HEAD_DISTANCE - BODY_DISTANCE) * previewZoom));
+	CharCreateModel:SetProperty("OffsetY", string.format("%.3f", BODY_OFFSET + (headOffset - BODY_OFFSET) * previewZoom));
+end
+
 -- The appearance page frames the head, except while the height changes: that only shows on the whole
--- body, in front of a camera which stands still. CharCreateBackdrop is drawn through this camera, so it
--- follows by itself.
+-- body, in front of a camera which stands still.
 local function FramePreview(wholeBody)
-	CharCreateModel:SetProperty("Zoom", wholeBody and "5.0" or "2.25");
-	CharCreateModel:SetProperty("OffsetY", wholeBody and "1.00" or string.format("%.3f", 1.35 * GetCharacterHeight() / 100));
+	previewZoomChosen = false;
+	SetPreviewZoom(wholeBody and 0 or 1);
+end
+
+-- The player's own zoom, by the mouse wheel or the buttons. Positive amounts move closer. It lasts until
+-- the page or the body height changes.
+local function ZoomPreview(amount)
+	previewZoomChosen = true;
+	SetPreviewZoom(previewZoom + amount);
 end
 
 function CustomizationPropertyButton_Cycle(this, forward)
 	CycleCustomizationProperty(this.userData, forward);
 	CustomizationPropertyButton_UpdateValue(this);
-	FramePreview(false);
+	if not previewZoomChosen then
+		FramePreview(false);
+	end
 end
 
 local function CreateHeightRow()
@@ -131,7 +158,13 @@ function OnRaceChanged()
 end
 
 function OnClassChanged()
-	UpdateChecks(CharClassList, GetCharacterClass());
+	local classId = GetCharacterClass();
+	UpdateChecks(CharClassList, classId);
+
+	-- Localize returns the key itself for a class nobody has written a hint for yet.
+	local key = "CLASS_HINT_" .. classId;
+	local hint = Localize(key);
+	CharClassHint:SetText(hint ~= key and hint or "");
 end
 
 function OnGenderChanged()
@@ -259,6 +292,7 @@ function CharCreate_Show()
 	CharSelect:Hide();
 	CharCreate_ResetRotation();
 	NewCharacterNameBox:SetText("");
+	CharCreate_OnNameChanged();
 	GlueStage_Show("create");
 	CharCreate:Show();
 	CharCreate_ShowSelectionPage();
@@ -325,10 +359,75 @@ function CharCreate_NameLength(text)
 	return count;
 end
 
+-- The name. The field itself only takes the letters and the length the realm accepts (MaxLength and
+-- AllowedCharacters in CharCreate.xml). Once the player stops typing the realm is asked whether the
+-- name is free; CHAR_NAME_CHECKED brings the answer. A name that is too short or taken locks the button.
+local MIN_NAME_LENGTH = 3;
+local NAME_CHECK_DELAY = 0.4;		-- seconds without a change before the realm is asked
+local NAME_AVAILABLE = 0;			-- game::character_name_result
+local NAME_IN_USE = 1;
+local ERROR_NAME_IN_USE = 2;		-- CHAR_CREATION_FAILED code
+local NAME_NEUTRAL = "FF9AA1A6";
+local NAME_GOOD = "FF9CC48A";
+local NAME_BAD = "FFE08A72";
+
+local nameCheckDelay = nil;			-- seconds until the realm is asked, nil if there is nothing to ask
+
+local function SetNameStatus(key, color, canCreate)
+	NewCharacterNameStatus:SetText(key and Localize(key) or "");
+	NewCharacterNameStatus:SetProperty("TextColor", color);
+	if canCreate then
+		CharCreateSubmitButton:Enable();
+	else
+		CharCreateSubmitButton:Disable();
+	end
+end
+
+function CharCreate_OnNameChanged()
+	local length = CharCreate_NameLength(NewCharacterNameBox:GetText());
+	if length < MIN_NAME_LENGTH then
+		nameCheckDelay = nil;
+		SetNameStatus(length > 0 and "CHAR_NAME_STATUS_TOO_SHORT" or nil, NAME_NEUTRAL, false);
+		return;
+	end
+
+	-- Until the answer is there the name counts as usable: the realm checks it again on creation.
+	nameCheckDelay = NAME_CHECK_DELAY;
+	SetNameStatus(nil, NAME_NEUTRAL, true);
+end
+
+local function CharCreate_OnNameChecked(self, name, result)
+	-- An answer about a name that was changed meanwhile says nothing.
+	if name ~= NewCharacterNameBox:GetText() then
+		return;
+	end
+	if result == NAME_AVAILABLE then
+		SetNameStatus("CHAR_NAME_STATUS_AVAILABLE", NAME_GOOD, true);
+	else
+		SetNameStatus(result == NAME_IN_USE and "CHAR_NAME_STATUS_IN_USE" or "CHAR_NAME_STATUS_INVALID", NAME_BAD, false);
+	end
+end
+
+local function UpdateNameCheck(elapsed)
+	if not nameCheckDelay then
+		return;
+	end
+	nameCheckDelay = nameCheckDelay - elapsed;
+	if nameCheckDelay <= 0 then
+		nameCheckDelay = nil;
+		CheckCharacterName(NewCharacterNameBox:GetText());
+	end
+end
+
 function CharCreate_Submit()
+	-- The enter key gets here as well
+	if not CharCreateSubmitButton:IsEnabled(false) then
+		return;
+	end
+
 	local name = NewCharacterNameBox:GetText();
 
-	if CharCreate_NameLength(name) < 3 then
+	if CharCreate_NameLength(name) < MIN_NAME_LENGTH then
 		GlueDialog_Show("CHAR_CREATE_NAME_TOO_SHORT");
 		return;
 	end
@@ -343,6 +442,7 @@ function CharCreate_Submit()
 	end
 
 	GlueDialog_Show("CREATING_CHARACTER");
+	CharSelect_ExpectNewCharacter();
 	CreateCharacter(name);
 end
 
@@ -370,6 +470,14 @@ local ROTATE_TAP_EASE = 12;			-- how quickly the rest of that step is turned (pe
 local rotateDrag = nil;		-- { x, rotating } while the left button is down beside the panel
 local rotateHold = nil;		-- { direction, turned } while a rotate button is held
 local rotatePending = 0;	-- degrees of short presses still to turn
+
+-- Zooming: the mouse wheel, or the two zoom buttons. A press zooms one step, holding it goes on.
+local ZOOM_WHEEL_STEP = 0.15;		-- share of the whole zoom range per wheel notch
+local ZOOM_TAP_STEP = 0.2;
+local ZOOM_HOLD_DELAY = 0.25;		-- seconds before a held button goes on zooming
+local ZOOM_HOLD_SPEED = 0.8;		-- share of the range per second
+
+local zoomHold = nil;		-- { direction, time } while a zoom button is held
 
 function CharCreate_ResetRotation()
 	rotateDrag = nil;
@@ -423,7 +531,37 @@ local function SetupRotateButton(button, direction)
 	end);
 end
 
+function CharCreate_OnMouseWheel(self, delta)
+	if GlueDialog:IsVisible() then
+		return;
+	end
+	ZoomPreview(delta * ZOOM_WHEEL_STEP);
+end
+
+-- direction: 1 moves closer, -1 away.
+local function SetupZoomButton(button, direction)
+	button:SetOnMouseDownHandler(function(self, mouseButton)
+		if mouseButton == LEFT_MOUSE_BUTTON then
+			zoomHold = { direction = direction, time = 0 };
+			ZoomPreview(direction * ZOOM_TAP_STEP);
+		end
+	end);
+	button:SetOnMouseUpHandler(function(self, mouseButton)
+		if mouseButton == LEFT_MOUSE_BUTTON then
+			zoomHold = nil;
+		end
+	end);
+end
+
 function CharCreate_OnUpdate(self, elapsed)
+	UpdateNameCheck(elapsed);
+
+	if zoomHold then
+		zoomHold.time = zoomHold.time + elapsed;
+		if zoomHold.time > ZOOM_HOLD_DELAY then
+			ZoomPreview(zoomHold.direction * ZOOM_HOLD_SPEED * elapsed);
+		end
+	end
 	if rotateHold then
 		local degrees = ROTATE_HOLD_SPEED * elapsed;
 		rotateHold.turned = rotateHold.turned + degrees;
@@ -443,18 +581,29 @@ function CharCreate_OnHide(self)
 	rotateDrag = nil;
 	rotateHold = nil;
 	rotatePending = 0;
+	zoomHold = nil;
+	nameCheckDelay = nil;
 end
 
 -- From OnLoad: the loader copies the templates' script handlers onto the buttons after this file
 -- ran, which would drop handlers set at file scope.
-function CharCreate_SetupRotation()
+function CharCreate_SetupPreviewControls()
 	CharCreate:SetOnMouseDownHandler(CharCreate_OnMouseDown);
 	CharCreate:SetOnMouseUpHandler(CharCreate_OnMouseUp);
 	CharCreate:SetOnMouseMoveHandler(CharCreate_OnMouseMove);
 	SetupRotateButton(CharCreateRotateLeftButton, -1);
 	SetupRotateButton(CharCreateRotateRightButton, 1);
+	CharCreate:SetOnMouseWheelHandler(CharCreate_OnMouseWheel);
+	SetupZoomButton(CharCreateZoomOutButton, -1);
+	SetupZoomButton(CharCreateZoomInButton, 1);
 end
 
+CharCreate:RegisterEvent("CHAR_NAME_CHECKED", CharCreate_OnNameChecked);
+
 CharCreate:RegisterEvent("CHAR_CREATION_FAILED", function(self, errorCode)
+	if errorCode == ERROR_NAME_IN_USE then
+		CharCreate_OnNameChecked(self, NewCharacterNameBox:GetText(), NAME_IN_USE);
+	end
+	CharSelect_ForgetNewCharacter();
 	GlueDialog_Show("CHAR_CREATION_ERROR", CHAR_CREATION_ERROR_STRING[errorCode]);
 end)

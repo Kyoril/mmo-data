@@ -23,7 +23,7 @@ local KEY_LEFT = 0x25
 local KEY_RIGHT = 0x27
 local KEY_DELETE = 0x2E
 
-local HEADER_TOP = 96
+local HEADER_TOP = 132
 
 local CLASS_GLYPHS = {
 	[0] = "Interface/GameUI/Themes/Wayfinder/Textures/Mage.htex",
@@ -47,6 +47,10 @@ local selectedIndex = -1
 
 -- Guid of the selected character, kept across character list refreshes (create, delete).
 local selectedGuid = nil
+
+-- Guids known when a new character was requested, or nil. The realm answers with a refreshed character
+-- list; the one guid not in here is the new character.
+local guidsBeforeCreation = nil
 
 -- Set once world entry was requested, so it is not requested twice.
 local enteringWorld = false
@@ -84,6 +88,38 @@ local function FindCharacterIndex(guid)
 	end
 
 	return nil
+end
+
+-- The character that was not there when its creation was requested, or nil.
+local function FindCreatedCharacterIndex()
+	if guidsBeforeCreation == nil then
+		return nil
+	end
+
+	for index = 0, GetNumCharacters() - 1 do
+		local character = GetCharacterInfo(index)
+		if character and not guidsBeforeCreation[character.guid] then
+			return index
+		end
+	end
+
+	return nil
+end
+
+-- Called right before a new character is requested: the next character list opens on it.
+function CharSelect_ExpectNewCharacter()
+	guidsBeforeCreation = {}
+	for index = 0, GetNumCharacters() - 1 do
+		local character = GetCharacterInfo(index)
+		if character then
+			guidsBeforeCreation[character.guid] = true
+		end
+	end
+end
+
+-- The creation failed or was given up: the selection stays where it was.
+function CharSelect_ForgetNewCharacter()
+	guidsBeforeCreation = nil
 end
 
 local function LevelClassText(character, index)
@@ -416,7 +452,6 @@ function CharSelect_OnLoad(self)
 		Card(i):SetOnMouseWheelHandler(onMouseWheel)
 	end
 
-	GlueLink_Fit(ChangeRealmButton)
 	GlueLink_Fit(CharDeleteButton)
 end
 
@@ -446,7 +481,7 @@ local function PlayEntrance()
 		end
 	end
 
-	for index, frame in ipairs({ CharSelectEnterButton, ChangeRealmButton, CharSelectSystemButtons, CharDeleteButton, CharRosterHint }) do
+	for index, frame in ipairs({ CharSelectEnterButton, CharDeleteButton, CharRosterHint }) do
 		frame:SetOpacity(0)
 		GlueMotion.Fade(frame, 1, 0.4, 0.45 + index * 0.04)
 	end
@@ -472,9 +507,10 @@ function CharList_Show()
 
 	RealmNameLabel:SetText(realmConnector:GetRealmName())
 
-	-- Stay on the character that was selected (after creating or deleting another one), otherwise
-	-- open on the realm's last played character.
-	local index = FindCharacterIndex(selectedGuid) or GetInitialCharacterIndex()
+	-- Open on a character that was just created. Otherwise stay on the one that was selected (after
+	-- deleting another one or leaving the creation), or open on the realm's last played character.
+	local index = FindCreatedCharacterIndex() or FindCharacterIndex(selectedGuid) or GetInitialCharacterIndex()
+	CharSelect_ForgetNewCharacter()
 
 	CharSelect:Show()
 	CharSelect_SelectIndex(index, false)
@@ -533,8 +569,14 @@ function CharSelect_DeleteCharacter()
 end
 
 function CharSelect_ChangeRealm()
+	-- The bar with this link belongs to every screen, so it outlives the character screen's own fade.
+	if enteringWorld or not CharSelect:IsVisible() or GlueDialog:IsVisible() then
+		return
+	end
+
 	SaveCharacterOrder()
 	selectedGuid = nil
+	CharSelect_ForgetNewCharacter()
 	GlueMotion.Fade(CharSelectChrome, 0, 0.2, 0, function()
 		CharSelect:Hide()
 		RealmList_Show(true)

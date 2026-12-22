@@ -161,7 +161,7 @@ function TargetFrame_OnLoad()
     TargetFrame:RegisterEvent("UNIT_HEALTH_UPDATED", TargetFrame_OnUnitUpdate);
     TargetFrame:RegisterEvent("UNIT_POWER_UPDATED", TargetFrame_OnUnitUpdate);
     TargetFrame:RegisterEvent("UNIT_LEVEL_UPDATED", TargetFrame_OnUnitUpdate);
-    TargetFrame:RegisterEvent("UNIT_NAME_UPDATED", TargetFrame_OnUnitUpdate);
+    TargetFrame:RegisterEvent("UNIT_NAME_UPDATE", TargetFrame_OnUnitUpdate);
     TargetFrame:RegisterEvent("UNIT_AURA_UPDATED", TargetFrame_OnAuraUpdate);
     -- The level colour and skull depend on the player's level as well.
     TargetFrame:RegisterEvent("PLAYER_LEVEL_UP", TargetFrame_Update);
