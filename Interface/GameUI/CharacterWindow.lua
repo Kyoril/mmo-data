@@ -342,7 +342,7 @@ function CharacterWindow_AttackPowerLabel_OnEnter(self)
     end
 
     local lines = { Localize("CHARACTER_ATTACK_POWER_DESCRIPTION") };
-    CharacterWindow_AttributeSourceLines(lines, unit, function(u, statId) return u:GetAttackPowerFromStat(statId); end);
+    CharacterWindow_AttributeSourceLines(lines, unit, function(u, statId) return u:GetAttributeEffect(statId, "attackPower"); end);
 
     CharacterWindow_ShowStatTooltip(self, "ATTACK_POWER", lines);
 end
@@ -417,6 +417,26 @@ function CharacterWindow_AttackSpeedLabel_OnEnter(self)
     GameTooltip:Show();
 end
 
+-- Everything an attribute can do, in tooltip order: the effect name of unit:GetAttributeEffect and
+-- the localization key of its tooltip line. The class data decides which attribute does what.
+local ATTRIBUTE_EFFECTS = {
+    { effect = "attackPower", text = "ATTRIBUTE_EFFECT_ATTACK_POWER" },
+    { effect = "spellDamage", text = "ATTRIBUTE_EFFECT_SPELL_DAMAGE" },
+    { effect = "healing", text = "ATTRIBUTE_EFFECT_HEALING" },
+    { effect = "crit", text = "ATTRIBUTE_EFFECT_CRIT" },
+    { effect = "critDamage", text = "ATTRIBUTE_EFFECT_CRIT_DAMAGE" },
+    { effect = "health", text = "ATTRIBUTE_EFFECT_HEALTH" },
+    { effect = "armor", text = "ATTRIBUTE_EFFECT_ARMOR" },
+    { effect = "blockValue", text = "ATTRIBUTE_EFFECT_BLOCK_VALUE" },
+    { effect = "healthRegen", text = "ATTRIBUTE_EFFECT_HEALTH_REGEN" },
+    { effect = "mana", text = "ATTRIBUTE_EFFECT_MANA" },
+    { effect = "manaRegen", text = "ATTRIBUTE_EFFECT_MANA_REGEN" },
+    { effect = "rage", text = "ATTRIBUTE_EFFECT_RAGE" },
+    { effect = "energy", text = "ATTRIBUTE_EFFECT_ENERGY" },
+    { effect = "dodge", text = "ATTRIBUTE_EFFECT_DODGE" },
+    { effect = "critTaken", text = "ATTRIBUTE_EFFECT_CRIT_TAKEN" },
+};
+
 function CharacterWindow_StatLabel_OnEnter(self, statId)
     local unit = GetUnit("player");
     if not unit then
@@ -443,30 +463,23 @@ function CharacterWindow_StatLabel_OnEnter(self, statId)
     -- Add stat name as header
     GameTooltip_AddLine(statName, TOOLTIP_LINE_LEFT, "FFFFD100", "title");
 
-    -- Gather increments from stats
-    local healthIncrease = unit:GetHealthFromStat(statId);
-    local manaIncrease = unit:GetManaFromStat(statId);
-    local attackPowerIncrease = unit:GetAttackPowerFromStat(statId);
-
-    -- Attributes whose effect is not one of the bonuses below explain themselves in the game data
-    local hasDescription = description ~= nil and description ~= "";
-    if hasDescription then
+    -- The game data says what the attribute is for, the lines below what it gives right now.
+    local hasText = description ~= nil and description ~= "";
+    if hasText then
         GameTooltip_AddLine(description, TOOLTIP_LINE_LEFT, "FFFFFFFF");
     end
 
-    -- Some class/stat combinations have no derived bonus. Still explain the stat.
-    if not hasDescription and healthIncrease <= 0 and manaIncrease <= 0 and attackPowerIncrease <= 0 then
-        GameTooltip_AddLine(Localize("CHARACTER_STAT_NO_BONUS"), TOOLTIP_LINE_LEFT, "FFFFFFFF");
+    for _, entry in ipairs(ATTRIBUTE_EFFECTS) do
+        local amount = unit:GetAttributeEffect(statId, entry.effect);
+        if amount > 0 then
+            GameTooltip_AddLine(string.format(Localize(entry.text), amount), TOOLTIP_LINE_LEFT, "FFFFFFFF");
+            hasText = true;
+        end
     end
 
-    if healthIncrease > 0 then
-        GameTooltip_AddLine(string.format(Localize("STAT_HEALTH_INCREASE"), healthIncrease), TOOLTIP_LINE_LEFT, "FFFFFFFF");
-    end
-    if manaIncrease > 0 then
-        GameTooltip_AddLine(string.format(Localize("STAT_MANA_INCREASE"), manaIncrease), TOOLTIP_LINE_LEFT, "FFFFFFFF");
-    end
-    if attackPowerIncrease > 0 then
-        GameTooltip_AddLine(string.format(Localize("STAT_ATTACKPOWER_INCREASE"), attackPowerIncrease), TOOLTIP_LINE_LEFT, "FFFFFFFF");
+    -- Some class/attribute combinations have no effect. Still explain the attribute.
+    if not hasText then
+        GameTooltip_AddLine(Localize("CHARACTER_STAT_NO_BONUS"), TOOLTIP_LINE_LEFT, "FFFFFFFF");
     end
 
     GameTooltip:Show();
