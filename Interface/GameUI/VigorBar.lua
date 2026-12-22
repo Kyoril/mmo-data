@@ -106,5 +106,6 @@ end
 
 function VigorBar_OnLoad(self)
 	self:RegisterEvent("PLAYER_ENTER_WORLD", VigorBar_Refresh);
+	self:RegisterEvent("PLAYER_CHANGED_SHARD", VigorBar_Refresh);
 	self:RegisterEvent("PLAYER_VIGOR_CHANGED", VigorBar_Refresh);
 end

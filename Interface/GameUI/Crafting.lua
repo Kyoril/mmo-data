@@ -521,6 +521,7 @@ function Crafting_OnLoad(self)
 	menuButton = MenuBarButtons:GetChild(MenuBarButtons:GetChildCount() - 1);
 
 	self:RegisterEvent("PLAYER_ENTER_WORLD", Crafting_OnTradeSkillsChanged);
+	self:RegisterEvent("PLAYER_CHANGED_SHARD", Crafting_OnTradeSkillsChanged);
 	self:RegisterEvent("TRADE_SKILLS_CHANGED", Crafting_OnTradeSkillsChanged);
 	self:RegisterEvent("TRADE_SKILL_UPDATE", Crafting_OnTradeSkillsChanged);
 	self:RegisterEvent("SPELL_LEARNED", Crafting_OnTradeSkillsChanged);

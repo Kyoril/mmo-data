@@ -98,6 +98,7 @@ end
 
 function PetFrame_OnLoad(self)
     self:RegisterEvent("PLAYER_ENTER_WORLD", PetFrame_OnPetChanged);
+    self:RegisterEvent("PLAYER_CHANGED_SHARD", PetFrame_OnPetChanged);
     self:RegisterEvent("PET_CHANGED", PetFrame_OnPetChanged);
     self:RegisterEvent("PET_XP_UPDATE", PetFrame_OnXpUpdate);
     self:RegisterEvent("UNIT_HEALTH_UPDATED", PetFrame_OnUnitUpdate);

@@ -187,6 +187,7 @@ end
 function GameMenuBar_OnLoad(self)
 	self:RegisterEvent("PLAYER_XP_CHANGED", GameMenuBar_OnPlayerXpChanged)
 	self:RegisterEvent("PLAYER_ENTER_WORLD", GameMenuBar_OnEnterWorld)
+	self:RegisterEvent("PLAYER_CHANGED_SHARD", GameMenuBar_OnEnterWorld)
 	self:RegisterEvent("PLAYER_KNOWN_CLASSES_CHANGED", GameMenuBar_OnClassXpChanged)
 
 	PlayerExperienceBar:SetOnEnterHandler(PlayerExperienceBar_OnEnter);
