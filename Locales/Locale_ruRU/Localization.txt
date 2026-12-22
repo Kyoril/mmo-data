@@ -621,7 +621,11 @@ strings =
 	(key = "CUSTOMIZE", string = "Customize")
 	(key = "CUSTOMIZATION", string = "Customization")
 	(key = "SHOW_OUTFIT", string = "Показать доспехи")
-	(key = "CHAR_CREATE_ROTATE_HINT", string = "Перетащите, чтобы повернуть")
+	(key = "CHAR_CREATE_ROTATE_HINT", string = "Мышь: поворот, колесо: зум")
+	(key = "CHAR_NAME_STATUS_TOO_SHORT", string = "Не менее 3 букв")
+	(key = "CHAR_NAME_STATUS_AVAILABLE", string = "Имя свободно")
+	(key = "CHAR_NAME_STATUS_IN_USE", string = "Имя уже занято")
+	(key = "CHAR_NAME_STATUS_INVALID", string = "Недопустимое имя")
 
 	(key = "GROUP_DISBANDED", string = "Your group has been disbanded.")
 	(key = "PARTY_MEMBER_JOINED", string = "%s has joined the group.")

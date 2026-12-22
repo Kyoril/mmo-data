@@ -14,7 +14,7 @@ local DIALOG_RISE = 36;				-- the dialog rises this far into place when it opens
 -- No character is in the world yet: gameplay settings and key bindings stay with the GameUI.
 OptionsHost.categories = { "Graphics", "Sound", "Interface" };
 
--- Opens the options dialog. Called by the Settings link of every GlueSystemButtons frame.
+-- Opens the options dialog. Called by the Settings link of GlueSystemBar.
 function GlueOptions_Show()
 	OptionsHost.Show(OptionsFrame);
 end

@@ -23,7 +23,7 @@ local KEY_LEFT = 0x25
 local KEY_RIGHT = 0x27
 local KEY_DELETE = 0x2E
 
-local HEADER_TOP = 96
+local HEADER_TOP = 132
 
 local CLASS_GLYPHS = {
 	[0] = "Interface/GameUI/Themes/Wayfinder/Textures/Mage.htex",
@@ -452,7 +452,6 @@ function CharSelect_OnLoad(self)
 		Card(i):SetOnMouseWheelHandler(onMouseWheel)
 	end
 
-	GlueLink_Fit(ChangeRealmButton)
 	GlueLink_Fit(CharDeleteButton)
 end
 
@@ -482,7 +481,7 @@ local function PlayEntrance()
 		end
 	end
 
-	for index, frame in ipairs({ CharSelectEnterButton, ChangeRealmButton, CharSelectSystemButtons, CharDeleteButton, CharRosterHint }) do
+	for index, frame in ipairs({ CharSelectEnterButton, CharDeleteButton, CharRosterHint }) do
 		frame:SetOpacity(0)
 		GlueMotion.Fade(frame, 1, 0.4, 0.45 + index * 0.04)
 	end
@@ -570,6 +569,11 @@ function CharSelect_DeleteCharacter()
 end
 
 function CharSelect_ChangeRealm()
+	-- The bar with this link belongs to every screen, so it outlives the character screen's own fade.
+	if enteringWorld or not CharSelect:IsVisible() or GlueDialog:IsVisible() then
+		return
+	end
+
 	SaveCharacterOrder()
 	selectedGuid = nil
 	CharSelect_ForgetNewCharacter()

@@ -48,6 +48,25 @@ local function GlueFields_Update()
 	end
 end
 
+-- Lines up the links of the bar at the top. Changing the realm only makes sense among the characters.
+local SYSTEM_BAR_PADDING = 24;
+local SYSTEM_BAR_GAP = 24;
+
+local function GlueSystemBar_Update()
+	local x = SYSTEM_BAR_PADDING;
+	for _, link in ipairs({ GlueChangeRealmLink, GlueSettingsLink, GlueQuitLink }) do
+		if link == GlueChangeRealmLink and currentStage ~= "hall" then
+			link:Hide();
+		else
+			local width = GlueLink_Fit(link);
+			link:SetAnchor(AnchorPoint.LEFT, AnchorPoint.LEFT, nil, x);
+			link:Show();
+			x = x + width + SYSTEM_BAR_GAP;
+		end
+	end
+	GlueSystemBar:SetWidth(x - SYSTEM_BAR_GAP + SYSTEM_BAR_PADDING);
+end
+
 -- Shows the stage of a screen: "gate" (login, realms: gate art and the front door), "hall"
 -- (characters) or "create" (character creation draws its own backdrop).
 function GlueStage_Show(stage)
@@ -55,14 +74,13 @@ function GlueStage_Show(stage)
 		return;
 	end
 	currentStage = stage;
+	GlueSystemBar_Update();
 
 	if stage == "gate" then
 		GlueMotion.Fade(GlueBackdropGate, 1, STAGE_FADE_SECONDS);
 		GlueMotion.Fade(GlueFrontdoor, 1, STAGE_FADE_SECONDS * 0.6);
-		GlueMotion.Fade(GlueFrontdoorActions, 1, STAGE_FADE_SECONDS * 0.6);
 	else
 		GlueMotion.Fade(GlueFrontdoor, 0, STAGE_FADE_SECONDS * 0.4);
-		GlueMotion.Fade(GlueFrontdoorActions, 0, STAGE_FADE_SECONDS * 0.4);
 	end
 
 	if stage == "hall" then
@@ -93,6 +111,7 @@ end
 
 function GlueParent_OnLoad(this)
 	GlueSceneFade:SetOpacity(1);
+	GlueSystemBar_Update();
 
 	-- The client fires this once the screens can show (at once with the painted stage).
 	this:RegisterEvent("GLUE_SCENE_READY", function(frame)

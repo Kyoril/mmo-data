@@ -217,10 +217,11 @@
 				<BorderComponent texture="Interface/GlueUI/Art/PanelLine.htex" borderSize="24" leftSize="24" rightSize="24" topSize="24" bottomSize="24" tint="40A0A0A0" />
 			</ImagerySection>
 			<ImagerySection name="Caption"><TextComponent color="FF26170A" horzAlign="CENTER" vertAlign="CENTER" /></ImagerySection>
+			<ImagerySection name="CaptionOff"><TextComponent color="FF6E757A" horzAlign="CENTER" vertAlign="CENTER" /></ImagerySection>
 			<StateImagery name="Normal"><Layer><Section section="Base" /><Section section="Caption" /></Layer></StateImagery>
 			<StateImagery name="Hovered"><Layer><Section section="Hover" /><Section section="Caption" /></Layer></StateImagery>
 			<StateImagery name="Pushed"><Layer><Section section="Press" /><Section section="Caption" /></Layer></StateImagery>
-			<StateImagery name="Disabled"><Layer><Section section="Off" /><Section section="Caption" color="FF6E757A" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="Off" /><Section section="CaptionOff" /></Layer></StateImagery>
 		</Visual>
 		<Area><Size><AbsDimension x="560" y="128" /></Size></Area>
 
@@ -280,25 +281,6 @@
 			<StateImagery name="Disabled"><Layer><Section section="Caption" color="FF5E656B" /></Layer></StateImagery>
 		</Visual>
 		<Area><Size><AbsDimension x="320" y="72" /></Size></Area>
-	</Frame>
-
-	<!-- Settings and Quit side by side: what every Glue screen offers in a corner. Anchor it by its
-	     RIGHT edge; GlueSystemButtons_OnLoad (GlueParent.lua) fits the links to their captions, lines
-	     them up from the right and wires the clicks. Child 0 = Settings, child 1 = Quit. -->
-	<Frame name="GlueSystemButtons">
-		<Property name="Clickable" value="false" />
-		<Area><Size><AbsDimension x="640" y="72" /></Size></Area>
-		<Frame name="GlueSystemSettingsLink" inherits="GlueLinkButton">
-			<Property name="Text" value="SETTINGS" />
-			<Area><Anchor point="RIGHT" /><Anchor point="TOP" /></Area>
-		</Frame>
-		<Frame name="GlueSystemQuitLink" inherits="GlueLinkButton">
-			<Property name="Text" value="QUIT" />
-			<Area><Anchor point="RIGHT" /><Anchor point="TOP" /></Area>
-		</Frame>
-		<Scripts>
-			<OnLoad>return function(this) GlueSystemButtons_OnLoad(this); end</OnLoad>
-		</Scripts>
 	</Frame>
 
 	<!-- Square icon button (paging, customization arrows). Icon is a white glyph, tinted per state. -->
