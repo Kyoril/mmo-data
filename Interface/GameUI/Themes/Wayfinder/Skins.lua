@@ -53,5 +53,5 @@ Replace(nil, [[
 	OptionsComboBoxWidget OptionsSliderTemplate PlayerCastBar QuestRewardSlotTemplate Rank
 	RoundIconButton TalentFrameCanvasViewport TalentFrameHubTemplate TalentFramePointsCounter
 	TalentFrameTalentTemplate ThumbButtonTemplate TradeOtherMoneyRow
-	TrainerFilterTemplate TrainerIconTemplate TrainerRowTemplate VendorItemIconTemplate
+	TrainerFilterTemplate TrainerIconTemplate TrainerRowTemplate TutorialOutline VendorItemIconTemplate
 ]]);

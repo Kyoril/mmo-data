@@ -72,7 +72,10 @@
 	</Binding>
 	<Binding name="SITORSTAND" description="Toggle sit/stand" category="MOVEMENT">
         return function(key, keystate)
-		    -- SitOrStand();
+			if keystate == "DOWN" then
+				-- The "Sit" emote. The server lets a sitting character stand up again.
+				DoEmote(4);
+			end
         end
 	</Binding>
 
