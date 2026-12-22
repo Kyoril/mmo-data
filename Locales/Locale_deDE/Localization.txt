@@ -619,6 +619,10 @@ strings =
 	(key = "CUSTOMIZATION", string = "Anpassung")
 	(key = "SHOW_OUTFIT", string = "Rüstung anzeigen")
 	(key = "CHAR_CREATE_ROTATE_HINT", string = "Ziehen: drehen, Mausrad: zoomen")
+	(key = "CHAR_NAME_STATUS_TOO_SHORT", string = "Mindestens 3 Buchstaben")
+	(key = "CHAR_NAME_STATUS_AVAILABLE", string = "Name ist verfügbar")
+	(key = "CHAR_NAME_STATUS_IN_USE", string = "Name ist bereits vergeben")
+	(key = "CHAR_NAME_STATUS_INVALID", string = "Name ist nicht erlaubt")
 	
 	(key = "GROUP_DISBANDED", string = "Eure Gruppe wurde aufgelöst.")
 	(key = "PARTY_MEMBER_JOINED", string = "%s hat sich der Gruppe angeschlossen.")

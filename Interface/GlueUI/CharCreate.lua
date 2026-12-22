@@ -292,6 +292,7 @@ function CharCreate_Show()
 	CharSelect:Hide();
 	CharCreate_ResetRotation();
 	NewCharacterNameBox:SetText("");
+	CharCreate_OnNameChanged();
 	GlueStage_Show("create");
 	CharCreate:Show();
 	CharCreate_ShowSelectionPage();
@@ -358,10 +359,75 @@ function CharCreate_NameLength(text)
 	return count;
 end
 
+-- The name. The field itself only takes the letters and the length the realm accepts (MaxLength and
+-- AllowedCharacters in CharCreate.xml). Once the player stops typing the realm is asked whether the
+-- name is free; CHAR_NAME_CHECKED brings the answer. A name that is too short or taken locks the button.
+local MIN_NAME_LENGTH = 3;
+local NAME_CHECK_DELAY = 0.4;		-- seconds without a change before the realm is asked
+local NAME_AVAILABLE = 0;			-- game::character_name_result
+local NAME_IN_USE = 1;
+local ERROR_NAME_IN_USE = 2;		-- CHAR_CREATION_FAILED code
+local NAME_NEUTRAL = "FF9AA1A6";
+local NAME_GOOD = "FF9CC48A";
+local NAME_BAD = "FFE08A72";
+
+local nameCheckDelay = nil;			-- seconds until the realm is asked, nil if there is nothing to ask
+
+local function SetNameStatus(key, color, canCreate)
+	NewCharacterNameStatus:SetText(key and Localize(key) or "");
+	NewCharacterNameStatus:SetProperty("TextColor", color);
+	if canCreate then
+		CharCreateSubmitButton:Enable();
+	else
+		CharCreateSubmitButton:Disable();
+	end
+end
+
+function CharCreate_OnNameChanged()
+	local length = CharCreate_NameLength(NewCharacterNameBox:GetText());
+	if length < MIN_NAME_LENGTH then
+		nameCheckDelay = nil;
+		SetNameStatus(length > 0 and "CHAR_NAME_STATUS_TOO_SHORT" or nil, NAME_NEUTRAL, false);
+		return;
+	end
+
+	-- Until the answer is there the name counts as usable: the realm checks it again on creation.
+	nameCheckDelay = NAME_CHECK_DELAY;
+	SetNameStatus(nil, NAME_NEUTRAL, true);
+end
+
+local function CharCreate_OnNameChecked(self, name, result)
+	-- An answer about a name that was changed meanwhile says nothing.
+	if name ~= NewCharacterNameBox:GetText() then
+		return;
+	end
+	if result == NAME_AVAILABLE then
+		SetNameStatus("CHAR_NAME_STATUS_AVAILABLE", NAME_GOOD, true);
+	else
+		SetNameStatus(result == NAME_IN_USE and "CHAR_NAME_STATUS_IN_USE" or "CHAR_NAME_STATUS_INVALID", NAME_BAD, false);
+	end
+end
+
+local function UpdateNameCheck(elapsed)
+	if not nameCheckDelay then
+		return;
+	end
+	nameCheckDelay = nameCheckDelay - elapsed;
+	if nameCheckDelay <= 0 then
+		nameCheckDelay = nil;
+		CheckCharacterName(NewCharacterNameBox:GetText());
+	end
+end
+
 function CharCreate_Submit()
+	-- The enter key gets here as well
+	if not CharCreateSubmitButton:IsEnabled(false) then
+		return;
+	end
+
 	local name = NewCharacterNameBox:GetText();
 
-	if CharCreate_NameLength(name) < 3 then
+	if CharCreate_NameLength(name) < MIN_NAME_LENGTH then
 		GlueDialog_Show("CHAR_CREATE_NAME_TOO_SHORT");
 		return;
 	end
@@ -488,6 +554,8 @@ local function SetupZoomButton(button, direction)
 end
 
 function CharCreate_OnUpdate(self, elapsed)
+	UpdateNameCheck(elapsed);
+
 	if zoomHold then
 		zoomHold.time = zoomHold.time + elapsed;
 		if zoomHold.time > ZOOM_HOLD_DELAY then
@@ -514,6 +582,7 @@ function CharCreate_OnHide(self)
 	rotateHold = nil;
 	rotatePending = 0;
 	zoomHold = nil;
+	nameCheckDelay = nil;
 end
 
 -- From OnLoad: the loader copies the templates' script handlers onto the buttons after this file
@@ -529,7 +598,12 @@ function CharCreate_SetupPreviewControls()
 	SetupZoomButton(CharCreateZoomInButton, 1);
 end
 
+CharCreate:RegisterEvent("CHAR_NAME_CHECKED", CharCreate_OnNameChecked);
+
 CharCreate:RegisterEvent("CHAR_CREATION_FAILED", function(self, errorCode)
+	if errorCode == ERROR_NAME_IN_USE then
+		CharCreate_OnNameChecked(self, NewCharacterNameBox:GetText(), NAME_IN_USE);
+	end
 	CharSelect_ForgetNewCharacter();
 	GlueDialog_Show("CHAR_CREATION_ERROR", CHAR_CREATION_ERROR_STRING[errorCode]);
 end)

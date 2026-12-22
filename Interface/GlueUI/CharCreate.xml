@@ -435,7 +435,11 @@
 					<Scripts><OnClick>return function(this) CharCreate_Submit(); end</OnClick></Scripts>
 				</Frame>
 
+				<!-- Only what the realm accepts can be entered: keep both rules in step with
+				     IsValidCharacterName (src/realm_server/character_name.cpp). -->
 				<Frame name="NewCharacterNameBox" inherits="GlueTextField">
+					<Property name="MaxLength" value="12" />
+					<Property name="AllowedCharacters" value="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZäöüßÄÖÜ" />
 					<Area>
 						<Anchor point="LEFT" />
 						<Anchor point="RIGHT" />
@@ -443,11 +447,17 @@
 					</Area>
 					<Scripts>
 						<OnEnterPressed>return function(this) CharCreate_Submit(); end</OnEnterPressed>
+						<OnTextChanged>return function(this) CharCreate_OnNameChanged(); end</OnTextChanged>
 					</Scripts>
 				</Frame>
 				<Frame name="CharacterNameLabel" inherits="GlueCaption">
 					<Property name="Text" value="NAME" /><Property name="TextColor" value="FF9AA1A6" />
 					<Area><Anchor point="LEFT" /><Anchor point="RIGHT" /><Anchor point="BOTTOM" relativePoint="TOP" relativeTo="NewCharacterNameBox" offset="-12" /></Area>
+				</Frame>
+				<!-- Whether the name can be taken, on the caption's line. -->
+				<Frame name="NewCharacterNameStatus" inherits="GlueNote">
+					<Property name="HorzAlign" value="RIGHT" />
+					<Area><Anchor point="LEFT" offset="180" /><Anchor point="RIGHT" /><Anchor point="BOTTOM" relativePoint="TOP" relativeTo="NewCharacterNameBox" offset="-12" /></Area>
 				</Frame>
 			</Frame>
 		</Frame>

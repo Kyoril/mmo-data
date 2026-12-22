@@ -118,7 +118,7 @@
 				<Property name="Clickable" value="false" />
 				<Area>
 					<Anchor point="H_CENTER" />
-					<Anchor point="TOP" offset="96" />
+					<Anchor point="TOP" offset="132" />
 					<Size><AbsDimension x="2400" y="300" /></Size>
 				</Area>
 				<Frame name="RealmNameLabel" inherits="GlueCaption">
@@ -133,16 +133,6 @@
 					<Property name="TextColor" value="FFB8B1A3" />
 					<Area><Anchor point="LEFT" /><Anchor point="RIGHT" /><Anchor point="TOP" relativePoint="BOTTOM" relativeTo="CharSelectSpotlight" offset="2" /></Area>
 				</Frame>
-			</Frame>
-
-			<!-- Top corners: back to the realms on the left, settings and quit on the right. -->
-			<Frame name="ChangeRealmButton" inherits="GlueLinkButton">
-				<Property name="Text" value="CHANGE_REALM" />
-				<Area><Anchor point="LEFT" offset="120" /><Anchor point="TOP" offset="72" /></Area>
-				<Scripts><OnClick>return function(this) CharSelect_ChangeRealm(); end</OnClick></Scripts>
-			</Frame>
-			<Frame name="CharSelectSystemButtons" inherits="GlueSystemButtons">
-				<Area><Anchor point="RIGHT" offset="-120" /><Anchor point="TOP" offset="72" /></Area>
 			</Frame>
 
 			<!-- The card strip. CharSelect.lua sizes it to the visible cards and places them. -->
