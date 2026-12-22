@@ -64,7 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Do you really want to delete your character?\n\nYou will lose any progress you made!")
 
 	(key = "WORLD_SERVER_DOWN", string = "World server is down.")
-	(key = "WORLD_CONNECTION_LOST", string = "The connection to the world was lost.")
+	(key = "WORLD_CONNECTION_LOST", string = "The connection to the world was lost. You can log in again right away.")
 	(key = "LOGIN_QUEUE_TEXT", string = "The world is full.\nYour position in the queue: %d")
 	(key = "REALM_DISCONNECTED", string = "You have been disconnected from the realm.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "You have been disconnected because your account was logged in from another location.\n\nIf this was not you, someone else may have access to your account - please change your password immediately.")
@@ -1565,4 +1565,14 @@ strings =
 	(key = "OPTIONS_TUTORIAL_RESET", string = "Reset tutorial")
 	(key = "OPTIONS_TUTORIAL_RESET_BUTTON", string = "Reset")
 	(key = "OPTIONS_TT_TUTORIAL_RESET", string = "Shows every hint again as if you were new. The guided start only returns for characters below level 3 that have not finished the first quest.")
+	(key = "WORLD_MERGE_TITLE", string = "Worlds merge")
+	(key = "WORLD_MERGE_TEXT", string = "This world will soon be merged with another one. You will then move there, to the same place.")
+	(key = "WORLD_MERGE_SWITCH", string = "Switch now")
+	(key = "WORLD_MERGE_PENDING", string = "You switch as soon as you are free.")
+	(key = "WORLD_MERGE_NOW", string = "You are switching now.")
+	(key = "WORLD_MERGE_GROUP", string = "%s is switching to the other world already.")
+	(key = "WORLD_MERGE_COME_ALONG", string = "Come along")
+	(key = "WORLD_MERGE_LATER", string = "Later")
+	(key = "WORLD_MERGE_CHAT", string = "This world will be merged with another one in %d minutes.")
+	(key = "WORLD_MERGE_CHAT_ONE", string = "This world will be merged with another one in one minute.")
 }

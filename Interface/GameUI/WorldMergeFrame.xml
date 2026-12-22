@@ -1,0 +1,118 @@
+<?xml version="1.0" ?>
+<UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
+	<!-- The notice that this world is about to be merged with another one, below the minimap. The quest
+	     tracker moves below it (QuestTracker_UpdateAnchor). -->
+	<Script file="WorldMergeFrame.lua" />
+
+	<Frame name="WorldMergeFrame" inherits="DialogBorderFrame" parent="GameParent" frameLevel="-9">
+		<Property name="Visible" value="False" />
+		<Area>
+			<Size><AbsDimension x="460" y="200" /></Size>
+			<Anchor point="TOP" relativeTo="Minimap" relativePoint="BOTTOM" offset="16" />
+			<Anchor point="RIGHT" relativeTo="Minimap" offset="0" />
+		</Area>
+
+		<Frame name="WorldMergeTitle" inherits="TextSmall">
+			<Property name="Font" value="TooltipFont" />
+			<Property name="VertAlign" value="CENTER" />
+			<Property name="TextColor" value="FFF0D9A0" />
+			<Property name="Text" value="WORLD_MERGE_TITLE" />
+			<Area>
+				<Size><AbsDimension x="270" y="40" /></Size>
+				<Anchor point="TOP" offset="12" />
+				<Anchor point="LEFT" offset="28" />
+			</Area>
+		</Frame>
+
+		<Frame name="WorldMergeTime" inherits="TextSmall">
+			<Property name="Font" value="TooltipTitleFont" />
+			<Property name="HorzAlign" value="RIGHT" />
+			<Property name="VertAlign" value="CENTER" />
+			<Property name="TextColor" value="FFE8E2D2" />
+			<Area>
+				<Size><AbsDimension x="100" y="40" /></Size>
+				<Anchor point="TOP" offset="12" />
+				<Anchor point="RIGHT" offset="-64" />
+			</Area>
+		</Frame>
+
+		<Frame name="WorldMergeToggle" inherits="QuestTrackerCollapseTemplate">
+			<Area>
+				<Anchor point="TOP" offset="16" />
+				<Anchor point="RIGHT" offset="-20" />
+			</Area>
+			<Scripts>
+				<OnClick>
+					return function(this)
+						WorldMerge_Toggle();
+					end
+				</OnClick>
+			</Scripts>
+		</Frame>
+
+		<Frame name="WorldMergeText" inherits="TextSmall">
+			<Property name="Font" value="TooltipFont" />
+			<Property name="TextColor" value="FFE8E2D2" />
+			<Area>
+				<Anchor point="LEFT" offset="28" />
+				<Anchor point="RIGHT" offset="-28" />
+				<Anchor point="TOP" offset="64" />
+			</Area>
+		</Frame>
+
+		<Frame name="WorldMergeSwitchButton" inherits="GlueButton">
+			<Area>
+				<Size><AbsDimension y="60" /></Size>
+				<Anchor point="LEFT" offset="28" />
+				<Anchor point="RIGHT" offset="-28" />
+				<Anchor point="TOP" offset="120" />
+			</Area>
+			<Scripts>
+				<OnClick>
+					return function(this)
+						SwitchWorldNow();
+					end
+				</OnClick>
+			</Scripts>
+		</Frame>
+
+		<Frame name="WorldMergeLaterButton" inherits="GlueButton">
+			<Property name="Text" value="WORLD_MERGE_LATER" />
+			<Area>
+				<Size><AbsDimension y="60" /></Size>
+				<Anchor point="LEFT" offset="28" />
+				<Anchor point="RIGHT" offset="-28" />
+				<Anchor point="TOP" offset="196" />
+			</Area>
+			<Scripts>
+				<OnClick>
+					return function(this)
+						WorldMerge_Later();
+					end
+				</OnClick>
+			</Scripts>
+		</Frame>
+	</Frame>
+
+	<!-- Always shown, or it would get no updates and events. Last, because it uses the frames above. -->
+	<Frame name="WorldMergeDriver" parent="GameParent">
+		<Property name="MousePassThrough" value="true" />
+		<Area>
+			<Size><AbsDimension x="1" y="1" /></Size>
+			<Anchor point="LEFT" />
+			<Anchor point="TOP" />
+		</Area>
+		<Scripts>
+			<OnLoad>
+				return function(this)
+					WorldMerge_OnLoad(this);
+				end
+			</OnLoad>
+			<OnUpdate>
+				return function(this, elapsed)
+					WorldMerge_OnUpdate();
+				end
+			</OnUpdate>
+		</Scripts>
+	</Frame>
+</UiLayout>

@@ -82,7 +82,10 @@ end
 function QuestTracker_UpdateAnchor()
     if not QuestTrackerFrame then return end
 
-    if AuraBar and MinimapContent and not MinimapContent:IsVisible() then
+    -- The notice about merging worlds comes first. It hangs below the minimap itself.
+    if WorldMergeFrame and WorldMergeFrame:IsVisible() then
+        QuestTrackerFrame:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, WorldMergeFrame, PAD)
+    elseif AuraBar and MinimapContent and not MinimapContent:IsVisible() then
         QuestTrackerFrame:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, AuraBar, AURA_ROWS_OVERHANG + PAD)
     elseif Minimap then
         QuestTrackerFrame:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, Minimap, PAD)

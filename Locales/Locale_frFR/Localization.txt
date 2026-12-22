@@ -64,7 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Êtes-vous sûr de vouloir supprimer le personnage?\n\nVotre avancement sera perdu!")
 
 	(key = "WORLD_SERVER_DOWN", string = "Le serveur de ce monde est fermé.")
-	(key = "WORLD_CONNECTION_LOST", string = "La connexion au monde a été perdue.")
+	(key = "WORLD_CONNECTION_LOST", string = "La connexion au monde a été perdue. Vous pouvez vous reconnecter immédiatement.")
 	(key = "LOGIN_QUEUE_TEXT", string = "Le monde est plein.\nVotre position dans la file d'attente : %d")
 	(key = "REALM_DISCONNECTED", string = "Vous avez été déconnecté du royaume.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "Vous avez été déconnecté car votre compte a été connecté depuis un autre endroit.\n\nSi ce n'était pas vous, quelqu'un d'autre a peut-être accès à votre compte - veuillez changer votre mot de passe immédiatement.")
@@ -1566,4 +1566,14 @@ strings =
 	(key = "OPTIONS_TUTORIAL_RESET", string = "Réinitialiser le didacticiel")
 	(key = "OPTIONS_TUTORIAL_RESET_BUTTON", string = "Réinitialiser")
 	(key = "OPTIONS_TT_TUTORIAL_RESET", string = "Affiche de nouveau tous les conseils, comme si vous débutiez. Le départ guidé ne revient que pour les personnages de niveau inférieur à 3 n'ayant pas terminé la première quête.")
+	(key = "WORLD_MERGE_TITLE", string = "Fusion")
+	(key = "WORLD_MERGE_TEXT", string = "Ce monde va bientôt fusionner avec un autre. Vous y serez alors transféré, au même endroit.")
+	(key = "WORLD_MERGE_SWITCH", string = "Changer maintenant")
+	(key = "WORLD_MERGE_PENDING", string = "Vous changerez dès que vous serez libre.")
+	(key = "WORLD_MERGE_NOW", string = "Vous changez de monde.")
+	(key = "WORLD_MERGE_GROUP", string = "%s rejoint déjà l'autre monde.")
+	(key = "WORLD_MERGE_COME_ALONG", string = "Suivre")
+	(key = "WORLD_MERGE_LATER", string = "Plus tard")
+	(key = "WORLD_MERGE_CHAT", string = "Ce monde fusionnera avec un autre dans %d minutes.")
+	(key = "WORLD_MERGE_CHAT_ONE", string = "Ce monde fusionnera avec un autre dans une minute.")
 }

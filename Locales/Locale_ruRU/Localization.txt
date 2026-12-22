@@ -64,7 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Do you really want to delete your character?\n\nYou will lose any progress you made!")
 
 	(key = "WORLD_SERVER_DOWN", string = "World server is down.")
-	(key = "WORLD_CONNECTION_LOST", string = "The connection to the world was lost.")
+	(key = "WORLD_CONNECTION_LOST", string = "Соединение с миром потеряно. Вы можете сразу войти снова.")
 	(key = "LOGIN_QUEUE_TEXT", string = "Мир переполнен.\nВаше место в очереди: %d")
 	(key = "REALM_DISCONNECTED", string = "Соединение с игровым миром было потеряно.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "Соединение разорвано, так как в ваш аккаунт вошли из другого места.\n\nЕсли это были не вы, возможно, кто-то другой получил доступ к вашему аккаунту - немедленно смените пароль.")
@@ -1564,4 +1564,14 @@ strings =
 	(key = "OPTIONS_TUTORIAL_RESET", string = "Сбросить обучение")
 	(key = "OPTIONS_TUTORIAL_RESET_BUTTON", string = "Сбросить")
 	(key = "OPTIONS_TT_TUTORIAL_RESET", string = "Показывает все подсказки заново, как новичку. Начальное обучение вернётся только для персонажей ниже 3-го уровня, не завершивших первое задание.")
+	(key = "WORLD_MERGE_TITLE", string = "Слияние миров")
+	(key = "WORLD_MERGE_TEXT", string = "Этот мир скоро объединится с другим. Вы перейдёте туда, на то же самое место.")
+	(key = "WORLD_MERGE_SWITCH", string = "Перейти сейчас")
+	(key = "WORLD_MERGE_PENDING", string = "Вы перейдёте, как только освободитесь.")
+	(key = "WORLD_MERGE_NOW", string = "Вы переходите.")
+	(key = "WORLD_MERGE_GROUP", string = "%s уже переходит в другой мир.")
+	(key = "WORLD_MERGE_COME_ALONG", string = "Перейти вместе")
+	(key = "WORLD_MERGE_LATER", string = "Позже")
+	(key = "WORLD_MERGE_CHAT", string = "Этот мир объединится с другим через %d мин.")
+	(key = "WORLD_MERGE_CHAT_ONE", string = "Этот мир объединится с другим через минуту.")
 }
