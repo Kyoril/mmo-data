@@ -233,6 +233,7 @@ function PetActionBar_OnLoad(self)
     end
 
     self:RegisterEvent("PLAYER_ENTER_WORLD", PetActionBar_Update);
+    self:RegisterEvent("PLAYER_CHANGED_SHARD", PetActionBar_Update);
     self:RegisterEvent("PET_CHANGED", PetActionBar_Update);
     self:RegisterEvent("PET_SPELLS_CHANGED", PetActionBar_Update);
     self:RegisterEvent("PET_RESULT", PetActionBar_OnPetResult);

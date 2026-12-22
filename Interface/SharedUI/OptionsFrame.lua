@@ -14,6 +14,11 @@
 --   ShowRestartNotice() -> tells the player that a changed setting needs a client restart
 --   OnOptionChanged(opt) -> optional; called after a cvar was written, for settings the UI has to
 --                          apply itself (the engine only watches its own console variables)
+--   values              -> optional settings that are not cvars, by the hostKey of the option:
+--                          { get() -> "1"/"0"/..., set(value), isAvailable() -> boolean }. Written on
+--                          change and written back by Cancel, like a cvar.
+--   actions             -> optional buttons by hostKey: { run(), isAvailable() -> boolean }. They act at
+--                          once; Cancel does not undo them (see OptionsFrame_HostValueReplaced).
 OptionsHost = {};
 
 local ROW_HEIGHT = 80
@@ -50,6 +55,7 @@ local TOOLTIP_NOTE_COLOR = "FFAAAAAA"
 --   toggleslider -> checkbox (enableCvar) plus a slider (cvar) that is only active while it is checked
 --   resolution   -> window size, items from the monitor's display modes
 --   monitor      -> monitor selection, items from the attached monitors
+--   button       -> label plus a button (buttonKey) running OptionsHost.actions[hostKey]
 --   hardware     -> detected graphics card plus a button applying the recommended quality
 --   keybinding   -> (category type) right panel populated from the GetBindings() API
 --
@@ -59,6 +65,9 @@ local TOOLTIP_NOTE_COLOR = "FFAAAAAA"
 --   preset       -> the setting is part of the Graphics Quality presets (graphics_presets.cpp):
 --                   changing it switches the quality to Custom, and the tooltip names the value of
 --                   the recommended preset
+--   hostKey      -> (toggle, button, header) the setting belongs to the UI that loads the dialog, see
+--                   OptionsHost. Left out where the UI does not provide it, greyed out while it is
+--                   not available.
 --   dependsOn    -> name of a boolean cvar, or a function returning a boolean: the row is disabled
 --                   while it is false
 --   indent       -> indent level of the label (1 for settings refining the one above)
@@ -68,6 +77,32 @@ local OPTIONS_CATEGORIES;
 
 local function IsCvarOn(val)
 	return val ~= nil and val ~= "0" and val ~= "" and val ~= "false"
+end
+
+-- What the hosting UI provides for an option with a hostKey, or nil.
+local function GetHostEntry(opt)
+	local values, actions = OptionsHost.values, OptionsHost.actions;
+	return values and values[opt.hostKey] or actions and actions[opt.hostKey] or nil;
+end
+
+local function IsOffered(opt)
+	return opt.hostKey == nil or GetHostEntry(opt) ~= nil;
+end
+
+-- The stored value of an option as a string: a cvar, or a setting of the hosting UI.
+local function ReadOption(opt)
+	if opt.hostKey then
+		return GetHostEntry(opt).get();
+	end
+	return GetCVar(opt.cvar);
+end
+
+local function WriteOption(opt, value)
+	if opt.hostKey then
+		GetHostEntry(opt).set(value);
+	else
+		SetCVar(opt.cvar, value);
+	end
 end
 
 -- Compares two cvar values, numerically where both are numbers: "1.0" and "1" are the same setting.
@@ -646,6 +681,22 @@ OPTIONS_CATEGORIES = {
 				},
 			},
 
+			{ type = "header", labelKey = "OPTIONS_HEADER_TUTORIAL", hostKey = "TutorialEnabled" },
+			{
+				type = "toggle",
+				labelKey = "OPTIONS_TUTORIAL",
+				tooltipKey = "OPTIONS_TT_TUTORIAL",
+				hostKey = "TutorialEnabled",
+				defaultValue = "1",
+			},
+			{
+				type = "button",
+				labelKey = "OPTIONS_TUTORIAL_RESET",
+				buttonKey = "OPTIONS_TUTORIAL_RESET_BUTTON",
+				tooltipKey = "OPTIONS_TT_TUTORIAL_RESET",
+				hostKey = "TutorialReset",
+			},
+
 			{ type = "header", labelKey = "OPTIONS_HEADER_ACTION_BARS" },
 			{
 				type = "toggle",
@@ -839,6 +890,7 @@ local keyBindingsOffered = false
 local currentCategoryIndex = 1
 local categoryButtons = {}
 local originalValues = {}
+local originalHostValues = {}  -- by hostKey, only what was available when the dialog opened
 local originalKeyBindings = {}
 
 -- Per-action row data: { actionName -> { row, slot1Key, slot2Key } }
@@ -888,6 +940,10 @@ local function OnOptionChanged(opt)
 end
 
 local function IsOptionAvailable(opt)
+	if opt.hostKey then
+		return GetHostEntry(opt).isAvailable();
+	end
+
 	local dep = opt.dependsOn;
 	if dep == nil then
 		return true;
@@ -1075,7 +1131,7 @@ local function BuildToggleRow(opt, yOffset)
 
 	-- The checkbox shows the cvar, or its opposite for options flagged invert.
 	local function IsChecked()
-		local on = IsCvarOn(GetCVar(opt.cvar) or opt.defaultValue);
+		local on = IsCvarOn(ReadOption(opt) or opt.defaultValue);
 		if opt.invert then
 			return not on;
 		end
@@ -1094,7 +1150,7 @@ local function BuildToggleRow(opt, yOffset)
 		if opt.invert then
 			on = not checked;
 		end
-		SetCVar(opt.cvar, on and "1" or "0");
+		WriteOption(opt, on and "1" or "0");
 		OnOptionChanged(opt);
 	end);
 
@@ -1359,7 +1415,21 @@ local function BuildHardwareRow(opt, yOffset)
 	return entry;
 end
 
+local function BuildButtonRow(opt, yOffset)
+	local entry = CreateRow(OptionsButtonRowTemplate, opt, yOffset);
+
+	local button = entry.row:GetChild(1);
+	button:SetText(Localize(opt.buttonKey));
+	button:SetClickedHandler(function()
+		GetHostEntry(opt).run();
+	end);
+	entry.widgets = { button };
+
+	return entry;
+end
+
 local ROW_BUILDERS = {
+	button = BuildButtonRow,
 	toggle = BuildToggleRow,
 	dropdown = function(opt, yOffset) return BuildComboRow(opt, yOffset); end,
 	slider = BuildSliderRow,
@@ -1403,7 +1473,9 @@ local function BuildContent(options)
 
 	local yOff = 0;
 	for _, opt in ipairs(options) do
-		if opt.type == "header" then
+		if not IsOffered(opt) then
+			-- Nothing to show: the hosting UI knows no such setting.
+		elseif opt.type == "header" then
 			BuildHeaderRow(opt, yOff);
 			yOff = yOff + HEADER_HEIGHT + ROW_SPACING;
 		else
@@ -1735,6 +1807,17 @@ local function ForEachOptionCvar(fn)
 	end
 end
 
+-- Calls fn(option) for every offered setting of the hosting UI that can be changed right now.
+local function ForEachHostValue(fn)
+	for _, cat in ipairs(offeredCategories) do
+		for _, opt in ipairs(cat.options or {}) do
+			if opt.hostKey and opt.type == "toggle" and IsOffered(opt) and IsOptionAvailable(opt) then
+				fn(opt);
+			end
+		end
+	end
+end
+
 -- Adding the frame to its parent from Lua runs OnLoad at once, and the load of the whole UI runs
 -- it again.
 local loaded = false;
@@ -1774,6 +1857,10 @@ function OptionsFrame_OnShow(self)
 	ForEachOptionCvar(function(cvar, defaultValue)
 		originalValues[cvar] = GetCVar(cvar) or defaultValue or "";
 	end);
+	originalHostValues = {};
+	ForEachHostValue(function(opt)
+		originalHostValues[opt.hostKey] = ReadOption(opt);
+	end);
 
 	-- Snapshot key bindings. A UI that does not offer them leaves them alone entirely.
 	originalKeyBindings = keyBindingsOffered and GetKeyBindings() or {};
@@ -1793,6 +1880,16 @@ function OptionsFrame_Toggle()
 	else
 		OptionsHost.Show(OptionsFrame);
 	end
+end
+
+-- For the hosting UI: one of its settings was changed for good while the dialog is open (by an action),
+-- so Cancel must not write back the value from before.
+function OptionsFrame_HostValueReplaced(hostKey)
+	local entry = OptionsHost.values and OptionsHost.values[hostKey];
+	if entry then
+		originalHostValues[hostKey] = entry.get();
+	end
+	RefreshSettingRows();
 end
 
 local function CloseOptions()
@@ -1842,6 +1939,13 @@ function OptionsFrame_Cancel()
 		end
 	end
 
+	ForEachHostValue(function(opt)
+		local original = originalHostValues[opt.hostKey];
+		if original ~= nil and ReadOption(opt) ~= original then
+			WriteOption(opt, original);
+		end
+	end);
+
 	-- Revert key bindings: wipe all current bindings, re-apply originals.
 	if keyBindingsOffered then
 		local currentBindings = GetKeyBindings() or {};
@@ -1877,6 +1981,14 @@ function OptionsFrame_Defaults()
 			SetCVar(opt.enableCvar, opt.enableDefault);
 		end
 	end
+
+	ForEachHostValue(function(opt)
+		for _, own in ipairs(cat.options) do
+			if own == opt and opt.defaultValue and ReadOption(opt) ~= opt.defaultValue then
+				WriteOption(opt, opt.defaultValue);
+			end
+		end
+	end);
 
 	-- The defaults of the preset-covered settings are whatever suits this machine.
 	if hasPresetOptions then

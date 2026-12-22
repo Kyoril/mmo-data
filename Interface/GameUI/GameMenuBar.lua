@@ -187,6 +187,7 @@ end
 function GameMenuBar_OnLoad(self)
 	self:RegisterEvent("PLAYER_XP_CHANGED", GameMenuBar_OnPlayerXpChanged)
 	self:RegisterEvent("PLAYER_ENTER_WORLD", GameMenuBar_OnEnterWorld)
+	self:RegisterEvent("PLAYER_CHANGED_SHARD", GameMenuBar_OnEnterWorld)
 	self:RegisterEvent("PLAYER_KNOWN_CLASSES_CHANGED", GameMenuBar_OnClassXpChanged)
 
 	PlayerExperienceBar:SetOnEnterHandler(PlayerExperienceBar_OnEnter);
@@ -266,6 +267,19 @@ function MenuBarButton_SetBadge(button, count)
 
 	badge:SetText(tostring(count));
 	badge:Show();
+end
+
+-- Returns the menu bar button with this tooltip key, or nil. The buttons are clones of a template and
+-- have no name of their own.
+function MenuBarButton_Find(tooltipKey)
+	for i = 0, MenuBarButtons:GetChildCount() - 1 do
+		local button = MenuBarButtons:GetChild(i);
+		local data = button.userData;
+		if data ~= nil and data.tooltipKey == tooltipKey then
+			return button;
+		end
+	end
+	return nil;
 end
 
 -- tooltipKey (optional): localization key for the hover label.
