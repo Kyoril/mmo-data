@@ -3,7 +3,7 @@
 --
 -- The guided start is never stored step by step. Its step follows from the character itself (quest 1 not
 -- taken, in the log, complete), so a relog or a second character never lands on a step that does not fit.
--- Only walking, talking, finding the area and looting are remembered, for the session.
+-- Only walking, finding the area and looting are remembered, for the session.
 
 TutorialEngine = {};
 
@@ -12,6 +12,7 @@ local QUEST_STATUS_COMPLETE = 1;
 
 local GUIDED_MAX_LEVEL = 3;        -- the guided start is for characters below this level
 local WALK_DISTANCE = 5;           -- metres
+local LOOT_HINT_KILLS = 2;         -- after that many kills there is no more reminder to loot
 local HINT_GAP = 20000;            -- ms between two contextual hints
 local HINT_VISIBLE_TIME = 30000;   -- ms until an ignored contextual hint counts as seen
 
@@ -27,7 +28,6 @@ local function NewSession()
 		windows = {},
 		startX = nil, startZ = nil,
 		walked = false,
-		talked = false,
 		areaFound = false,
 		looted = false,
 		now = nil,
@@ -61,6 +61,8 @@ local function FindIntroQuest()
 end
 
 local function UpdateWalked()
+	-- The first quest giver may be in reach already. Whoever talks to them needs no lesson in walking.
+	session.walked = session.walked or session.windows["QuestFrame"] == true;
 	if session.walked then
 		return;
 	end
@@ -91,11 +93,13 @@ local function GetGuidedStep()
 		if not session.walked then
 			return STEP_WALK;
 		end
-		return session.talked and STEP_AREA or STEP_TALK;
+		-- Accepting is explained while the button to do so is on screen.
+		return session.windows["QuestFrame"] and STEP_AREA or STEP_TALK;
 	end
 
 	local complete = quest.status == QUEST_STATUS_COMPLETE;
-	if complete or GetQuestKillProgress(TUTORIAL_INTRO_QUEST) > 0 then
+	local kills = GetQuestKillProgress(TUTORIAL_INTRO_QUEST);
+	if complete or kills > 0 then
 		-- The first fight is won, so its class needs no further explanation.
 		local classId = GetActiveClassId();
 		if classId >= 0 and classId < TUTORIAL_CLASS_COUNT then
@@ -105,7 +109,9 @@ local function GetGuidedStep()
 		if complete then
 			return STEP_RETURN;
 		end
-		return not session.looted and STEP_LOOT or nil;
+
+		-- A corpse may be empty or belong to a group member, so the hint does not insist.
+		return not session.looted and kills <= LOOT_HINT_KILLS and STEP_LOOT or nil;
 	end
 
 	session.areaFound = session.areaFound or session.windows["WorldMapFrame"] == true or IsInQuestArea(TUTORIAL_INTRO_QUEST);
@@ -195,15 +201,12 @@ function TutorialEngine.OnEvent(event, ...)
 		session.windows[...] = true;
 	elseif event == "WINDOW_HIDDEN" then
 		session.windows[...] = nil;
-	elseif event == "QUEST_DETAIL" or event == "QUEST_GREETING" or event == "GOSSIP_SHOW" then
-		session.talked = true;
 	elseif event == "LOOT_ITEM_RECEIVED" or event == "LOOT_MONEY_NOTIFY" then
 		session.looted = true;
 	elseif event == "QUEST_ABANDONED" then
 		local _, questId = ...;
 		if questId == TUTORIAL_INTRO_QUEST then
 			session.walked = true;
-			session.talked = false;
 			session.areaFound = false;
 			session.looted = false;
 		end
@@ -277,6 +280,17 @@ end
 -- noKeyTextKey and binding (hints about a key only), target and button ("skip" or "gotit").
 function TutorialEngine.GetCurrent()
 	return current;
+end
+
+-- The key to name in a hint out of those bound to an action: the shortest, so W rather than UP or NUMPAD8.
+function TutorialEngine.PickKey(keys)
+	local best = nil;
+	for _, key in ipairs(keys or {}) do
+		if key ~= "" and (best == nil or #key < #best) then
+			best = key;
+		end
+	end
+	return best;
 end
 
 -- The player has read a contextual hint.

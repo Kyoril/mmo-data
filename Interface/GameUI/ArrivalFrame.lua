@@ -64,6 +64,12 @@ local function EaseOutCubic(t)
 	return 1 - inv * inv * inv;
 end
 
+-- The first steps of the tutorial say the same. While its state is unknown (switched off on the realm, or
+-- not loaded) it shows nothing, so the hint is needed.
+function ArrivalHint_IsWanted()
+	return not (IsTutorialStateKnown() and IsTutorialEnabled());
+end
+
 local function HideAll()
 	ArrivalTitle:Hide();
 	ArrivalTagline:Hide();
@@ -204,7 +210,7 @@ function ArrivalFrame_OnUpdate(frame)
 	end
 	local fadeStart = Arrival.hintFadeStart or hintEnd;
 	hintAlpha = hintAlpha * (1 - Fade(frame, now, fadeStart, HINT_OUT));
-	if not IsTutorialStateKnown() or IsTutorialEnabled() then
+	if not ArrivalHint_IsWanted() then
 		hintAlpha = 0;
 	end
 	ArrivalHint:SetOpacity(hintAlpha);

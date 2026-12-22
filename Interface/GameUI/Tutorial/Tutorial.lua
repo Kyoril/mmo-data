@@ -13,14 +13,17 @@ local FADE_TIME = 250;        -- ms
 local SCREEN_MARGIN = 24;     -- between the panel and the edge of the screen
 local TARGET_GAP = 28;        -- between the panel and what it points at
 local OUTLINE_INSET = 20;     -- how far the outline and its glow reach around the target
-local UNTARGETED_TOP = 0.16;  -- top of the panel without a target, as a part of the screen height
+-- Without a target the panel stands beside the character. Straight ahead is what the hints talk about:
+-- the quest giver, the enemy, the corpse.
+local UNTARGETED_LEFT = 0.6;
+local UNTARGETED_TOP = 0.42;
 local PANEL_PADDING_BOTTOM = 28;
 local TEXT_TOP = 80;
 local TEXT_BUTTON_GAP = 24;
 
 -- Windows the lessons ask about.
 local WATCHED_WINDOWS = {
-	"WorldMapFrame", "CharacterWindow", "TalentFrame", "SpellBook", "CraftingFrame", "VendorFrame", "TrainerFrame",
+	"QuestFrame", "WorldMapFrame", "CharacterWindow", "TalentFrame", "SpellBook", "CraftingFrame", "VendorFrame", "TrainerFrame",
 };
 
 -- Windows a hint would cover or distract from. Hints wait until they are closed.
@@ -28,10 +31,15 @@ local BLOCKING_WINDOWS = { "OptionsFrame", "GameMenu", "WorldMapFrame" };
 
 -- Client events the engine and the lessons listen to.
 local EVENTS = {
-	"PLAYER_ENTER_WORLD", "TUTORIAL_STATE_CHANGED", "QUEST_DETAIL", "QUEST_GREETING", "GOSSIP_SHOW",
+	"PLAYER_ENTER_WORLD", "TUTORIAL_STATE_CHANGED",
 	"QUEST_ABANDONED", "LOOT_ITEM_RECEIVED", "LOOT_MONEY_NOTIFY", "PLAYER_SPELL_CAST_FINISH",
 	"SPELL_LEARNED", "EQUIPMENT_CHANGED",
 };
+
+-- The tooltip of whatever is under the mouse in the world appears in the lower right corner, above the menu
+-- bar. A panel pointing at a menu bar button goes above that place, or the tooltip would cover its text.
+local TOOLTIP_AREA_WIDTH = 640;
+local TOOLTIP_AREA_TOP = 560;   -- from the bottom of the screen
 
 local openWindows = {};
 local lastUpdate = 0;
@@ -74,12 +82,12 @@ local function PlaceFrame(frame, left, top)
 	frame:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, GameParent, top);
 end
 
--- Puts the panel on the side of the target with the most room, or to the upper centre without one.
+-- Puts the panel on the side of the target with the most room, or beside the character without one.
 local function PlacePanel(target)
 	local screen = GetUiRect(GameParent);
 	local width, height = TutorialPanel:GetWidth(), TutorialPanel:GetHeight();
 	if not target then
-		PlaceFrame(TutorialPanel, (screen.right - width) / 2, screen.bottom * UNTARGETED_TOP);
+		PlaceFrame(TutorialPanel, Clamp(screen.right * UNTARGETED_LEFT, width, screen.right), screen.bottom * UNTARGETED_TOP);
 		return;
 	end
 
@@ -109,7 +117,15 @@ local function PlacePanel(target)
 	else
 		top = target.bottom + TARGET_GAP;
 	end
-	PlaceFrame(TutorialPanel, Clamp(left, width, screen.right), Clamp(top, height, screen.bottom));
+
+	left = Clamp(left, width, screen.right);
+	if left + width > screen.right - TOOLTIP_AREA_WIDTH then
+		local tooltipTop = screen.bottom - TOOLTIP_AREA_TOP;
+		if target.top > tooltipTop and top + height > tooltipTop then
+			top = tooltipTop - height;
+		end
+	end
+	PlaceFrame(TutorialPanel, left, Clamp(top, height, screen.bottom));
 end
 
 local function PlaceOutline(target)
@@ -123,12 +139,12 @@ local function GetHintText(hint)
 		return Localize(hint.textKey);
 	end
 
-	local keys = GetKeysForBinding(hint.binding);
-	if keys == nil or keys[1] == nil or keys[1] == "" then
+	local key = TutorialEngine.PickKey(GetKeysForBinding(hint.binding));
+	if not key then
 		return Localize(hint.noKeyTextKey);
 	end
 	-- No colour code: text with inline markup is drawn on a single line.
-	return string.format(Localize(hint.textKey), "[" .. keys[1] .. "]");
+	return string.format(Localize(hint.textKey), "[" .. key .. "]");
 end
 
 local function FillPanel(hint, text)
