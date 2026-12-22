@@ -3762,4 +3762,17 @@
 			<StateImagery name="Disabled"><Layer><Section section="Disabled" /><Section section="Icon" /></Layer></StateImagery>
 		</Visual>
 	</Frame>
+	<!-- Tutorial/Tutorial.xml: TutorialOutline -->
+	<Frame name="ThemeTutorialOutlineVisual">
+		<Visual>
+			<ImagerySection name="Outline">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/TutorialOutline.htex" borderSize="28" leftSize="40" rightSize="40" topSize="40" bottomSize="40" tint="FFFFFFFF" />
+			</ImagerySection>
+			<StateImagery name="Enabled">
+				<Layer>
+					<Section section="Outline" />
+				</Layer>
+			</StateImagery>
+		</Visual>
+	</Frame>
 </UiLayout>
