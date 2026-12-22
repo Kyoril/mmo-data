@@ -142,6 +142,18 @@ StaticDialogs["RESTART_REQUIRED"] = {
 	exclusive = false
 };
 
+StaticDialogs["RESET_TUTORIAL"] = {
+	text = Localize("TUTORIAL_RESET_CONFIRM"),
+	button1 = Localize("ACCEPT"),
+	button2 = Localize("CANCEL"),
+	OnAccept = function()
+		ResetTutorial();
+		OptionsFrame_HostValueReplaced("TutorialEnabled");
+	end,
+	timeout = 0,
+	whileDead = true
+};
+
 StaticDialogs["TRADE_REQUEST"] = {
 	text = Localize("TRADE_REQUEST_INCOMING"),
 	button1 = Localize("ACCEPT"),

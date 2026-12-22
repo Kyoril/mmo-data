@@ -30,6 +30,26 @@ OptionsHost.OnOptionChanged = function(opt)
 	end
 end
 
+-- The tutorial's progress is stored with the account, not in a cvar.
+OptionsHost.values = {
+	TutorialEnabled = {
+		get = function() return IsTutorialEnabled() and "1" or "0"; end,
+		set = function(value) SetTutorialEnabled(value == "1"); end,
+		isAvailable = function() return IsTutorialStateKnown(); end,
+	},
+};
+
+OptionsHost.actions = {
+	TutorialReset = {
+		run = function()
+			StaticDialog_Show("RESET_TUTORIAL");
+			-- The options dialog was added after it and would cover it.
+			StaticDialog:BringToFront();
+		end,
+		isAvailable = function() return IsTutorialStateKnown(); end,
+	},
+};
+
 -- Places the tooltip right of the options window, level with the hovered row: the rows span the
 -- whole window, so anchoring to the row itself would cover the settings.
 local function AnchorOptionTooltip(row)
