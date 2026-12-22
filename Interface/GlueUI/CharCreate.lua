@@ -50,18 +50,45 @@ function CustomizationPropertyButton_UpdateValue(this)
 	end
 end
 
+-- The camera moves between two framings: the whole body and a close-up of the head. They are also the
+-- limits of the player's own zoom, which moves on the line between them.
+local BODY_DISTANCE = 5.0;
+local BODY_OFFSET = 1.0;
+local HEAD_DISTANCE = 2.25;
+local HEAD_OFFSET = 1.35;			-- at 100% body height
+
+local previewZoom = 0;				-- 0 = whole body, 1 = head
+local previewZoomChosen = false;	-- the player zoomed, so changing an option leaves the camera alone
+
+-- The model frame eases the camera to its new place. CharCreateBackdrop is drawn through this camera,
+-- so it follows by itself.
+local function SetPreviewZoom(zoom)
+	previewZoom = math.max(0, math.min(1, zoom));
+	local headOffset = HEAD_OFFSET * GetCharacterHeight() / 100;
+	CharCreateModel:SetProperty("Zoom", string.format("%.3f", BODY_DISTANCE + (HEAD_DISTANCE - BODY_DISTANCE) * previewZoom));
+	CharCreateModel:SetProperty("OffsetY", string.format("%.3f", BODY_OFFSET + (headOffset - BODY_OFFSET) * previewZoom));
+end
+
 -- The appearance page frames the head, except while the height changes: that only shows on the whole
--- body, in front of a camera which stands still. CharCreateBackdrop is drawn through this camera, so it
--- follows by itself.
+-- body, in front of a camera which stands still.
 local function FramePreview(wholeBody)
-	CharCreateModel:SetProperty("Zoom", wholeBody and "5.0" or "2.25");
-	CharCreateModel:SetProperty("OffsetY", wholeBody and "1.00" or string.format("%.3f", 1.35 * GetCharacterHeight() / 100));
+	previewZoomChosen = false;
+	SetPreviewZoom(wholeBody and 0 or 1);
+end
+
+-- The player's own zoom, by the mouse wheel or the buttons. Positive amounts move closer. It lasts until
+-- the page or the body height changes.
+local function ZoomPreview(amount)
+	previewZoomChosen = true;
+	SetPreviewZoom(previewZoom + amount);
 end
 
 function CustomizationPropertyButton_Cycle(this, forward)
 	CycleCustomizationProperty(this.userData, forward);
 	CustomizationPropertyButton_UpdateValue(this);
-	FramePreview(false);
+	if not previewZoomChosen then
+		FramePreview(false);
+	end
 end
 
 local function CreateHeightRow()
@@ -378,6 +405,14 @@ local rotateDrag = nil;		-- { x, rotating } while the left button is down beside
 local rotateHold = nil;		-- { direction, turned } while a rotate button is held
 local rotatePending = 0;	-- degrees of short presses still to turn
 
+-- Zooming: the mouse wheel, or the two zoom buttons. A press zooms one step, holding it goes on.
+local ZOOM_WHEEL_STEP = 0.15;		-- share of the whole zoom range per wheel notch
+local ZOOM_TAP_STEP = 0.2;
+local ZOOM_HOLD_DELAY = 0.25;		-- seconds before a held button goes on zooming
+local ZOOM_HOLD_SPEED = 0.8;		-- share of the range per second
+
+local zoomHold = nil;		-- { direction, time } while a zoom button is held
+
 function CharCreate_ResetRotation()
 	rotateDrag = nil;
 	rotateHold = nil;
@@ -430,7 +465,35 @@ local function SetupRotateButton(button, direction)
 	end);
 end
 
+function CharCreate_OnMouseWheel(self, delta)
+	if GlueDialog:IsVisible() then
+		return;
+	end
+	ZoomPreview(delta * ZOOM_WHEEL_STEP);
+end
+
+-- direction: 1 moves closer, -1 away.
+local function SetupZoomButton(button, direction)
+	button:SetOnMouseDownHandler(function(self, mouseButton)
+		if mouseButton == LEFT_MOUSE_BUTTON then
+			zoomHold = { direction = direction, time = 0 };
+			ZoomPreview(direction * ZOOM_TAP_STEP);
+		end
+	end);
+	button:SetOnMouseUpHandler(function(self, mouseButton)
+		if mouseButton == LEFT_MOUSE_BUTTON then
+			zoomHold = nil;
+		end
+	end);
+end
+
 function CharCreate_OnUpdate(self, elapsed)
+	if zoomHold then
+		zoomHold.time = zoomHold.time + elapsed;
+		if zoomHold.time > ZOOM_HOLD_DELAY then
+			ZoomPreview(zoomHold.direction * ZOOM_HOLD_SPEED * elapsed);
+		end
+	end
 	if rotateHold then
 		local degrees = ROTATE_HOLD_SPEED * elapsed;
 		rotateHold.turned = rotateHold.turned + degrees;
@@ -450,16 +513,20 @@ function CharCreate_OnHide(self)
 	rotateDrag = nil;
 	rotateHold = nil;
 	rotatePending = 0;
+	zoomHold = nil;
 end
 
 -- From OnLoad: the loader copies the templates' script handlers onto the buttons after this file
 -- ran, which would drop handlers set at file scope.
-function CharCreate_SetupRotation()
+function CharCreate_SetupPreviewControls()
 	CharCreate:SetOnMouseDownHandler(CharCreate_OnMouseDown);
 	CharCreate:SetOnMouseUpHandler(CharCreate_OnMouseUp);
 	CharCreate:SetOnMouseMoveHandler(CharCreate_OnMouseMove);
 	SetupRotateButton(CharCreateRotateLeftButton, -1);
 	SetupRotateButton(CharCreateRotateRightButton, 1);
+	CharCreate:SetOnMouseWheelHandler(CharCreate_OnMouseWheel);
+	SetupZoomButton(CharCreateZoomOutButton, -1);
+	SetupZoomButton(CharCreateZoomInButton, 1);
 end
 
 CharCreate:RegisterEvent("CHAR_CREATION_FAILED", function(self, errorCode)

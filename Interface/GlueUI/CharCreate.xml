@@ -222,7 +222,8 @@
 			</Area>
 		</Frame>
 
-		<!-- Turning the character: drag anywhere beside the panel, or press or hold one of these buttons. -->
+		<!-- Turning and zooming the character: drag anywhere beside the panel and use the mouse wheel, or press
+		     or hold one of these buttons. -->
 		<Frame name="CharCreateRotateBar" renderer="DefaultRenderer">
 			<Property name="Clickable" value="false" />
 			<Visual>
@@ -234,7 +235,7 @@
 			<Area>
 				<Anchor point="H_CENTER" relativePoint="H_CENTER" relativeTo="CharCreateModel" />
 				<Anchor point="BOTTOM" relativePoint="BOTTOM" relativeTo="CharCreateModel" offset="-120" />
-				<Size><AbsDimension x="720" y="88" /></Size>
+				<Size><AbsDimension x="1080" y="88" /></Size>
 			</Area>
 			<Frame name="CharCreateRotateLeftButton" inherits="GlueIconButton">
 				<Property name="Icon" value="Interface/GlueUI/Art/RotateLeft.htex" />
@@ -242,6 +243,14 @@
 			</Frame>
 			<Frame name="CharCreateRotateRightButton" inherits="GlueIconButton">
 				<Property name="Icon" value="Interface/GlueUI/Art/RotateRight.htex" />
+				<Area><Anchor point="RIGHT" offset="-208" /><Anchor point="V_CENTER" /></Area>
+			</Frame>
+			<Frame name="CharCreateZoomOutButton" inherits="GlueIconButton">
+				<Property name="Icon" value="Interface/GlueUI/Art/Minus.htex" />
+				<Area><Anchor point="RIGHT" offset="-96" /><Anchor point="V_CENTER" /></Area>
+			</Frame>
+			<Frame name="CharCreateZoomInButton" inherits="GlueIconButton">
+				<Property name="Icon" value="Interface/GlueUI/Art/Plus.htex" />
 				<Area><Anchor point="RIGHT" /><Anchor point="V_CENTER" /></Area>
 			</Frame>
 			<Frame name="CharCreateRotateHint" inherits="GlueTextSmall">
@@ -444,7 +453,7 @@
 		</Frame>
 
 		<Scripts>
-			<OnLoad>return function(this) CharCreate_OnLoad(this); CharCreate_SetupRotation(); end</OnLoad>
+			<OnLoad>return function(this) CharCreate_OnLoad(this); CharCreate_SetupPreviewControls(); end</OnLoad>
 			<OnUpdate>return function(this, elapsed) CharCreate_OnUpdate(this, elapsed); end</OnUpdate>
 			<OnHide>return function(this) CharCreate_OnHide(this); end</OnHide>
 		</Scripts>
