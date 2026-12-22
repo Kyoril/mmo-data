@@ -3,7 +3,8 @@
 -- On the first world entry of a session the client asks for the character's played time. A character
 -- that has played for less than NEW_CHARACTER_SECONDS gets a short title card: the zone name and a
 -- tagline, while the camera pulls in from a wide shot to the player's own zoom. When the card fades,
--- a hint points at the first quest giver until the player talks to someone.
+-- a hint points at the first quest giver until the player talks to someone. With the tutorial on
+-- (see Tutorial/Tutorial.lua) there is no such hint: its first steps say the same.
 --
 -- A new character may be shown an intro cutscene first (see CutsceneFrame). The card then waits for
 -- the cutscene to end and comes without the camera pull-in: the cutscene has just flown the camera
@@ -203,6 +204,9 @@ function ArrivalFrame_OnUpdate(frame)
 	end
 	local fadeStart = Arrival.hintFadeStart or hintEnd;
 	hintAlpha = hintAlpha * (1 - Fade(frame, now, fadeStart, HINT_OUT));
+	if not IsTutorialStateKnown() or IsTutorialEnabled() then
+		hintAlpha = 0;
+	end
 	ArrivalHint:SetOpacity(hintAlpha);
 
 	if now >= fadeStart + HINT_OUT and now >= HOLD_UNTIL + FADE_OUT then

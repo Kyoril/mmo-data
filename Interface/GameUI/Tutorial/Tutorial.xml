@@ -1,0 +1,105 @@
+<?xml version="1.0" ?>
+<UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
+	<!-- The tutorial's hint: a panel with title and text, and a pulsing outline around the UI element it
+	     is about. Lessons are in TutorialLessons.lua, the rules in TutorialEngine.lua, and Tutorial.lua
+	     fills and places what is defined here.
+
+	     Panel and outline let the mouse through to the world and the windows below them. That would also
+	     cover their children, so the button is not one of them. Above windows (0), below tooltips (99). -->
+	<Script file="TutorialLessons.lua" />
+	<Script file="TutorialEngine.lua" />
+	<Script file="Tutorial.lua" />
+
+	<!-- Always shown, or it would get no updates. -->
+	<Frame name="TutorialDriver" parent="GameParent">
+		<Property name="MousePassThrough" value="true" />
+		<Area>
+			<Size><AbsDimension x="1" y="1" /></Size>
+			<Anchor point="LEFT" />
+			<Anchor point="TOP" />
+		</Area>
+		<Scripts>
+			<OnLoad>
+				return function(this)
+					Tutorial_OnLoad(this);
+				end
+			</OnLoad>
+			<OnUpdate>
+				return function(this, elapsed)
+					Tutorial_OnUpdate();
+				end
+			</OnUpdate>
+		</Scripts>
+	</Frame>
+
+	<Frame name="TutorialOutline" parent="GameParent" renderer="DefaultRenderer" frameLevel="89">
+		<Property name="Visible" value="False" />
+		<Property name="MousePassThrough" value="true" />
+		<Visual inherits="ThemeTutorialOutlineVisual" />
+		<Area>
+			<Size><AbsDimension x="100" y="100" /></Size>
+			<Anchor point="LEFT" />
+			<Anchor point="TOP" />
+		</Area>
+	</Frame>
+
+	<Frame name="TutorialPanel" inherits="DialogBorderFrame" parent="GameParent" frameLevel="90">
+		<Property name="Visible" value="False" />
+		<Property name="MousePassThrough" value="true" />
+		<Area>
+			<Size><AbsDimension x="680" y="240" /></Size>
+			<Anchor point="LEFT" />
+			<Anchor point="TOP" />
+		</Area>
+
+		<Frame name="TutorialPanelStep" inherits="TextSmall">
+			<Property name="Font" value="SmallLabelFont" />
+			<Property name="HorzAlign" value="RIGHT" />
+			<Property name="VertAlign" value="CENTER" />
+			<Property name="TextColor" value="FFB9AE98" />
+			<Area>
+				<Size><AbsDimension x="100" y="40" /></Size>
+				<Anchor point="TOP" offset="28" />
+				<Anchor point="RIGHT" offset="-36" />
+			</Area>
+		</Frame>
+
+		<Frame name="TutorialPanelTitle" inherits="TextSmall">
+			<Property name="Font" value="TooltipTitleFont" />
+			<Property name="VertAlign" value="CENTER" />
+			<Property name="TextColor" value="FFF0D9A0" />
+			<Area>
+				<Size><AbsDimension x="500" y="40" /></Size>
+				<Anchor point="TOP" offset="28" />
+				<Anchor point="LEFT" offset="36" />
+			</Area>
+		</Frame>
+
+		<Frame name="TutorialPanelText" inherits="TextSmall">
+			<Property name="Font" value="TooltipFont" />
+			<Property name="TextColor" value="FFE8E2D2" />
+			<Area>
+				<Anchor point="LEFT" offset="36" />
+				<Anchor point="RIGHT" offset="-36" />
+				<Anchor point="TOP" offset="80" />
+			</Area>
+		</Frame>
+	</Frame>
+
+	<Frame name="TutorialPanelButton" inherits="GlueButton" parent="GameParent" frameLevel="91">
+		<Property name="Visible" value="False" />
+		<Property name="Text" value="TUTORIAL_GOT_IT" />
+		<Area>
+			<Size><AbsDimension x="370" y="60" /></Size>
+			<Anchor point="RIGHT" relativeTo="TutorialPanel" offset="-32" />
+			<Anchor point="BOTTOM" relativeTo="TutorialPanel" offset="-28" />
+		</Area>
+		<Scripts>
+			<OnClick>
+				return function(this)
+					Tutorial_OnButtonClicked();
+				end
+			</OnClick>
+		</Scripts>
+	</Frame>
+</UiLayout>

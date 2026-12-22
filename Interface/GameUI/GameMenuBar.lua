@@ -268,6 +268,19 @@ function MenuBarButton_SetBadge(button, count)
 	badge:Show();
 end
 
+-- Returns the menu bar button with this tooltip key, or nil. The buttons are clones of a template and
+-- have no name of their own.
+function MenuBarButton_Find(tooltipKey)
+	for i = 0, MenuBarButtons:GetChildCount() - 1 do
+		local button = MenuBarButtons:GetChild(i);
+		local data = button.userData;
+		if data ~= nil and data.tooltipKey == tooltipKey then
+			return button;
+		end
+	end
+	return nil;
+end
+
 -- tooltipKey (optional): localization key for the hover label.
 -- bindingName (optional): keybinding action name to query for the displayed shortcut key.
 -- badgeTooltipKey (optional): localization key of an extra tooltip line shown only while the
