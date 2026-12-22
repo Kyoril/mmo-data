@@ -206,6 +206,13 @@ function AccountLogin_OnLoad()
 
 	AccountLogin:RegisterEvent("REALM_LIST", AccountLogin_OnRealmList);
 	AccountLogin:RegisterEvent("CHAR_LIST", AccountLogin_OnCharList);
+	-- GlueDialog.lua is loaded later, so its functions are looked up when the events fire.
+	AccountLogin:RegisterEvent("LOGIN_QUEUE_STATUS", function(frame, position)
+		LoginQueue_OnStatus(frame, position);
+	end);
+	AccountLogin:RegisterEvent("LOGIN_QUEUE_READY", function()
+		LoginQueue_OnReady();
+	end);
 	AccountLogin:RegisterEvent("ENTER_WORLD_REQUESTED", function()
 		CharSelect_OnEnterWorldRequested();
 	end);

@@ -64,6 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Êtes-vous sûr de vouloir supprimer le personnage?\n\nVotre avancement sera perdu!")
 
 	(key = "WORLD_SERVER_DOWN", string = "Le serveur de ce monde est fermé.")
+	(key = "LOGIN_QUEUE_TEXT", string = "Le monde est plein.\nVotre position dans la file d'attente : %d")
 	(key = "REALM_DISCONNECTED", string = "Vous avez été déconnecté du royaume.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "Vous avez été déconnecté car votre compte a été connecté depuis un autre endroit.\n\nSi ce n'était pas vous, quelqu'un d'autre a peut-être accès à votre compte - veuillez changer votre mot de passe immédiatement.")
 	(key = "REALM_SHUTDOWN_IN_HOURS", string = "[Système] Arrêt du royaume dans %s heures.")
@@ -71,6 +72,8 @@ strings =
 	(key = "REALM_SHUTDOWN_IN_MINUTE", string = "[Système] Arrêt du royaume dans %s minute.")
 	(key = "REALM_SHUTDOWN_IN_SECONDS", string = "[Système] Arrêt du royaume dans %s secondes.")
 	(key = "REALM_SHUTDOWN_CANCELLED", string = "[Système] Arrêt du royaume annulé.")
+	(key = "WORLD_NOTICE_GROUP_FULL", string = "Il n'y a plus de place dans le monde de votre groupe pour le moment. Vous le rejoindrez dès qu'une place se libérera.")
+	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "Vous avez changé de monde trop souvent. Vous rejoindrez votre groupe plus tard.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "Vous avez été déconnecté car le royaume s'arrête.")
 	(key = "CHAR_DISABLED", string = "Désactivé")
 	(key = "CHAR_COUNT_FORMAT", string = "Personnages : %d")

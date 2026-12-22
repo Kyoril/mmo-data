@@ -64,6 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Möchtet Ihr den Charakter wirklich löschen?\n\nJeglicher Fortschritt wird dabei verloren gehen!")
 	
 	(key = "WORLD_SERVER_DOWN", string = "Der Welt-Server ist nicht verfügbar.")
+	(key = "LOGIN_QUEUE_TEXT", string = "Die Welt ist voll.\nEure Position in der Warteschlange: %d")
 	(key = "REALM_DISCONNECTED", string = "Die Verbindung zum Realm-Server wurde getrennt.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "Die Verbindung wurde getrennt, weil Euer Account von einem anderen Ort aus angemeldet wurde.\n\nWenn Ihr das nicht wart, hat möglicherweise jemand anderes Zugriff auf Euren Account - bitte ändert sofort Euer Passwort.")
 	(key = "REALM_SHUTDOWN_IN_HOURS", string = "[System] Herunterfahren des Realms in %s Stunden.")
@@ -71,6 +72,8 @@ strings =
 	(key = "REALM_SHUTDOWN_IN_MINUTE", string = "[System] Herunterfahren des Realms in %s Minute.")
 	(key = "REALM_SHUTDOWN_IN_SECONDS", string = "[System] Herunterfahren des Realms in %s Sekunden.")
 	(key = "REALM_SHUTDOWN_CANCELLED", string = "[System] Herunterfahren des Realms abgebrochen.")
+	(key = "WORLD_NOTICE_GROUP_FULL", string = "In der Welt Eurer Gruppe ist gerade kein Platz. Ihr kommt zu ihr, sobald einer frei wird.")
+	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "Ihr habt die Welt zu oft gewechselt. Ihr kommt später zu Eurer Gruppe.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "Die Verbindung wurde getrennt, weil der Realm heruntergefahren wird.")
 	(key = "CHAR_DISABLED", string = "Deaktiviert")
 	(key = "CHAR_COUNT_FORMAT", string = "Charaktere: %d")

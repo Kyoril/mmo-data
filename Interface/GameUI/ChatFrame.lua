@@ -415,6 +415,20 @@ INSTANCE_RESET_RESULT_BLOCKED_BY_YOU = 2;
 INSTANCE_RESET_RESULT_NOT_GROUP_LEADER = 3;
 INSTANCE_RESET_RESULT_NOTHING_TO_RESET = 4;
 
+-- Indexed by the notice the realm sends (world_notice).
+local WORLD_NOTICE_KEYS = {
+    [0] = "WORLD_NOTICE_GROUP_FULL",
+    [1] = "WORLD_NOTICE_MOVE_PAUSED",
+};
+
+function ChatFrame_OnWorldNotice(self, notice)
+    local key = WORLD_NOTICE_KEYS[notice];
+    if ( key ) then
+        local info = ChatTypeInfo["SYSTEM"];
+        ChatFrame:AddMessage(Localize(key), info.r, info.g, info.b);
+    end
+end
+
 function ChatFrame_OnInstanceResetResult(self, result, mapName)
     local info = ChatTypeInfo["SYSTEM"];
 
@@ -718,6 +732,7 @@ function ChatFrame_OnLoad(this)
     
     this:RegisterEvent("TIME_PLAYED_UPDATED", ChatFrame_OnTimePlayedUpdated);
     this:RegisterEvent("INSTANCE_RESET_RESULT", ChatFrame_OnInstanceResetResult);
+    this:RegisterEvent("WORLD_NOTICE", ChatFrame_OnWorldNotice);
 
     this:RegisterEvent("CHAT_MSG_WHISPER", function(this, senderName, message)
         ChatFrame_ReplyTarget = senderName;

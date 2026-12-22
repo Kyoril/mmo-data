@@ -64,6 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Do you really want to delete your character?\n\nYou will lose any progress you made!")
 
 	(key = "WORLD_SERVER_DOWN", string = "World server is down.")
+	(key = "LOGIN_QUEUE_TEXT", string = "Мир переполнен.\nВаше место в очереди: %d")
 	(key = "REALM_DISCONNECTED", string = "Соединение с игровым миром было потеряно.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "Соединение разорвано, так как в ваш аккаунт вошли из другого места.\n\nЕсли это были не вы, возможно, кто-то другой получил доступ к вашему аккаунту - немедленно смените пароль.")
 	(key = "REALM_SHUTDOWN_IN_HOURS", string = "[Система] Отключение игрового мира через %s ч.")
@@ -71,6 +72,8 @@ strings =
 	(key = "REALM_SHUTDOWN_IN_MINUTE", string = "[Система] Отключение игрового мира через %s мин.")
 	(key = "REALM_SHUTDOWN_IN_SECONDS", string = "[Система] Отключение игрового мира через %s сек.")
 	(key = "REALM_SHUTDOWN_CANCELLED", string = "[Система] Отключение игрового мира отменено.")
+	(key = "WORLD_NOTICE_GROUP_FULL", string = "В мире вашей группы сейчас нет места. Вы присоединитесь к ней, как только оно появится.")
+	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "Вы слишком часто меняли миры. Вы присоединитесь к своей группе позже.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "Соединение разорвано: игровой мир отключается.")
 	(key = "CHAR_DISABLED", string = "Отключён")
 	(key = "CHAR_COUNT_FORMAT", string = "Персонажей: %d")
