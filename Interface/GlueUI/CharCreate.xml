@@ -347,6 +347,17 @@
 					</Frame>
 				</Frame>
 
+				<!-- What the chosen class does and how its first fight begins (CLASS_HINT_<class id>). -->
+				<Frame name="CharClassHint" inherits="GlueTextSmall">
+					<Property name="TextColor" value="FFB8B1A3" />
+					<Area>
+						<Anchor point="LEFT" />
+						<Anchor point="RIGHT" />
+						<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="CharGenderSection" offset="48" />
+						<Anchor point="BOTTOM" offset="-160" />
+					</Area>
+				</Frame>
+
 				<Frame name="CancelCharCreationButton" inherits="GlueButton">
 					<Property name="Text" value="CANCEL" />
 					<Area><Anchor point="LEFT" /><Anchor point="BOTTOM" /><Size><AbsDimension x="400" y="136" /></Size></Area>
