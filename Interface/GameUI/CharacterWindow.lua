@@ -356,19 +356,27 @@ function CharacterWindow_MeleeCritLabel_OnEnter(self)
 end
 
 function CharacterWindow_SpellDamageLabel_OnEnter(self)
-    if not GetUnit("player") then
+    local unit = GetUnit("player");
+    if not unit then
         return;
     end
 
-    CharacterWindow_ShowStatTooltip(self, "CHARACTER_SPELL_DAMAGE", { Localize("CHARACTER_SPELL_DAMAGE_DESCRIPTION") });
+    local lines = { Localize("CHARACTER_SPELL_DAMAGE_DESCRIPTION") };
+    CharacterWindow_AttributeSourceLines(lines, unit, function(u, statId) return u:GetAttributeEffect(statId, "spellDamage"); end);
+
+    CharacterWindow_ShowStatTooltip(self, "CHARACTER_SPELL_DAMAGE", lines);
 end
 
 function CharacterWindow_SpellHealingLabel_OnEnter(self)
-    if not GetUnit("player") then
+    local unit = GetUnit("player");
+    if not unit then
         return;
     end
 
-    CharacterWindow_ShowStatTooltip(self, "CHARACTER_SPELL_HEALING", { Localize("CHARACTER_SPELL_HEALING_DESCRIPTION") });
+    local lines = { Localize("CHARACTER_SPELL_HEALING_DESCRIPTION") };
+    CharacterWindow_AttributeSourceLines(lines, unit, function(u, statId) return u:GetAttributeEffect(statId, "healing"); end);
+
+    CharacterWindow_ShowStatTooltip(self, "CHARACTER_SPELL_HEALING", lines);
 end
 
 function CharacterWindow_SpellCritLabel_OnEnter(self)

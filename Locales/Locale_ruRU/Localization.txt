@@ -569,7 +569,7 @@ strings =
 	(key = "MONEY_COPPER", string = "%d Copper")
 
 	(key = "COMBAT", string = "Combat")
-	(key = "ATTACK_POWER", string = "Power")
+	(key = "ATTACK_POWER", string = "Сила атаки")
 	(key = "DAMAGE", string = "Damage")
 	(key = "ATTACK_SPEED", string = "Atk Speed")
 
@@ -994,8 +994,8 @@ strings =
 	(key = "CHARACTER_PERCENT_FORMAT", string = "%.2f%%")
 	(key = "CHARACTER_STAT_FROM_ATTRIBUTE", string = "%.0f от %s")
 	(key = "CHARACTER_MELEE_CRIT_DESCRIPTION", string = "Вероятность критического удара в ближнем бою. Повышается за счёт искусности.")
-	(key = "CHARACTER_SPELL_DAMAGE_DESCRIPTION", string = "Увеличивает урон ваших атакующих заклинаний. Повышается за счёт мощи, экипировки и эффектов заклинаний.")
-	(key = "CHARACTER_SPELL_HEALING_DESCRIPTION", string = "Увеличивает объём исцеления от ваших заклинаний. Повышается за счёт мощи, экипировки и эффектов заклинаний.")
+	(key = "CHARACTER_SPELL_DAMAGE_DESCRIPTION", string = "Увеличивает урон ваших атакующих заклинаний. Повышается за счёт экипировки и эффектов заклинаний.")
+	(key = "CHARACTER_SPELL_HEALING_DESCRIPTION", string = "Увеличивает объём исцеления от ваших заклинаний. Повышается за счёт экипировки и эффектов заклинаний.")
 	(key = "CHARACTER_SPELL_CRIT_DESCRIPTION", string = "Вероятность критического удара ваших заклинаний. Повышается за счёт искусности. Таланты могут дополнительно повысить её для отдельных заклинаний.")
 	(key = "CHARACTER_MANA_REGEN_DESCRIPTION", string = "Мана, восстанавливаемая каждые пять секунд. Увеличивается за счёт рвения.")
 	(key = "CHARACTER_MANA_REGEN_COMBAT_NOTE", string = "For five seconds after you spend mana, only your casting regeneration applies. Talents can raise it.")
