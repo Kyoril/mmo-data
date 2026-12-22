@@ -64,6 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Möchtet Ihr den Charakter wirklich löschen?\n\nJeglicher Fortschritt wird dabei verloren gehen!")
 	
 	(key = "WORLD_SERVER_DOWN", string = "Der Welt-Server ist nicht verfügbar.")
+	(key = "WORLD_CONNECTION_LOST", string = "Die Verbindung zur Spielwelt ist abgebrochen.")
 	(key = "LOGIN_QUEUE_TEXT", string = "Die Welt ist voll.\nEure Position in der Warteschlange: %d")
 	(key = "REALM_DISCONNECTED", string = "Die Verbindung zum Realm-Server wurde getrennt.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "Die Verbindung wurde getrennt, weil Euer Account von einem anderen Ort aus angemeldet wurde.\n\nWenn Ihr das nicht wart, hat möglicherweise jemand anderes Zugriff auf Euren Account - bitte ändert sofort Euer Passwort.")
