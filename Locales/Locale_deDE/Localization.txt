@@ -161,6 +161,11 @@ strings =
 	(key = "CHAR_CREATE_STEP_FORMAT", string = "Schritt %d von %d")
 	(key = "CHAR_CREATE_STEP_ORIGIN", string = "Herkunft")
 	(key = "CHAR_CREATE_STEP_APPEARANCE", string = "Aussehen")
+	(key = "CLASS_HINT_0", string = "Kämpft aus der Ferne mit Frost und Feuer. Eure ersten Zauber sind Frostblitz (25 Mana) zum Angreifen und Frostrüstung (10 Mana) zu Eurem Schutz.")
+	(key = "CLASS_HINT_1", string = "Kämpft im Nahkampf, geschützt von Schild und Rüstung. Greift einen Gegner mit einem Rechtsklick an: Eure normalen Treffer bauen Wut auf. Mit 15 Wut könnt Ihr Schlag einsetzen. Sturmangriff kostet nichts, bringt Euch an den Gegner heran und liefert die erste Wut.")
+	(key = "CLASS_HINT_2", string = "Heilt und kämpft mit der Kraft des Lichts. Eure ersten Zauber sind Zerschmettern (18 Mana) zum Angreifen und Heilendes Licht (35 Mana) zum Heilen von Wunden.")
+	(key = "CLASS_HINT_3", string = "Gebietet aus der Ferne über Schatten und Flüche. Euer erster Angriff ist Schattenblitz (25 Mana).")
+	(key = "CLASS_HINT_4", string = "Schnell und präzise im Nahkampf. Eure Energie kehrt von selbst zurück: Setzt sie für „Verwundender Schlag“ (35 Energie) und „Rücksichtsloser Schlag“ (45 Energie) ein.")
 
 	(key = "CLOSE", string = "Schließen")
 	(key = "MENU", string = "Menü")
