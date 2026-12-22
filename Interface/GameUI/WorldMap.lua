@@ -114,7 +114,7 @@ function WorldMapFrame_OnShow(self)
 	local hasMap = WorldMapHasMap();
 	if hasMap then
 		WorldMapNoMapText:Hide();
-		WorldMapCenterOnPlayer();
+		WorldMapOnOpened();
 	else
 		WorldMapNoMapText:Show();
 	end

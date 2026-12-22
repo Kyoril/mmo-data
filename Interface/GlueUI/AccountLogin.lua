@@ -66,6 +66,7 @@ function AccountLogin_Return()
 	RealmListFrame:Hide();
 	CharSelect:Hide();
 	CharCreate:Hide();
+	CharSelect_ForgetNewCharacter();
 	AccountPasswordField:SetText("");
 	AccountLogin_Show();
 end

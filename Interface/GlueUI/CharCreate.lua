@@ -131,7 +131,13 @@ function OnRaceChanged()
 end
 
 function OnClassChanged()
-	UpdateChecks(CharClassList, GetCharacterClass());
+	local classId = GetCharacterClass();
+	UpdateChecks(CharClassList, classId);
+
+	-- Localize returns the key itself for a class nobody has written a hint for yet.
+	local key = "CLASS_HINT_" .. classId;
+	local hint = Localize(key);
+	CharClassHint:SetText(hint ~= key and hint or "");
 end
 
 function OnGenderChanged()
@@ -343,6 +349,7 @@ function CharCreate_Submit()
 	end
 
 	GlueDialog_Show("CREATING_CHARACTER");
+	CharSelect_ExpectNewCharacter();
 	CreateCharacter(name);
 end
 
@@ -456,5 +463,6 @@ function CharCreate_SetupRotation()
 end
 
 CharCreate:RegisterEvent("CHAR_CREATION_FAILED", function(self, errorCode)
+	CharSelect_ForgetNewCharacter();
 	GlueDialog_Show("CHAR_CREATION_ERROR", CHAR_CREATION_ERROR_STRING[errorCode]);
 end)
