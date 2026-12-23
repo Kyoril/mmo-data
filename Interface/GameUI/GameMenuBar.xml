@@ -11,7 +11,8 @@
 			</Size>
 		</Area>
 		<!-- Attention badge in the icon's top right corner, hidden until MenuBarButton_SetBadge
-		     gives it a count. Part of the template so that Clone() carries it into every button. -->
+		     gives it a count and a width that fits its digits. Part of the template so that Clone()
+		     carries it into every button. -->
 		<Frame name="Badge" renderer="DefaultRenderer">
 			<Property name="Font" value="MenuBarBadgeFont" />
 			<Property name="Visible" value="false" />

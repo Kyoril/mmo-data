@@ -37,6 +37,86 @@ local function CharacterWindow_TrackAttributePointGrant()
     CharacterWindow_UpdateAttributePointBadge();
 end
 
+-- Interface sound entry id (data/editor sounds.data) of the quest completed sound.
+local SOUND_ATTRIBUTE_STAGE_REACHED = 171;
+
+-- Assigned points per attribute id at the last update and the class they belong to. nil until the
+-- player object is known.
+local lastAssignedPoints = nil;
+local lastAssignedClass = nil;
+
+-- Clicks on the add buttons the server has not answered yet, per attribute id. Only points that rise
+-- through such a click announce a stage.
+local pendingPointClicks = {};
+
+-- Returns the highest stage the assigned points reach and the number of stages the attribute has.
+local function CharacterWindow_GetAttributeStage(attributeId, assignedPoints)
+    local reached, count = 0, 0;
+    while true do
+        local threshold = GetAttributeStageInfo(attributeId, count + 1);
+        if threshold <= 0 then
+            return reached, count;
+        end
+
+        count = count + 1;
+        if assignedPoints >= threshold then
+            reached = count;
+        end
+    end
+end
+
+local function CharacterWindow_StoreAssignedPoints(player)
+    lastAssignedPoints = nil;
+    lastAssignedClass = nil;
+    if not player then
+        return;
+    end
+
+    lastAssignedPoints = {};
+    lastAssignedClass = player:GetClass();
+    for index = 0, GetNumAttributes() - 1 do
+        local id = GetAttributeInfo(index);
+        lastAssignedPoints[id] = player:GetAssignedAttributePoints(id);
+    end
+end
+
+-- Announces the stages the player reached by assigning points. Points that change in any other way
+-- (login, class change, reset) only become the new baseline and void all unanswered clicks.
+local function CharacterWindow_TrackAttributeStages()
+    local player = GetUnit("player");
+    local previous, previousClass = lastAssignedPoints, lastAssignedClass;
+    CharacterWindow_StoreAssignedPoints(player);
+
+    local isBaseline = not player or not previous or lastAssignedClass ~= previousClass;
+    if not isBaseline then
+        for id, points in pairs(lastAssignedPoints) do
+            if points < (previous[id] or 0) then
+                isBaseline = true;
+            end
+        end
+    end
+
+    if isBaseline then
+        pendingPointClicks = {};
+        return;
+    end
+
+    for index = 0, GetNumAttributes() - 1 do
+        local id, name = GetAttributeInfo(index);
+        local points, before = lastAssignedPoints[id], previous[id] or 0;
+        local clicks = pendingPointClicks[id] or 0;
+        if points > before and clicks > 0 then
+            pendingPointClicks[id] = math.max(0, clicks - (points - before));
+
+            local stage = CharacterWindow_GetAttributeStage(id, points);
+            if stage > CharacterWindow_GetAttributeStage(id, before) then
+                PlaySoundEntry(SOUND_ATTRIBUTE_STAGE_REACHED);
+                ChatFrame:AddMessage(string.format(Localize("ATTRIBUTE_STAGE_REACHED"), name, stage), 1.0, 1.0, 0.0);
+            end
+        end
+    end
+end
+
 function CharacterWindow_Toggle()
     if (CharacterWindow:IsVisible()) then
         HideUIPanel(CharacterWindow);
@@ -54,6 +134,7 @@ end
 
 function CharacterWindow_OnAttributeChanged(self)
     CharacterWindow_TrackAttributePointGrant();
+    CharacterWindow_TrackAttributeStages();
     CharacterWindow_RefreshStats(self);
 
     if GameTooltip:IsVisible() then
@@ -115,6 +196,7 @@ function CharacterWindow_OnLoad(self)
         bindTooltip(row.label, onAttributeEnter);
         bindTooltip(row.value, onAttributeEnter);
         bindTooltip(row.add, CharacterWindow_AddAttributeButton_OnEnter);
+        bindTooltip(row.stages, onAttributeEnter);
     end
 
     local secondaryStats = {
@@ -171,8 +253,20 @@ local CHARACTER_XML_CONTENT_HEIGHT = 996;
 -- clipping frame. Updated by CharacterWindow_CreateAttributeRows.
 CHARACTER_STAT_CONTENT_HEIGHT = CHARACTER_XML_CONTENT_HEIGHT;
 
--- One entry per attribute row: { id = attribute id, label = frame, value = frame, add = button },
--- in display order. Kept file-local, frames do not keep custom Lua fields between handler calls.
+-- Size of a stage mark (CharacterStageMarkTemplate) and the gap between two of them, in UI units. The
+-- texture of the mark has a wide transparent edge, so the frames overlap.
+local CHARACTER_STAGE_MARK_SIZE = 32;
+local CHARACTER_STAGE_MARK_GAP = -4;
+
+-- Space between the right edge of an attribute row and its stage marks: the add button and the value.
+local CHARACTER_STAGE_MARKS_RIGHT = 132;
+
+-- How far the glow of an add button reaches out from under the button, in UI units.
+local CHARACTER_ADD_GLOW_MARGIN = 22;
+
+-- One entry per attribute row: { id = attribute id, label = frame, value = frame, add = button,
+-- addGlow = pulsing glow behind the button, stages = frame around the marks, stageMarks = one frame per stage }, in display order. Kept
+-- file-local, frames do not keep custom Lua fields between handler calls.
 attributeRows = {};
 
 -- Creates a label, value and "+" button row for every attribute defined by the game data and
@@ -188,15 +282,42 @@ function CharacterWindow_CreateAttributeRows()
         label.id = id;
         label:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, top);
         label:SetAnchor(AnchorPoint.LEFT, AnchorPoint.LEFT, nil, 16);
-        label:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -160);
+
+        -- One mark per stage between the name and the value, the name gets the rest of the row.
+        local stages = CharacterStageMarksTemplate:Clone();
+        CharacterWindowPrimaryStatsFrame:AddChild(stages);
+        stages.id = id;
+        local stageMarks = {};
+        local _, stageCount = CharacterWindow_GetAttributeStage(id, 0);
+        local markStep = CHARACTER_STAGE_MARK_SIZE + CHARACTER_STAGE_MARK_GAP;
+        for stage = 1, stageCount do
+            local mark = CharacterStageMarkTemplate:Clone();
+            stages:AddChild(mark);
+            mark:SetSize(CHARACTER_STAGE_MARK_SIZE, CHARACTER_STAGE_MARK_SIZE);
+            mark:SetAnchor(AnchorPoint.V_CENTER, AnchorPoint.V_CENTER, nil, 0);
+            mark:SetAnchor(AnchorPoint.LEFT, AnchorPoint.LEFT, nil, (stage - 1) * markStep);
+            table.insert(stageMarks, mark);
+        end
+        stages:SetWidth(stageCount * markStep);
+        stages:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, top);
+        stages:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -CHARACTER_STAGE_MARKS_RIGHT);
+        label:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -CHARACTER_STAGE_MARKS_RIGHT - stageCount * markStep);
 
         local value = CharacterStatValueTemplate:Clone();
         CharacterWindowPrimaryStatsFrame:AddChild(value);
         value.id = id;
         value:SetText("0");
-        value:SetWidth(76);
+        value:SetWidth(60);
         value:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, top);
         value:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -72);
+
+        -- The glow lies behind the button and reaches out from under its edge.
+        local addGlow = CharacterAttributeButtonGlowTemplate:Clone();
+        CharacterWindowPrimaryStatsFrame:AddChild(addGlow);
+        addGlow:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, top - CHARACTER_ADD_GLOW_MARGIN);
+        addGlow:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, CHARACTER_ADD_GLOW_MARGIN - 16);
+        addGlow:SetSize(44 + 2 * CHARACTER_ADD_GLOW_MARGIN, 44 + 2 * CHARACTER_ADD_GLOW_MARGIN);
+        addGlow:Hide();
 
         local add = CharacterAttributeButtonTemplate:Clone();
         CharacterWindowPrimaryStatsFrame:AddChild(add);
@@ -207,7 +328,7 @@ function CharacterWindow_CreateAttributeRows()
         add:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -16);
         add:SetClickedHandler(CharacterWindow_AddAttributeClicked);
 
-        table.insert(attributeRows, { id = id, label = label, value = value, add = add });
+        table.insert(attributeRows, { id = id, label = label, value = value, add = add, addGlow = addGlow, stages = stages, stageMarks = stageMarks });
     end
 
     CharacterWindow_RefreshAttributeNames();
@@ -224,6 +345,47 @@ end
 function CharacterWindow_RefreshAttributeNames()
     for _, row in ipairs(attributeRows) do
         row.label:SetText(GetAttributeName(row.id));
+    end
+end
+
+-- Enables the add buttons the player has enough points for and lets them pulse. All pulses start
+-- over together when a button joins, so that they stay in step.
+function CharacterWindow_RefreshAttributeButtons(pointsAvailable)
+    local joined = false;
+    for _, row in ipairs(attributeRows) do
+        local affordable = UnitAttributeCost("player", row.id) <= pointsAvailable;
+        if affordable then
+            row.add:Enable();
+            row.addGlow:Show();
+        else
+            row.add:Disable();
+            row.addGlow:Hide();
+        end
+
+        joined = joined or (affordable and not row.pulsing);
+        row.pulsing = affordable;
+    end
+
+    if joined then
+        for _, row in ipairs(attributeRows) do
+            if row.pulsing then
+                row.addGlow:PlayAnimation("Pulse");
+            end
+        end
+    end
+end
+
+-- Lights the marks of the stages the player has reached.
+function CharacterWindow_RefreshStageMarks(player)
+    for _, row in ipairs(attributeRows) do
+        local reached = CharacterWindow_GetAttributeStage(row.id, player:GetAssignedAttributePoints(row.id));
+        for stage, mark in ipairs(row.stageMarks) do
+            if stage <= reached then
+                mark:Enable();
+            else
+                mark:Disable();
+            end
+        end
     end
 end
 
@@ -425,6 +587,14 @@ function CharacterWindow_AttackSpeedLabel_OnEnter(self)
     GameTooltip:Show();
 end
 
+-- Tooltip colors of the attribute stages: title of an active bonus, and everything about a stage whose
+-- bonus is not active.
+local STAGE_ACTIVE_TITLE_COLOR = "FFFFD100";
+local STAGE_INACTIVE_COLOR = "FF9A9A9A";
+
+-- Extra space above every stage in the tooltip, in UI units.
+local STAGE_SPACING = 10;
+
 -- Everything an attribute can do, in tooltip order: the effect name of unit:GetAttributeEffect and
 -- the localization key of its tooltip line. The class data decides which attribute does what.
 local ATTRIBUTE_EFFECTS = {
@@ -445,6 +615,47 @@ local ATTRIBUTE_EFFECTS = {
     { effect = "critTaken", text = "ATTRIBUTE_EFFECT_CRIT_TAKEN" },
 };
 
+-- Adds the stages of an attribute to the tooltip: what each one grants, which bonuses are active and
+-- how many points the next one takes.
+local function CharacterWindow_AddStageLines(unit, attributeId)
+    local points = unit:GetAssignedAttributePoints(attributeId);
+    local reached, count = CharacterWindow_GetAttributeStage(attributeId, points);
+    if count == 0 then
+        return;
+    end
+
+    for stage = 1, count do
+        local threshold, spellId = GetAttributeStageInfo(attributeId, stage);
+        local spell = spellId > 0 and gameData.spells:GetById(spellId) or nil;
+        if spell then
+            -- The bonus of stage 1 stays, every later one replaces the one before it.
+            local isReplaced = stage > 1 and stage < reached;
+            local isActive = stage <= reached and not isReplaced;
+
+            local status = string.format(Localize("ATTRIBUTE_STAGE_POINTS"), threshold);
+            if isReplaced then
+                status = Localize("ATTRIBUTE_STAGE_REPLACED");
+            elseif isActive then
+                status = Localize("ATTRIBUTE_STAGE_ACTIVE");
+            end
+
+            GameTooltip_AddSpacer(STAGE_SPACING);
+            local titleColor = isActive and STAGE_ACTIVE_TITLE_COLOR or STAGE_INACTIVE_COLOR;
+            GameTooltip_AddDualLine(string.format(Localize("ATTRIBUTE_STAGE_TITLE"), stage, spell.name), status, titleColor, titleColor);
+            if not isReplaced then
+                GameTooltip_AddLine(GetSpellDescription(spell), TOOLTIP_LINE_LEFT, isActive and "FFFFFFFF" or STAGE_INACTIVE_COLOR);
+            end
+        end
+    end
+
+    local progress = Localize("ATTRIBUTE_STAGE_MAX");
+    if reached < count then
+        progress = string.format(Localize("ATTRIBUTE_STAGE_PROGRESS"), points, (GetAttributeStageInfo(attributeId, reached + 1)));
+    end
+    GameTooltip_AddSpacer(STAGE_SPACING);
+    GameTooltip_AddLine(progress, TOOLTIP_LINE_LEFT, "FFFFD100");
+end
+
 function CharacterWindow_StatLabel_OnEnter(self, statId)
     local unit = GetUnit("player");
     if not unit then
@@ -452,9 +663,6 @@ function CharacterWindow_StatLabel_OnEnter(self, statId)
     end
 
     GameTooltip_Clear();
-    GameTooltip:ClearAnchors();
-    GameTooltip:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, self, 0);
-    GameTooltip:SetAnchor(AnchorPoint.LEFT, AnchorPoint.LEFT, self, 0);
 
     local statName, description;
     for index = 0, GetNumAttributes() - 1 do
@@ -490,6 +698,10 @@ function CharacterWindow_StatLabel_OnEnter(self, statId)
         GameTooltip_AddLine(Localize("CHARACTER_STAT_NO_BONUS"), TOOLTIP_LINE_LEFT, "FFFFFFFF");
     end
 
+    CharacterWindow_AddStageLines(unit, statId);
+
+    -- Too tall to open below the row like the other stat tooltips, so it stands beside the window.
+    GameTooltip_AnchorToFrame(CharacterWindow, "RIGHT", 16, self);
     GameTooltip:Show();
 end
 
@@ -722,6 +934,7 @@ function CharacterWindow_RefreshClasses()
 end
 
 function CharacterWindow_AddAttributeClicked(this)
+    pendingPointClicks[this.id] = (pendingPointClicks[this.id] or 0) + 1;
     AddAttributePoint(this.id);
     CharacterWindow_AddAttributeButton_OnEnter(this);
 end
@@ -735,6 +948,10 @@ function CharacterWindow_OnEnterWorld(this)
     lastKnownAttributePoints = player and player:GetAvailableAttributePoints() or nil;
     attributePointHintActive = false;
     CharacterWindow_UpdateAttributePointBadge();
+
+    -- The same goes for the stages those points reached earlier.
+    pendingPointClicks = {};
+    CharacterWindow_StoreAssignedPoints(player);
 end
 
 function CharacterWindow_OnPlayerModelChanged(self)
@@ -745,14 +962,8 @@ function CharacterWindow_RefreshStats()
     local player = GetUnit("player");
     local attributePointsAvailable = player:GetAvailableAttributePoints();
 
-    for _, row in ipairs(attributeRows) do
-        local attributeCost = UnitAttributeCost("player", row.id);
-        if (attributeCost > attributePointsAvailable) then
-            row.add:Disable();
-        else
-            row.add:Enable();
-        end
-    end
+    CharacterWindow_RefreshAttributeButtons(attributePointsAvailable);
+    CharacterWindow_RefreshStageMarks(player);
 
     -- Unspent points are called out wherever they can be seen: a glowing gold counter and a gold
     -- "Unspent attribute points" header in here, and the menu bar badge while this window is shut.

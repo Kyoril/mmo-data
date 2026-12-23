@@ -350,12 +350,12 @@ strings =
 	(key = "REVIVE_REQUEST", string = "%s wants to revive you.")
 	(key = "REVIVE_ACCEPT", string = "Revive")
 
-	(key = "FORMAT_DURATION_HOURS", string = "%.0f hours")
-	(key = "FORMAT_DURATION_HOURS_PRECISE", string = "%.2f hours")
-	(key = "FORMAT_DURATION_MINUTES", string = "%.0f minutes")
-	(key = "FORMAT_DURATION_MINUTES_PRECISE", string = "%.2f minutes")
-	(key = "FORMAT_DURATION_SECONDS", string = "%.0f seconds")
-	(key = "FORMAT_DURATION_SECONDS_PRECISE", string = "%.2f seconds")
+	(key = "FORMAT_DURATION_HOURS", string = "%.0f ч")
+	(key = "FORMAT_DURATION_HOURS_PRECISE", string = "%.2f ч")
+	(key = "FORMAT_DURATION_MINUTES", string = "%.0f мин")
+	(key = "FORMAT_DURATION_MINUTES_PRECISE", string = "%.2f мин")
+	(key = "FORMAT_DURATION_SECONDS", string = "%.0f сек")
+	(key = "FORMAT_DURATION_SECONDS_PRECISE", string = "%.2f сек")
 	
 	(key = "SPELLBOOK", string = "Spell Book")
 	(key = "REPERTOIRE", string = "Репертуар")
@@ -911,7 +911,7 @@ strings =
 
 	// Character sheet sections
 	(key = "CHARACTER_AVAILABLE_POINTS", string = "Доступные очки")
-	(key = "CHARACTER_UNSPENT_POINTS", string = "Нераспределённые очки характеристик")
+	(key = "CHARACTER_UNSPENT_POINTS", string = "Свободные очки")
 	(key = "CHARACTER_ATTRIBUTE_POINTS_AVAILABLE", string = "У вас есть очки характеристик для распределения")
 	(key = "CHARACTER_ATTRIBUTE_NOT_ENOUGH_POINTS", string = "Требуется %d очков характеристик, у вас %d")
 	(key = "CHARACTER_PRIMARY_ATTRIBUTES", string = "Основные характеристики")
@@ -983,6 +983,13 @@ strings =
 	(key = "ATTRIBUTE_EFFECT_ENERGY", string = "Увеличивает восстановление энергии на %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_DODGE", string = "Повышает вероятность уклонения на %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_CRIT_TAKEN", string = "Снижает вероятность получить критический удар на %.1f%%.")
+	(key = "ATTRIBUTE_STAGE_TITLE", string = "Ступень %d: %s")
+	(key = "ATTRIBUTE_STAGE_POINTS", string = "%d очк.")
+	(key = "ATTRIBUTE_STAGE_ACTIVE", string = "Активно")
+	(key = "ATTRIBUTE_STAGE_REPLACED", string = "Заменено")
+	(key = "ATTRIBUTE_STAGE_PROGRESS", string = "Очков до следующей ступени: %d из %d")
+	(key = "ATTRIBUTE_STAGE_MAX", string = "Достигнута высшая ступень")
+	(key = "ATTRIBUTE_STAGE_REACHED", string = "%s: достигнута ступень %d.")
 
 	// Character sheet combat and caster statistics
 	(key = "CHARACTER_CASTER_STATS", string = "Характеристики заклинаний")
