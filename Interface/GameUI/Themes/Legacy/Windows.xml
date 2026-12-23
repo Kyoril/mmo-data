@@ -108,6 +108,30 @@
 		</Visual>
 	</Frame>
 
+	<!-- CharacterWindow.xml: CharacterStageMarkTemplate -->
+	<Frame name="ThemeCharacterStageMarkTemplateVisual">
+		<Visual>
+			<ImagerySection name="Reached">
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FFA6905F" />
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FFFFD100"><Area><Inset all="4" /></Area></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Open">
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FFA6905F" />
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FF15120D"><Area><Inset all="4" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled">
+				<Layer>
+					<Section section="Reached" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Disabled">
+				<Layer>
+					<Section section="Open" />
+				</Layer>
+			</StateImagery>
+		</Visual>
+	</Frame>
+
 	<!-- CharacterWindow.xml: StatSectionHeaderTemplate -->
 	<Frame name="ThemeStatSectionHeaderTemplateVisual">
 		<Visual>

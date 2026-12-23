@@ -999,7 +999,7 @@ strings =
 
 	// Character sheet sections
 	(key = "CHARACTER_AVAILABLE_POINTS", string = "Points disponibles")
-	(key = "CHARACTER_UNSPENT_POINTS", string = "Points d'attribut non dépensés")
+	(key = "CHARACTER_UNSPENT_POINTS", string = "Points d'attribut libres")
 	(key = "CHARACTER_ATTRIBUTE_POINTS_AVAILABLE", string = "Vous avez des points d'attribut à dépenser")
 	(key = "CHARACTER_ATTRIBUTE_NOT_ENOUGH_POINTS", string = "Nécessite %d points d'attribut, vous en avez %d")
 	(key = "CHARACTER_PRIMARY_ATTRIBUTES", string = "Attributs principaux")
@@ -1071,6 +1071,13 @@ strings =
 	(key = "ATTRIBUTE_EFFECT_ENERGY", string = "Augmente votre régénération d'énergie de %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_DODGE", string = "Augmente vos chances d'esquive de %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_CRIT_TAKEN", string = "Réduit de %.1f%% les chances que vous subissiez un coup critique.")
+	(key = "ATTRIBUTE_STAGE_TITLE", string = "Palier %d : %s")
+	(key = "ATTRIBUTE_STAGE_POINTS", string = "%d points")
+	(key = "ATTRIBUTE_STAGE_ACTIVE", string = "Actif")
+	(key = "ATTRIBUTE_STAGE_REPLACED", string = "Remplacé")
+	(key = "ATTRIBUTE_STAGE_PROGRESS", string = "%d points sur %d jusqu'au prochain palier")
+	(key = "ATTRIBUTE_STAGE_MAX", string = "Palier maximal atteint")
+	(key = "ATTRIBUTE_STAGE_REACHED", string = "%s a atteint le palier %d.")
 
 	// Character sheet combat and caster statistics
 	(key = "CHARACTER_CASTER_STATS", string = "Statistiques des sorts")
