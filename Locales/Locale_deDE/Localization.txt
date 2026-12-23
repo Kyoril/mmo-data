@@ -64,7 +64,7 @@ strings =
 	(key = "CONFIRM_CHAR_DELETE", string = "Möchtet Ihr den Charakter wirklich löschen?\n\nJeglicher Fortschritt wird dabei verloren gehen!")
 	
 	(key = "WORLD_SERVER_DOWN", string = "Der Welt-Server ist nicht verfügbar.")
-	(key = "WORLD_CONNECTION_LOST", string = "Die Verbindung zur Spielwelt ist abgebrochen.")
+	(key = "WORLD_CONNECTION_LOST", string = "Die Verbindung zur Spielwelt ist abgebrochen. Ihr könnt Euch sofort wieder einloggen.")
 	(key = "LOGIN_QUEUE_TEXT", string = "Die Welt ist voll.\nEure Position in der Warteschlange: %d")
 	(key = "REALM_DISCONNECTED", string = "Die Verbindung zum Realm-Server wurde getrennt.")
 	(key = "KICK_REASON_LOGGED_IN_ELSEWHERE", string = "Die Verbindung wurde getrennt, weil Euer Account von einem anderen Ort aus angemeldet wurde.\n\nWenn Ihr das nicht wart, hat möglicherweise jemand anderes Zugriff auf Euren Account - bitte ändert sofort Euer Passwort.")
@@ -1572,4 +1572,14 @@ strings =
 	(key = "OPTIONS_TUTORIAL_RESET", string = "Tutorial zurücksetzen")
 	(key = "OPTIONS_TUTORIAL_RESET_BUTTON", string = "Zurücksetzen")
 	(key = "OPTIONS_TT_TUTORIAL_RESET", string = "Zeigt alle Hinweise erneut, als wärt Ihr neu im Spiel. Der geführte Einstieg kehrt nur für Charaktere unter Stufe 3 zurück, die die erste Quest noch nicht abgeschlossen haben.")
+	(key = "WORLD_MERGE_TITLE", string = "Weltenwechsel")
+	(key = "WORLD_MERGE_TEXT", string = "Diese Welt wird bald mit einer anderen vereint. Ihr wechselt dann dorthin, an denselben Ort.")
+	(key = "WORLD_MERGE_SWITCH", string = "Jetzt wechseln")
+	(key = "WORLD_MERGE_PENDING", string = "Ihr wechselt, sobald Ihr frei seid.")
+	(key = "WORLD_MERGE_NOW", string = "Ihr wechselt jetzt.")
+	(key = "WORLD_MERGE_GROUP", string = "%s wechselt bereits in die andere Welt.")
+	(key = "WORLD_MERGE_COME_ALONG", string = "Mitkommen")
+	(key = "WORLD_MERGE_LATER", string = "Später")
+	(key = "WORLD_MERGE_CHAT", string = "Diese Welt wird in %d Minuten mit einer anderen vereint.")
+	(key = "WORLD_MERGE_CHAT_ONE", string = "Diese Welt wird in einer Minute mit einer anderen vereint.")
 }
