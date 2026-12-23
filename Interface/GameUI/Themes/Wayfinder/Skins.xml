@@ -239,6 +239,63 @@
 		</Visual>
 	</Frame>
 
+	<!-- A gold key while a point can be spent, an empty socket while not. -->
+	<Frame name="WayfinderCharacterAttributeButtonTemplateSkin">
+		<Visual>
+			<ImagerySection name="NormalFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFE3A0" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/PrimaryButton.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFD070">
+					<Area>
+						<Inset all="7" />
+					</Area>
+				</BorderComponent>
+				<TextComponent color="FF1C1408" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFF3D0" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/PrimaryButton.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFFFFFFF">
+					<Area>
+						<Inset all="7" />
+					</Area>
+				</BorderComponent>
+				<TextComponent color="FF1C1408" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="PushedFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFC6A86A" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/PrimaryButton.htex" borderSize="8" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="FFB8A588">
+					<Area>
+						<Inset all="7" />
+					</Area>
+				</BorderComponent>
+				<TextComponent color="FF1C1408" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<TextComponent color="FF78818A" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Normal">
+				<Layer>
+					<Section section="NormalFace" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Hovered">
+				<Layer>
+					<Section section="HoveredFace" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Pushed">
+				<Layer>
+					<Section section="PushedFace" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Disabled">
+				<Layer>
+					<Section section="DisabledFace" />
+				</Layer>
+			</StateImagery>
+		</Visual>
+	</Frame>
+
 	<Frame name="WayfinderCharacterClassButtonTemplateSkin">
 		<Visual>
 			<ImagerySection name="NormalBg">
