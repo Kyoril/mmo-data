@@ -38,13 +38,14 @@ Replace(WayfinderSelectedTab, [[
 ]]);
 
 Replace(WayfinderButton, [[
-	CharacterAttributeButtonTemplate DamageMeterSmallButtonTemplate FriendInviteGroupButton
+	DamageMeterSmallButtonTemplate FriendInviteGroupButton
 	KeyBindSlot1Button LootRollChoiceButtonTemplate MailActionButtonTemplate
 ]]);
 
 -- Controls with their own layout of icon, caption or progress, see Skins.xml.
 Replace(nil, [[
-	AuraBarButtonTemplate BugReportIconTemplate CharacterClassButtonTemplate ClassRowExperience
+	AuraBarButtonTemplate BugReportIconTemplate CharacterAttributeButtonTemplate
+	CharacterClassButtonTemplate ClassRowExperience
 	ComboBoxItemTemplate CraftingBar CraftingButton CraftingCategoryButton CraftingProfessionCard
 	CraftingReagentIconTemplate CraftingRecipeButton DamageMeterRowTemplate GameTextField GlueButton
 	IconButton LootButtonTemplate LootComboBoxTemplate LootMethodDetailIcon
