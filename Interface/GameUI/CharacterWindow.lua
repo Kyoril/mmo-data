@@ -261,8 +261,11 @@ local CHARACTER_STAGE_MARK_GAP = -4;
 -- Space between the right edge of an attribute row and its stage marks: the add button and the value.
 local CHARACTER_STAGE_MARKS_RIGHT = 132;
 
+-- How far the glow of an add button reaches out from under the button, in UI units.
+local CHARACTER_ADD_GLOW_MARGIN = 22;
+
 -- One entry per attribute row: { id = attribute id, label = frame, value = frame, add = button,
--- stages = frame around the marks, stageMarks = one frame per stage }, in display order. Kept
+-- addGlow = pulsing glow behind the button, stages = frame around the marks, stageMarks = one frame per stage }, in display order. Kept
 -- file-local, frames do not keep custom Lua fields between handler calls.
 attributeRows = {};
 
@@ -308,6 +311,14 @@ function CharacterWindow_CreateAttributeRows()
         value:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, top);
         value:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -72);
 
+        -- The glow lies behind the button and reaches out from under its edge.
+        local addGlow = CharacterAttributeButtonGlowTemplate:Clone();
+        CharacterWindowPrimaryStatsFrame:AddChild(addGlow);
+        addGlow:SetAnchor(AnchorPoint.TOP, AnchorPoint.TOP, nil, top - CHARACTER_ADD_GLOW_MARGIN);
+        addGlow:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, CHARACTER_ADD_GLOW_MARGIN - 16);
+        addGlow:SetSize(44 + 2 * CHARACTER_ADD_GLOW_MARGIN, 44 + 2 * CHARACTER_ADD_GLOW_MARGIN);
+        addGlow:Hide();
+
         local add = CharacterAttributeButtonTemplate:Clone();
         CharacterWindowPrimaryStatsFrame:AddChild(add);
         add.id = id;
@@ -317,7 +328,7 @@ function CharacterWindow_CreateAttributeRows()
         add:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -16);
         add:SetClickedHandler(CharacterWindow_AddAttributeClicked);
 
-        table.insert(attributeRows, { id = id, label = label, value = value, add = add, stages = stages, stageMarks = stageMarks });
+        table.insert(attributeRows, { id = id, label = label, value = value, add = add, addGlow = addGlow, stages = stages, stageMarks = stageMarks });
     end
 
     CharacterWindow_RefreshAttributeNames();
@@ -334,6 +345,33 @@ end
 function CharacterWindow_RefreshAttributeNames()
     for _, row in ipairs(attributeRows) do
         row.label:SetText(GetAttributeName(row.id));
+    end
+end
+
+-- Enables the add buttons the player has enough points for and lets them pulse. All pulses start
+-- over together when a button joins, so that they stay in step.
+function CharacterWindow_RefreshAttributeButtons(pointsAvailable)
+    local joined = false;
+    for _, row in ipairs(attributeRows) do
+        local affordable = UnitAttributeCost("player", row.id) <= pointsAvailable;
+        if affordable then
+            row.add:Enable();
+            row.addGlow:Show();
+        else
+            row.add:Disable();
+            row.addGlow:Hide();
+        end
+
+        joined = joined or (affordable and not row.pulsing);
+        row.pulsing = affordable;
+    end
+
+    if joined then
+        for _, row in ipairs(attributeRows) do
+            if row.pulsing then
+                row.addGlow:PlayAnimation("Pulse");
+            end
+        end
     end
 end
 
@@ -924,15 +962,7 @@ function CharacterWindow_RefreshStats()
     local player = GetUnit("player");
     local attributePointsAvailable = player:GetAvailableAttributePoints();
 
-    for _, row in ipairs(attributeRows) do
-        local attributeCost = UnitAttributeCost("player", row.id);
-        if (attributeCost > attributePointsAvailable) then
-            row.add:Disable();
-        else
-            row.add:Enable();
-        end
-    end
-
+    CharacterWindow_RefreshAttributeButtons(attributePointsAvailable);
     CharacterWindow_RefreshStageMarks(player);
 
     -- Unspent points are called out wherever they can be seen: a glowing gold counter and a gold

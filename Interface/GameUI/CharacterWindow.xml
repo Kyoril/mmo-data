@@ -146,6 +146,35 @@
 		</Area>
 		<Visual inherits="ThemeCharacterAttributeButtonTemplateVisual" />
 	</Frame>
+	<!-- Pulses behind an add button while a point can be spent on it. -->
+	<Frame name="CharacterAttributeButtonGlowTemplate" renderer="DefaultRenderer">
+		<Property name="Clickable" value="false" />
+		<Property name="MousePassThrough" value="true" />
+		<Visual>
+			<ImagerySection name="Glow">
+				<ImageComponent texture="Interface/GlueUI/GlowYellow.htex" tint="FFFFD100" />
+			</ImagerySection>
+			<StateImagery name="Enabled">
+				<Layer>
+					<Section section="Glow" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Disabled">
+				<Layer>
+					<Section section="Glow" />
+				</Layer>
+			</StateImagery>
+		</Visual>
+		<Animations>
+			<Animation name="Pulse" duration="1.4" loop="true">
+				<Track property="Opacity">
+					<Keyframe time="0" value="0.25"/>
+					<Keyframe time="0.7" value="1"/>
+					<Keyframe time="1.4" value="0.25"/>
+				</Track>
+			</Animation>
+		</Animations>
+	</Frame>
 	<Frame name="CharacterWindow" renderer="DefaultRenderer" parent="GameParent">
 		<Property name="Visible" value="False" />
 		<Visual inherits="ThemeBugReportFrameVisual" />
