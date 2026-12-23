@@ -246,6 +246,9 @@ function MenuBarButton_OnLeave(self)
 	GameTooltip:Hide();
 end
 
+-- What every digit after the first adds to the width of a badge.
+local MENU_BAR_BADGE_DIGIT_WIDTH = 18;
+
 -- Shows an attention badge with a count in the top right corner of a menu bar button, so the
 -- player keeps seeing that the window behind the button has something waiting for them (e.g.
 -- unspent talent or attribute points). A count of zero or less hides the badge again.
@@ -265,7 +268,11 @@ function MenuBarButton_SetBadge(button, count)
 		return;
 	end
 
-	badge:SetText(tostring(count));
+	-- A square for one digit, wider for every further one: text that does not fit breaks between its
+	-- digits. Based on the height, which the theme may change.
+	local text = tostring(count);
+	badge:SetWidth(badge:GetHeight() + MENU_BAR_BADGE_DIGIT_WIDTH * (#text - 1));
+	badge:SetText(text);
 	badge:Show();
 end
 
