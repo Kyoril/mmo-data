@@ -1070,6 +1070,13 @@ strings =
 	(key = "ATTRIBUTE_EFFECT_ENERGY", string = "Erhöht Eure Energieregeneration um %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_DODGE", string = "Erhöht Eure Ausweichchance um %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_CRIT_TAKEN", string = "Verringert die Chance, dass Ihr kritisch getroffen werdet, um %.1f%%.")
+	(key = "ATTRIBUTE_STAGE_TITLE", string = "Stufe %d: %s")
+	(key = "ATTRIBUTE_STAGE_POINTS", string = "%d Punkte")
+	(key = "ATTRIBUTE_STAGE_ACTIVE", string = "Aktiv")
+	(key = "ATTRIBUTE_STAGE_REPLACED", string = "Ersetzt")
+	(key = "ATTRIBUTE_STAGE_PROGRESS", string = "%d von %d Punkten bis zur nächsten Stufe")
+	(key = "ATTRIBUTE_STAGE_MAX", string = "Höchste Stufe erreicht")
+	(key = "ATTRIBUTE_STAGE_REACHED", string = "%s hat Stufe %d erreicht.")
 
 	// Character sheet combat and caster statistics
 	(key = "CHARACTER_CASTER_STATS", string = "Zauberwerte")

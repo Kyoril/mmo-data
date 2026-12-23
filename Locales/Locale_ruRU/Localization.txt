@@ -983,6 +983,13 @@ strings =
 	(key = "ATTRIBUTE_EFFECT_ENERGY", string = "Увеличивает восстановление энергии на %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_DODGE", string = "Повышает вероятность уклонения на %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_CRIT_TAKEN", string = "Снижает вероятность получить критический удар на %.1f%%.")
+	(key = "ATTRIBUTE_STAGE_TITLE", string = "Ступень %d: %s")
+	(key = "ATTRIBUTE_STAGE_POINTS", string = "%d очк.")
+	(key = "ATTRIBUTE_STAGE_ACTIVE", string = "Активно")
+	(key = "ATTRIBUTE_STAGE_REPLACED", string = "Заменено")
+	(key = "ATTRIBUTE_STAGE_PROGRESS", string = "Очков до следующей ступени: %d из %d")
+	(key = "ATTRIBUTE_STAGE_MAX", string = "Достигнута высшая ступень")
+	(key = "ATTRIBUTE_STAGE_REACHED", string = "%s: достигнута ступень %d.")
 
 	// Character sheet combat and caster statistics
 	(key = "CHARACTER_CASTER_STATS", string = "Характеристики заклинаний")

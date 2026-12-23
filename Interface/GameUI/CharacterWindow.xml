@@ -20,6 +20,19 @@
 			</Size>
 		</Area>
 	</Frame>
+	<!-- Holds the stage marks of an attribute row and takes the mouse for the tooltip. -->
+	<Frame name="CharacterStageMarksTemplate" renderer="DefaultRenderer">
+		<Area>
+			<Size>
+				<AbsDimension y="44" />
+			</Size>
+		</Area>
+	</Frame>
+	<!-- One attribute stage: enabled once it is reached. -->
+	<Frame name="CharacterStageMarkTemplate" renderer="DefaultRenderer">
+		<Property name="MousePassThrough" value="true" />
+		<Visual inherits="ThemeCharacterStageMarkTemplateVisual" />
+	</Frame>
 	<Frame name="StatSectionHeaderTemplate" renderer="DefaultRenderer">
 		<Property name="Font" value="SmallLabelFont" />
 		<Property name="HorzAlign" value="LEFT" />

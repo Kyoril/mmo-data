@@ -108,6 +108,28 @@
 			</StateImagery>
 		</Visual>
 	</Frame>
+	<Frame name="ThemeCharacterStageMarkTemplateVisual">
+		<Visual>
+			<ImagerySection name="Reached">
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FFA68D5A" />
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FFFFD36B"><Area><Inset all="4" /></Area></ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="Open">
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FFA68D5A" />
+				<ImageComponent texture="Interface/Icons/fg4_iconsFlat_bullet_result.htex" tint="FF10151C"><Area><Inset all="4" /></Area></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled">
+				<Layer>
+					<Section section="Reached" />
+				</Layer>
+			</StateImagery>
+			<StateImagery name="Disabled">
+				<Layer>
+					<Section section="Open" />
+				</Layer>
+			</StateImagery>
+		</Visual>
+	</Frame>
 	<Frame name="ThemeStatSectionHeaderTemplateVisual">
 		<Visual>
 			<ImagerySection name="Surface">

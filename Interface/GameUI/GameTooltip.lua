@@ -160,6 +160,22 @@ function GameTooltip_AddLine(line, alignment, color, role)
     end
 end
 
+-- Adds an empty line, so that the next line starts a new block.
+function GameTooltip_AddSpacer(height)
+    local lines = _G[tooltipTarget.lines];
+    local previous = lines:GetChild(lines:GetChildCount() - 1);
+
+    local spacer = GameTooltipLineTemplate:Clone();
+    lines:AddChild(spacer);
+    spacer:SetHeight(height);
+    spacer:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, previous, 0);
+    spacer:SetAnchor(AnchorPoint.LEFT, AnchorPoint.LEFT, nil, lineInset);
+    spacer:SetAnchor(AnchorPoint.RIGHT, AnchorPoint.RIGHT, nil, -lineInset);
+
+    TooltipHeight = TooltipHeight + height;
+    _G[tooltipTarget.frame]:SetHeight(TooltipHeight);
+end
+
 function GameTooltip_AddIconLine(line, icon, color)
 	local tooltip = _G[tooltipTarget.frame];
 	local GameTooltipLines = _G[tooltipTarget.lines];
@@ -827,7 +843,9 @@ end
 --- preferredSide:  "RIGHT" (default) places the tooltip right of the frame, "LEFT" left of it.
 ---                 The other side is used automatically when the preferred one does not fit.
 --- gap:            distance between the frame and the tooltip, in UI units (default 16).
-function GameTooltip_AnchorToFrame(frame, preferredSide, gap)
+--- topFrame:       the frame whose top edge the tooltip starts at, e.g. a row of the frame's window
+---                 (default frame).
+function GameTooltip_AnchorToFrame(frame, preferredSide, gap, topFrame)
     if (not frame) then
         return;
     end
@@ -844,7 +862,7 @@ function GameTooltip_AnchorToFrame(frame, preferredSide, gap)
     local rect = frame:GetRect();
     local frameLeft = rect.left / scale.x;
     local frameRight = rect.right / scale.x;
-    local frameTop = rect.top / scale.y;
+    local frameTop = (topFrame or frame):GetRect().top / scale.y;
 
     local tooltipWidth = GameTooltip:GetWidth();
     local tooltipHeight = GameTooltip:GetHeight();

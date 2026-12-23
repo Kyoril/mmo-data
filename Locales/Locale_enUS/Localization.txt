@@ -1092,6 +1092,13 @@ strings =
 	(key = "ATTRIBUTE_EFFECT_ENERGY", string = "Increases your energy regeneration by %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_DODGE", string = "Increases your chance to dodge by %.1f%%.")
 	(key = "ATTRIBUTE_EFFECT_CRIT_TAKEN", string = "Reduces the chance that you are critically hit by %.1f%%.")
+	(key = "ATTRIBUTE_STAGE_TITLE", string = "Stage %d: %s")
+	(key = "ATTRIBUTE_STAGE_POINTS", string = "%d points")
+	(key = "ATTRIBUTE_STAGE_ACTIVE", string = "Active")
+	(key = "ATTRIBUTE_STAGE_REPLACED", string = "Replaced")
+	(key = "ATTRIBUTE_STAGE_PROGRESS", string = "%d of %d points to the next stage")
+	(key = "ATTRIBUTE_STAGE_MAX", string = "Highest stage reached")
+	(key = "ATTRIBUTE_STAGE_REACHED", string = "%s has reached stage %d.")
 
 	// Character sheet combat and caster statistics
 	(key = "CHARACTER_CASTER_STATS", string = "Spell statistics")
