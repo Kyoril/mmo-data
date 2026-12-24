@@ -3,7 +3,8 @@ local A = AnchorPoint;
 local groups = {};
 local rowHeight = 96;
 local textureDir = "Interface/GameUI/Themes/Wayfinder/Textures/";
-local classIcons = { Warrior = true, Mage = true, Scout = true, Cleric = true, Acolyte = true };
+-- Icon by class id: the class name is localized and must not pick a file.
+local classIcons = { [0] = "Mage", [1] = "Warrior", [2] = "Cleric", [3] = "Acolyte", [4] = "Scout" };
 
 local function Place(frame, parent, x, y, width, height)
 	frame:ClearAnchors();
@@ -128,10 +129,10 @@ function WayfinderSocial_Update(friends, offset)
 		name:SetProperty("TextColor", friend.online and "FFF3EAD8" or "FFADB7BF");
 		name:SetAnchor(A.TOP, A.TOP, row, friend.online and 15 or 31);
 		level:SetProperty("TextColor", "FFCBBC9D");
-		local className = friend.className or "";
-		detail:SetText(friend.online and className or "");
+		detail:SetText(friend.online and friend.className or "");
 		detail:SetProperty("TextColor", "FFACB9C4");
-		icon:SetProperty("Icon", classIcons[className] and (textureDir .. className .. ".htex") or "Interface/Icons/FriendMarker.htex");
+		local classIcon = classIcons[friend.classId];
+		icon:SetProperty("Icon", classIcon and (textureDir .. classIcon .. ".htex") or "Interface/Icons/FriendMarker.htex");
 		icon:SetOpacity(friend.online and 1 or 0.45);
 		if friend.online then
 			level:Show();
