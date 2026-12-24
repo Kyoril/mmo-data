@@ -486,6 +486,33 @@ OPTIONS_CATEGORIES = {
 				},
 			},
 			{
+				type = "dropdown",
+				labelKey = "OPTIONS_PARTICLE_DENSITY",
+				tooltipKey = "OPTIONS_TT_PARTICLE_DENSITY",
+				cvar = "gxParticleDensity",
+				preset = true,
+				items = {
+					{ labelKey = "OPTIONS_QUALITY_LOW",    value = "0.4", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_40" },
+					{ labelKey = "OPTIONS_QUALITY_MEDIUM", value = "0.6", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_60" },
+					{ labelKey = "OPTIONS_QUALITY_HIGH",   value = "0.8", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_80" },
+					{ labelKey = "OPTIONS_QUALITY_ULTRA",  value = "1.0", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_100" },
+				},
+			},
+			{
+				type = "dropdown",
+				labelKey = "OPTIONS_PARTICLE_DENSITY_OTHERS",
+				tooltipKey = "OPTIONS_TT_PARTICLE_DENSITY_OTHERS",
+				cvar = "gxParticleDensityOthers",
+				preset = true,
+				indent = 1,
+				items = {
+					{ labelKey = "OPTIONS_QUALITY_LOW",    value = "0.4", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_40" },
+					{ labelKey = "OPTIONS_QUALITY_MEDIUM", value = "0.6", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_60" },
+					{ labelKey = "OPTIONS_QUALITY_HIGH",   value = "0.8", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_80" },
+					{ labelKey = "OPTIONS_QUALITY_ULTRA",  value = "1.0", tipKey = "OPTIONS_TT_PARTICLE_DENSITY_100" },
+				},
+			},
+			{
 				type = "toggle",
 				labelKey = "OPTIONS_UNDERWATER_GOD_RAYS",
 				tooltipKey = "OPTIONS_TT_UNDERWATER_GOD_RAYS",
