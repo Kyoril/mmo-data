@@ -123,6 +123,30 @@
         {
           "default": {
             "type": "float",
+            "value": 0.7
+          },
+          "description": "How unevenly the tracks run: own swing, width and gaps, and a footpath between them",
+          "enumValues": [],
+          "max": 1.0,
+          "min": 0.0,
+          "name": "variation",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 1.0
+          },
+          "description": "Largest distance the whole trail swings beside its line",
+          "enumValues": [],
+          "max": 20.0,
+          "min": 0.0,
+          "name": "wander",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
             "value": 0.25
           },
           "description": "Share of the trail covered by dry spots",
@@ -154,6 +178,47 @@
           "max": 1.0,
           "min": 0.0,
           "name": "growth",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "name": "Ground",
+      "properties": [
+        {
+          "default": {
+            "type": "float",
+            "value": 0.11
+          },
+          "description": "Largest share the vertex colours darken or lighten the ground; 0 = leave them alone",
+          "enumValues": [],
+          "max": 0.5,
+          "min": 0.0,
+          "name": "shade",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 0.16
+          },
+          "description": "Depth to which the trail is trodden into the ground",
+          "enumValues": [],
+          "max": 5.0,
+          "min": 0.0,
+          "name": "sink",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 0.12
+          },
+          "description": "Largest height of the gentle bumps and dips along it",
+          "enumValues": [],
+          "max": 5.0,
+          "min": 0.0,
+          "name": "bumps",
           "type": "float"
         }
       ]

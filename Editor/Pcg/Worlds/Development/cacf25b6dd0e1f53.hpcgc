@@ -13,17 +13,49 @@
       "type": "float",
       "value": 8.0
     },
+    "growth": {
+      "type": "float",
+      "value": 0.25
+    },
+    "islands": {
+      "type": "float",
+      "value": 0.22
+    },
+    "spots": {
+      "type": "float",
+      "value": 0.2
+    },
     "trackOffset": {
+      "type": "float",
+      "value": 1.5
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 1.5
+    },
+    "tracks": {
+      "type": "float",
+      "value": 0.9
+    },
+    "variation": {
+      "type": "float",
+      "value": 0.8
+    },
+    "verge": {
+      "type": "float",
+      "value": 2.6
+    },
+    "wander": {
       "type": "float",
       "value": 1.5
     },
     "width": {
       "type": "float",
-      "value": 4.400000095367432
+      "value": 3.8
     },
     "wobble": {
       "type": "float",
-      "value": 1.100000023841858
+      "value": 1.9
     }
   },
   "pointIds": [
@@ -89,7 +121,7 @@
         "outZ": 0.0,
         "width": 0.0,
         "x": 56.0,
-        "y": 3.0080947875976563,
+        "y": 3.0080947875976562,
         "z": 498.5
       },
       {
