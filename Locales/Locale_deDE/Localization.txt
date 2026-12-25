@@ -76,6 +76,8 @@ strings =
 	(key = "WORLD_NOTICE_GROUP_FULL", string = "In der Welt Eurer Gruppe ist gerade kein Platz. Ihr kommt zu ihr, sobald einer frei wird.")
 	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "Ihr habt die Welt zu oft gewechselt. Ihr kommt später zu Eurer Gruppe.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "Die Verbindung wurde getrennt, weil der Realm heruntergefahren wird.")
+	(key = "KICK_REASON_ACCOUNT_DELETED", string = "Die Verbindung wurde getrennt, weil Euer Account gelöscht wurde.")
+	(key = "KICK_REASON_CHARACTER_CHANGED", string = "Die Verbindung wurde getrennt, weil ein Administrator einen Eurer Charaktere geändert hat.\n\nIhr könnt Euch sofort wieder anmelden.")
 	(key = "CHAR_DISABLED", string = "Deaktiviert")
 	(key = "CHAR_COUNT_FORMAT", string = "Charaktere: %d")
 	(key = "CHAR_LEVEL_CLASS_FORMAT", string = "Stufe %d %s")

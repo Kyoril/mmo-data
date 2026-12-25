@@ -76,6 +76,8 @@ strings =
 	(key = "WORLD_NOTICE_GROUP_FULL", string = "Il n'y a plus de place dans le monde de votre groupe pour le moment. Vous le rejoindrez dès qu'une place se libérera.")
 	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "Vous avez changé de monde trop souvent. Vous rejoindrez votre groupe plus tard.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "Vous avez été déconnecté car le royaume s'arrête.")
+	(key = "KICK_REASON_ACCOUNT_DELETED", string = "Vous avez été déconnecté car votre compte a été supprimé.")
+	(key = "KICK_REASON_CHARACTER_CHANGED", string = "Vous avez été déconnecté car un administrateur a modifié l'un de vos personnages.\n\nVous pouvez vous reconnecter immédiatement.")
 	(key = "CHAR_DISABLED", string = "Désactivé")
 	(key = "CHAR_COUNT_FORMAT", string = "Personnages : %d")
 	(key = "CHAR_LEVEL_CLASS_FORMAT", string = "Niveau %d %s")

@@ -76,6 +76,8 @@ strings =
 	(key = "WORLD_NOTICE_GROUP_FULL", string = "В мире вашей группы сейчас нет места. Вы присоединитесь к ней, как только оно появится.")
 	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "Вы слишком часто меняли миры. Вы присоединитесь к своей группе позже.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "Соединение разорвано: игровой мир отключается.")
+	(key = "KICK_REASON_ACCOUNT_DELETED", string = "Соединение разорвано, так как ваш аккаунт был удалён.")
+	(key = "KICK_REASON_CHARACTER_CHANGED", string = "Соединение разорвано, так как администратор изменил одного из ваших персонажей.\n\nВы можете сразу войти снова.")
 	(key = "CHAR_DISABLED", string = "Отключён")
 	(key = "CHAR_COUNT_FORMAT", string = "Персонажей: %d")
 	(key = "CHAR_LEVEL_CLASS_FORMAT", string = "Уровень %d %s")

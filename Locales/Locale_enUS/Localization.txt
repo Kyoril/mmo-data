@@ -76,6 +76,8 @@ strings =
 	(key = "WORLD_NOTICE_GROUP_FULL", string = "There is no room in your group's world right now. You will join them as soon as there is.")
 	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "You have changed worlds too often. You will join your group later.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "You have been disconnected because the realm is shutting down.")
+	(key = "KICK_REASON_ACCOUNT_DELETED", string = "You have been disconnected because your account was deleted.")
+	(key = "KICK_REASON_CHARACTER_CHANGED", string = "You have been disconnected because an administrator changed one of your characters.\n\nYou can log in again right away.")
 	(key = "CHAR_DISABLED", string = "Disabled")
 	(key = "CHAR_COUNT_FORMAT", string = "Characters: %d")
 	(key = "CHAR_LEVEL_CLASS_FORMAT", string = "Level %d %s")
