@@ -500,7 +500,13 @@ function ShowUIPanel(frame, force)
 		return;
 	end
 
+	-- While the world is loading there is no player yet: a window would open unseen behind the
+	-- loading screen.
 	local player = GetUnit("player");
+	if ( not player ) then
+		return;
+	end
+
 	if ( player:GetHealth() <= 0 and (info.area ~= "center") and (frame ~= SuggestFrame) ) then
 		return;
 	end
@@ -691,7 +697,7 @@ end
 
 function CanOpenPanels()
 	local player = GetUnit("player");
-	if ( player:GetHealth() <= 0 ) then
+	if ( not player or player:GetHealth() <= 0 ) then
 		return nil;
 	end
 
