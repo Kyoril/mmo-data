@@ -48,6 +48,7 @@
 	     Main frame
 	     ══════════════════════════════════════════════════════════ -->
 	<Frame name="LootMethodFrame" parent="GameParent" renderer="DefaultRenderer">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="false" />
 
 		<Visual inherits="ThemeCraftingFrameVisual" />

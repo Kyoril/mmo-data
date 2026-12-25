@@ -4,6 +4,7 @@
 	<!-- A pet bar button. Unlike ActionBarButtonTemplate it is not bound to a character action
 	     slot: no drag and drop, and the cooldown comes from the pet's spells. -->
 	<Frame name="PetActionButtonTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 		<Property name="Font" value="CombatHudTextFont" />
 		<!-- Glow marking the strategy toggle while the pet assists (PetActionBar_UpdateStrategy). -->

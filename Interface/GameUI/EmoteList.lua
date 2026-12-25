@@ -214,10 +214,6 @@ function EmoteList_EmotesChanged(self)
     EmoteList_UpdatePage();
 end
 
-function EmoteList_OnShow(self)
-    PlaySound("Sound/Interface/Papers_01.wav");
-end
-
 function EmoteList_OnLoad(self)
     EmoteListPage = 1;
 

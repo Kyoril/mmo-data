@@ -102,6 +102,7 @@
     </Frame>
 
     <Frame name="FriendsFrame" inherits="SidePanelTemplate" parent="GameParent">
+        <Property name="SoundSet" value="Window" />
         <Property name="Visible" value="false" />
         <Property name="Title" value="FRIENDS" />
         <Scripts>

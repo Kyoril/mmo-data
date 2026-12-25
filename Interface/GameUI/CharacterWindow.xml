@@ -176,6 +176,7 @@
 		</Animations>
 	</Frame>
 	<Frame name="CharacterWindow" renderer="DefaultRenderer" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
 		<Visual inherits="ThemeBugReportFrameVisual" />
 		<Area>

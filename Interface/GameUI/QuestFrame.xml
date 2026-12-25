@@ -35,6 +35,7 @@
 	     offer-reward panel can mark the selected choice reward via SetChecked from Lua. The
 	     button text renders the stack count in the lower right corner. -->
 	<Frame name="QuestRewardSlotTemplate" type="Button" renderer="CheckboxRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 		<Property name="Checkable" value="false" />
 
@@ -46,6 +47,7 @@
 	</Frame>
 
 	<Frame name="QuestFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Book" />
 		<Property name="Visible" value="false" />
 
         <Frame name="QuestFramePanels">
@@ -508,11 +510,6 @@
                     QuestFrame_OnLoad(this);
                 end
             </OnLoad>
-			<OnShow>
-				return function(this)
-					QuestFrame_OnShow(this);
-				end
-			</OnShow>
 			<OnHide>
 				return function(this)
 					NotifyQuestDialogClosed();

@@ -5,6 +5,7 @@
 	<!-- Icon in an inset well. Property-bound images only bind on frames created from a template;
 	     ButtonRenderer is used for its states, the frame is not clickable. -->
 	<Frame name="BugReportIconTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 		<Property name="Clickable" value="false" />
 		<Visual inherits="ThemeBugReportIconTemplateVisual" />
@@ -15,6 +16,7 @@
 
 	<!-- The bug report dialog: generic, or about one item / spell / creature / quest / aura / object. -->
 	<Frame name="BugReportFrame" parent="GameParent" renderer="DefaultRenderer">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
 
 		<Visual inherits="ThemeBugReportFrameVisual" />

@@ -331,10 +331,6 @@ function SpellBookTab_OnClick(self)
     SpellBook_SelectTab(self.id);
 end
 
-function SpellBook_OnShow(self)
-    PlaySound("Sound/Interface/Papers_01.wav");
-end
-
 function SpellBook_OnLoad(self)
     SpellBookPage = 1;
     SpellBookTab = SPELLBOOK_TAB_GENERAL;
@@ -369,4 +365,3 @@ function SpellBook_OnLoad(self)
     
     AddMenuBarButton("Interface/GameUI/Alestia/MenuIcons/Repertoire.htex", SpellBook_Toggle, "MENUBAR_TOOLTIP_SPELLBOOK", "TOGGLESPELLBOOK");
 end
-

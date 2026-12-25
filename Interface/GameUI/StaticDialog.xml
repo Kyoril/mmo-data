@@ -3,6 +3,7 @@
 	<Script file="StaticDialog.lua" />
 
 	<Frame name="StaticDialog" inherits="DialogBorderFrame" parent="GameParent">
+		<Property name="SoundSet" value="Dialog" />
 		<Property name="Visible" value="false" />
 
 		<Area>

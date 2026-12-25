@@ -38,6 +38,7 @@
 		<Visual inherits="ThemeCraftingProfessionCardVisual" />
 	</Frame>
 	<Frame name="CraftingReagentIconTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" value="Interface/Icons/Items/Tex_meat_11_b.htex" />
 		<Property name="IconColor" value="FFFFFFFF" />
 		<Property name="Background" value="Textures/Character/T_EV_BlankWhite_01.htex" />
@@ -49,6 +50,7 @@
 		<Visual inherits="ThemeCraftingReagentIconTemplateVisual" />
 	</Frame>
 	<Frame name="CraftingFrame" parent="GameParent" renderer="DefaultRenderer">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="false" />
 		<Area>
 			<Size>

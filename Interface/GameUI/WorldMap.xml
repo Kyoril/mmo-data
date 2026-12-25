@@ -8,6 +8,7 @@
 	<Script file="WorldMap.lua" />
 
 	<Frame name="WorldMapFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Map" />
 		<Property name="Visible" value="False" />
 
 		<Scripts>

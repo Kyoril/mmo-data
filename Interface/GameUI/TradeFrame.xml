@@ -4,6 +4,7 @@
 
 	<!-- Trade slot button template: 96x96 inner button (112x112 border, 8px inset each side) -->
 	<Frame name="TradeSlotButtonTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 
 		<Visual inherits="ThemeLootButtonTemplateVisual" />
@@ -105,6 +106,7 @@
 		column mirrors it with a read only money display.
 	-->
 	<Frame name="TradeFrame" renderer="DefaultRenderer" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="false" />
 
 		<Visual inherits="ThemeLootFrameVisual" />

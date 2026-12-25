@@ -60,6 +60,7 @@
 		</Frame>
 	</Frame>
 	<Frame name="GuildFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="false" />
 		<Area>
 			<Size>

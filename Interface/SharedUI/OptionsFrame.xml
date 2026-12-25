@@ -447,6 +447,7 @@
 	     Main Options Frame — same border style as TalentFrame / LootMethodFrame
 	     ══════════════════════════════════════════════════════════ -->
 	<Frame name="OptionsFrame" renderer="DefaultRenderer">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="false" />
 
 		<Visual inherits="ThemeLootFrameVisual" />

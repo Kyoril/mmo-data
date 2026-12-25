@@ -942,7 +942,3 @@ function QuestFrame_OnLoad(self)
     QuestScroll_AttachMouseWheel(QuestRequestItemsScrollContent, QuestRequestItemsPanelScrollBar, 3);
     QuestScroll_AttachMouseWheel(QuestRewardsScrollClip, QuestRewardsPanelScrollBar, 3);
 end
-
-function QuestFrame_OnShow(self)
-    PlaySound("Sound/Interface/Papers_02.wav");
-end

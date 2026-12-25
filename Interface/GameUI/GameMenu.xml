@@ -11,6 +11,7 @@
 	</Frame>
 
 	<Frame name="GameMenu" renderer="DefaultRenderer" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
 
 		<Visual inherits="ThemeGameMenuVisual" />

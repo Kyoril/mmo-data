@@ -3,6 +3,7 @@
 	<Script file="LootFrame.lua" />
 	
     <Frame name="LootButtonTemplate" type="Button" renderer="ButtonRenderer">
+        <Property name="SoundSet" value="Slot" />
         <Property name="Icon" />
 
         <Visual inherits="ThemeLootButtonTemplateVisual" />
@@ -23,6 +24,7 @@
 	</Frame>
 	
     <Frame name="LootFrame" parent="GameParent" renderer="DefaultRenderer">
+        <Property name="SoundSet" value="Loot" />
         <Property name="Visible" value="false" />
 
 		<Visual inherits="ThemeLootFrameVisual" />

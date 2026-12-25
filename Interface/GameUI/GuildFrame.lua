@@ -87,6 +87,14 @@ function GuildFrame_OnEvent(self, event, arg1, arg2, arg3)
         suppressMessage = arg1 ~= nil and IsFriend(arg1);
     end
 
+    if (not suppressMessage) then
+        if (event == "LOGGED_IN") then
+            PlayUISound("FRIEND_ONLINE");
+        elseif (event == "LOGGED_OUT") then
+            PlayUISound("FRIEND_OFFLINE");
+        end
+    end
+
     if (format and not suppressMessage) then
         ChatFrame:AddMessage(string.format(format, arg1, arg2, arg3), color[1], color[2], color[3]);
     end

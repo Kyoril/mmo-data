@@ -535,6 +535,9 @@ end
 function ChatFrame_OnLootItemReceived(this, itemName, itemId, quality, amount)
     local info = ChatTypeInfo["LOOT"];
 
+    -- Rare and better.
+    PlayUISound((quality or 0) >= 3 and "LOOT_ITEM_RARE" or "LOOT_ITEM");
+
     local itemLink = ChatFrame_GetItemNameLinkText(itemName, itemId, quality);
     if amount and amount > 1 then
         ChatFrame:AddMessage(string.format(Localize("YOU_RECEIVE_LOOT_MULTI"), itemLink, amount), info.r, info.g, info.b);
@@ -635,7 +638,7 @@ end
 function ChatFrame_OnLootMoneyNotify(this, goldAmount)
     local info = ChatTypeInfo["LOOT"];
     ChatFrame:AddMessage(string.format(Localize("LOOT_MONEY_NOTIFY"), ChatFrame_FormatMoney(goldAmount)), info.r, info.g, info.b);
-    PlaySound("Sound/Interface/Coins_1.wav");
+    PlayUISound("COINS");
 end
 
 function ChatFrame_OnTimePlayedUpdated(this, timePlayedSeconds)
@@ -736,6 +739,7 @@ function ChatFrame_OnLoad(this)
 
     this:RegisterEvent("CHAT_MSG_WHISPER", function(this, senderName, message)
         ChatFrame_ReplyTarget = senderName;
+        PlayUISound("WHISPER");
         local info = ChatTypeInfo["WHISPER"];
         ChatFrame:AddMessage(string.format(Localize("CHAT_FORMAT_WHISPER_FROM"), ChatFrame_MakePlayerLink(senderName), message), info.r, info.g, info.b);
         ChatFrame_ResetActivity();

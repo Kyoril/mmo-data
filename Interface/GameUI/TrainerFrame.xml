@@ -34,6 +34,7 @@
 		<Visual inherits="ThemeTrainerIconTemplateVisual" />
 	</Frame>
 	<Frame name="TrainerFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="false" />
 		<Frame name="TrainerHideLearned" inherits="TrainerFilterTemplate">
 			<Property name="Text" value="TRAINER_HIDE_LEARNED" />

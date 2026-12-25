@@ -136,7 +136,7 @@ function InventoryItemButton_OnClick(this, button)
         elseif (VendorFrame:IsVisible()) then
             -- Vendor window is open: UseContainerItem sells the item, so the coin sound belongs here.
             UseContainerItem(this.id);
-            PlaySound("Sound/Interface/Coins_1.wav");
+            PlayUISound("COINS");
         else
             -- No merchant involved: use or equip the item without the money sound.
             UseContainerItem(this.id);

@@ -3,6 +3,7 @@
 	<Script file="BankFrame.lua" />
 
 	<Frame name="BankFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
 
 		<Scripts>

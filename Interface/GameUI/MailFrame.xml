@@ -80,6 +80,7 @@
 	</Frame>
 
 	<Frame name="MailFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
 
 		<Scripts>

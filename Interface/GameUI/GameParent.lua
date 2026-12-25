@@ -74,14 +74,17 @@ ERROR_HOLD_TIME = 4;
 function GameParent_OnPartyInviteRequest(gameParent, inviterName)
 	ChatFrame:AddMessage(string.format(Localize("INVITATION"), inviterName), 1.0, 1.0, 0.0);
 	StaticDialog_Show("PARTY_INVITE", inviterName);
+	PlayUISound("INVITE");
 end
 
 function GameParent_OnGuildInviteRequest(gameParent, inviterName, guildName)
 	ChatFrame:AddMessage(string.format(Localize("GUILD_INVITATION"), inviterName, guildName), 1.0, 1.0, 0.0);
 	StaticDialog_Show("GUILD_INVITE", inviterName, guildName);
+	PlayUISound("INVITE");
 end
 
 function GameParent_OnFriendInviteRequest(gameParent, inviterName)
+	PlayUISound("INVITE");
 	ChatFrame:AddMessage(string.format(Localize("FRIEND_INVITATION"), inviterName), 1.0, 1.0, 0.0);
 end
 
@@ -121,6 +124,8 @@ end
 function GameParent_OnFriendStatusChange(gameParent, friendName, isOnline)
 	local info = ChatTypeInfo["SYSTEM"];
 	
+	PlayUISound(isOnline and "FRIEND_ONLINE" or "FRIEND_OFFLINE");
+
 	if isOnline then
 		ChatFrame:AddMessage(string.format(Localize("FRIEND_LOGGED_IN"), friendName), info.r, info.g, info.b);
 	else
@@ -326,7 +331,9 @@ function GameParent_OnSpellError(self, spellError)
 	UIErrorFrame_OnErrorMessage(ErrorFrame, Localize(spellError));
 end
 
+-- Spell and attack errors have a voice line of the character instead.
 function GameParent_OnGameError(self, gameError)
+	PlayUISound("ERROR");
 	UIErrorFrame_OnErrorMessage(ErrorFrame, Localize(gameError));
 end
 

@@ -212,6 +212,7 @@ function TradeFrame_OnTradeRequest(self, requesterName)
 	ChatFrame:AddMessage(string.format(Localize("TRADE_REQUEST_INCOMING"), requesterName), info.r, info.g, info.b);
 
 	StaticDialog_Show("TRADE_REQUEST", requesterName);
+	PlayUISound("INVITE");
 end
 
 function TradeFrame_OnTradeRequestResult(self, result)

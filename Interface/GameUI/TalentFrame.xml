@@ -60,6 +60,7 @@
 	</Frame>
 
 	<Frame name="TalentFrame" renderer="DefaultRenderer" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="false" />
 		<Visual inherits="ThemeBugReportFrameVisual" />
 		<Area>

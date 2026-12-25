@@ -3,6 +3,7 @@
 	<Script file="InventoryFrame.lua" />
 
     <Frame name="InventoryFrame" renderer="DefaultRenderer" parent="GameParent">
+		<Property name="SoundSet" value="Bag" />
 		<Property name="Visible" value="False" />
 		
 		<Visual inherits="ThemeInventoryFrameVisual" />

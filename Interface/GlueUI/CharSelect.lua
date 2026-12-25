@@ -523,6 +523,7 @@ function CharSelect_EnterWorld()
 	end
 
 	enteringWorld = true
+	PlayUISound("ENTER_WORLD")
 	SaveCharacterOrder()
 
 	-- The next visit to this realm opens on this character.

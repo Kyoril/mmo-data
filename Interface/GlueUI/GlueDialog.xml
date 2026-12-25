@@ -6,6 +6,7 @@
 	<Script file="GlueDialog.lua" />
 
 	<Frame name="GlueDialogBackground" parent="GlueParent" setAllPoints="true" frameLevel="8">
+		<Property name="SoundSet" value="Dialog" />
 		<Property name="Visible" value="false" />
 
 		<Frame name="GlueDialogDim" inherits="GlueFill" setAllPoints="true">

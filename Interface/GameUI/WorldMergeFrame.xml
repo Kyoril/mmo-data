@@ -5,6 +5,7 @@
 	<Script file="WorldMergeFrame.lua" />
 
 	<Frame name="WorldMergeFrame" inherits="DialogBorderFrame" parent="GameParent" frameLevel="-9">
+		<Property name="SoundSet" value="Dialog" />
 		<Property name="Visible" value="False" />
 		<Area>
 			<Size><AbsDimension x="460" y="200" /></Size>

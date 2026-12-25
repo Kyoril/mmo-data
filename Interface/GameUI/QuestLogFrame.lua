@@ -167,9 +167,6 @@ end
 
 function QuestLogFrame_OnShow(self)
     QuestLog_Update();
-
-    PlaySound("Sound/Interface/Papers_02.wav");
-    
     QuestLogFrame_UpdateQuestDetails();
 end
 

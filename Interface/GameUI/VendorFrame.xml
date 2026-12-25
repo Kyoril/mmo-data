@@ -3,6 +3,7 @@
 	<Script file="VendorFrame.lua" />
 
 	<Frame name="VendorItemIconTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 		<Property name="QualityColor" value="FFFFFFFF" />
 		<Visual inherits="ThemeVendorItemIconTemplateVisual" />
@@ -29,6 +30,7 @@
 		<Visual inherits="ThemeVendorCardTemplateVisual" />
 	</Frame>
 	<Frame name="VendorFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
 		<Scripts>
 			<OnLoad>

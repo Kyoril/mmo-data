@@ -13,6 +13,7 @@
 	</Frame>
 
 	<Frame name="EmoteListButtonTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 		<Property name="DragEnabled" value="true" />
 
@@ -58,6 +59,7 @@
 	</Frame>
 
 	<Frame name="EmoteList" renderer="DefaultRenderer" parent="GameParent">
+		<Property name="SoundSet" value="Book" />
 		<Property name="Visible" value="False" />
 
 		<Visual inherits="ThemeBugReportFrameVisual" />
@@ -266,11 +268,6 @@
 					EmoteList_OnLoad(this)
 				end
 			</OnLoad>
-			<OnShow>
-				return function(this)
-					EmoteList_OnShow(this);
-				end
-			</OnShow>
 		</Scripts>
 	</Frame>
 </UiLayout>

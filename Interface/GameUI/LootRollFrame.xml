@@ -85,6 +85,7 @@
 
 	<!-- Invisible container: no background, positioned top-center -->
 	<Frame name="LootRollFrame" parent="GameParent" renderer="DefaultRenderer">
+		<Property name="SoundSet" value="Dialog" />
 		<Property name="Visible" value="false" />
 
 		<Area>

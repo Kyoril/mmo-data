@@ -3,6 +3,7 @@
 	<Script file="InventoryButton.lua" />
 
 	<Frame name="InventoryItemButtonTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 		<Property name="IconColor" value="FFFFFFFF" />
 		<Property name="Background" />

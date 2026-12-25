@@ -3,6 +3,7 @@
 	<Script file="AuraButton.lua" />
 
 	<Frame name="AuraBarButtonTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
 		<Property name="Icon" />
 		<Property name="Font" value="AuraTimeFont" />
 

@@ -14,6 +14,7 @@
 	</Frame>
 
 	<Frame name="QuestLogFrame" inherits="SidePanelTemplate" parent="GameParent">
+		<Property name="SoundSet" value="Book" />
 		<Property name="Visible" value="False" />
 
         <Frame name="QuestLogQuestList" renderer="DefaultRenderer">
