@@ -346,6 +346,15 @@ function GameParent_OnPlayerDead()
     StaticDialog_Show("DEATH");
 end
 
+-- What the player asked for is not possible (world_notice 2 and 3). Releasing the body closed the dialog, but the
+-- player is still dead and has to be able to try again.
+function GameParent_OnWorldNotice(self, notice)
+    local player = GetUnit("player");
+    if ( (notice == 2 or notice == 3) and player and not player:IsAlive() and not StaticDialog:IsVisible() ) then
+        StaticDialog_Show("DEATH");
+    end
+end
+
 function GameParent_OnReviveRequest(self, casterName)
     -- Another player is trying to revive us while we lie dead and haven't released yet.
     StaticDialog_Show("REVIVE_REQUEST", casterName);
@@ -470,6 +479,7 @@ function GameParent_OnLoad(self)
     self:RegisterEvent("ATTACK_SWING_ERROR", GameParent_OnAttackSwingError);
     self:RegisterEvent("PLAYER_DEAD", GameParent_OnPlayerDead);
 	self:RegisterEvent("REVIVE_REQUEST", GameParent_OnReviveRequest);
+	self:RegisterEvent("WORLD_NOTICE", GameParent_OnWorldNotice);
 	self:RegisterEvent("PARTY_INVITE_REQUEST", GameParent_OnPartyInviteRequest);
 	self:RegisterEvent("RANDOM_ROLL_RESULT", GameParent_OnRandomRollResult);
 	self:RegisterEvent("HOVERED_OBJECT_CHANGED", GameParent_OnHoveredObjectChanged);
