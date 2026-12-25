@@ -57,13 +57,8 @@
    "name": "tree, young ones",
    "meshes": [
     {
-     "asset": "Models/FalwynPlains/Trees/Tree_02.hmsh",
-     "height": 10.7
-    },
-    {
-     "asset": "Models/FalwynPlains/Trees/Tree_03.hmsh",
-     "height": 12.9,
-     "weight": 0.7
+     "asset": "Models/Trees/Tree_02.hmsh",
+     "height": 17.6
     }
    ],
    "collides": true,
@@ -79,7 +74,7 @@
    "taper": 0.3,
    "cover": -20,
    "sink": 0.012,
-   "spacing": 2.4,
+   "spacing": 5.5,
    "lean": 6,
    "tilt": 3,
    "depth": [
@@ -91,8 +86,8 @@
     -2.6
    ],
    "scale": [
-    0.55,
-    0.9
+    0.27,
+    0.47
    ]
   },
   {
