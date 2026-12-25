@@ -1,0 +1,300 @@
+{
+ "version": 1,
+ "name": "Harbour Bed",
+ "cover": 1.0,
+ "shoreSlope": 0.4,
+ "bankSlope": 0.5,
+ "bankWidth": 2,
+ "bendShift": 0,
+ "wander": 0,
+ "source": 1,
+ "mouthFlare": 0,
+ "shoreWidth": 0.3,
+ "pointBar": 0,
+ "bankVariation": 0,
+ "blend": 12,
+ "waterMaterial": "Worlds/Water_River_Clear.hmi",
+ "scatter": [
+  {
+   "name": "harbour rock",
+   "meshes": [
+    {
+     "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
+     "height": 0.95
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
+     "height": 0.75
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
+     "height": 1.22,
+     "weight": 0.6
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
+     "height": 0.54
+    }
+   ],
+   "foliage": false,
+   "collides": true,
+   "cover": 2.2,
+   "sink": 0.27,
+   "tilt": 9,
+   "slope": 1,
+   "depth": [
+    2.4,
+    30
+   ],
+   "density": 0.05,
+   "spacing": 1.05,
+   "scale": [
+    0.5,
+    0.9
+   ],
+   "shore": [
+    4,
+    1000
+   ]
+  },
+  {
+   "name": "harbour rock, middling",
+   "meshes": [
+    {
+     "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
+     "height": 0.95
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
+     "height": 0.75
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
+     "height": 1.22,
+     "weight": 0.6
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
+     "height": 0.54
+    }
+   ],
+   "foliage": false,
+   "collides": true,
+   "cover": 1.54,
+   "sink": 0.27,
+   "tilt": 9,
+   "slope": 1,
+   "depth": [
+    0.4,
+    30
+   ],
+   "around": "harbour rock",
+   "count": [
+    1,
+    3
+   ],
+   "gap": [
+    -0.15,
+    0.9
+   ],
+   "lee": 0.35,
+   "taper": 0.4,
+   "scale": [
+    0.21,
+    0.378
+   ],
+   "spacing": 0.85
+  },
+  {
+   "name": "harbour rock, small",
+   "meshes": [
+    {
+     "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
+     "height": 0.95
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
+     "height": 0.75
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
+     "height": 1.22,
+     "weight": 0.6
+    },
+    {
+     "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
+     "height": 0.54
+    }
+   ],
+   "foliage": true,
+   "collides": false,
+   "cover": 0.12,
+   "sink": 0.38,
+   "tilt": 9,
+   "slope": 1,
+   "depth": [
+    0.2,
+    30
+   ],
+   "around": "harbour rock",
+   "count": [
+    3,
+    7
+   ],
+   "gap": [
+    0.15,
+    2.4
+   ],
+   "lee": 0.65,
+   "taper": 0.55,
+   "scale": [
+    0.085,
+    0.18000000000000002
+   ],
+   "spacing": 0.9
+  },
+  {
+   "name": "harbour rock, pebbles",
+   "meshes": [
+    {
+     "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
+     "height": 0.23,
+     "radius": 1.05
+    },
+    {
+     "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
+     "height": 0.2,
+     "radius": 0.65
+    },
+    {
+     "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
+     "height": 0.2,
+     "radius": 1.4,
+     "weight": 0.8
+    }
+   ],
+   "around": "harbour rock",
+   "count": [
+    1,
+    3
+   ],
+   "gap": [
+    0.1,
+    1.9
+   ],
+   "lee": 0.8,
+   "taper": 0.3,
+   "scale": [
+    0.7,
+    1.2
+   ],
+   "cover": 0.08,
+   "sink": 0.45,
+   "slope": 1,
+   "spacing": 0.2,
+   "depth": [
+    0.2,
+    30
+   ]
+  },
+  {
+   "name": "harbour rock, green",
+   "meshes": [
+    {
+     "asset": "Models/River/Plants/WP_Pondweed_01.hmsh",
+     "height": 1
+    },
+    {
+     "asset": "Models/River/Plants/WP_Pondweed_02.hmsh",
+     "height": 1
+    }
+   ],
+   "around": "harbour rock",
+   "count": [
+    3,
+    6
+   ],
+   "gap": [
+    0.2,
+    1.7
+   ],
+   "lee": 0.8,
+   "taper": 0.4,
+   "scale": [
+    0.8,
+    3.2
+   ],
+   "fitDepth": [
+    0.5,
+    0.85
+   ],
+   "align": 1,
+   "cover": 0.12,
+   "spacing": 0.18,
+   "depth": [
+    1.0,
+    30
+   ]
+  },
+  {
+   "name": "pondweed",
+   "meshes": [
+    {
+     "asset": "Models/River/Plants/WP_Pondweed_01.hmsh",
+     "height": 1
+    },
+    {
+     "asset": "Models/River/Plants/WP_Pondweed_02.hmsh",
+     "height": 1
+    }
+   ],
+   "density": 34,
+   "clump": 0.72,
+   "clumpSize": 9,
+   "stretch": 1.7,
+   "taper": 0.5,
+   "align": 0.95,
+   "cover": 0.1,
+   "sink": 0.035,
+   "slope": 0.25,
+   "spacing": 0.16,
+   "tilt": 4,
+   "depth": [
+    1.8,
+    9
+   ],
+   "scale": [
+    1,
+    3.4
+   ],
+   "fitDepth": [
+    0.4,
+    0.72
+   ],
+   "current": [
+    0,
+    0.42
+   ],
+   "shore": [
+    3.5,
+    1000
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "name": "harbour floor",
+   "weight": 1,
+   "depth": 1,
+   "shape": 3,
+   "roughness": 0,
+   "current": 0.6,
+   "silt": 0,
+   "length": [
+    40,
+    60
+   ],
+   "scatter": []
+  }
+ ]
+}

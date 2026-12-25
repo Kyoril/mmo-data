@@ -270,8 +270,8 @@
      "height": 0.54
     }
    ],
-   "foliage": false,
-   "collides": true,
+   "foliage": true,
+   "collides": false,
    "cover": -3,
    "sink": 0.3,
    "tilt": 9,
@@ -413,7 +413,6 @@
    "slope": 1,
    "spacing": 0.5,
    "tilt": 3,
-   "foliage": false,
    "depth": [
     -0.35,
     0.5
@@ -554,8 +553,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -623,8 +622,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "crowfoot",
@@ -792,8 +790,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -861,8 +859,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "tape grass",
@@ -1034,8 +1031,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -1103,8 +1100,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "stone",
@@ -1127,8 +1123,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.1,
      "sink": 0.36,
      "tilt": 9,
@@ -1180,7 +1176,6 @@
      "slope": 1,
      "spacing": 0.42,
      "tilt": 1,
-     "foliage": false,
      "depth": [
       0.05,
       30
@@ -1356,8 +1351,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -1425,8 +1420,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "rock, green",
@@ -1590,8 +1584,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -1659,8 +1653,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "cobbles",
@@ -1690,7 +1683,6 @@
      "slope": 1,
      "spacing": 0.5,
      "tilt": 3,
-     "foliage": false,
      "depth": [
       0.05,
       30
@@ -1831,8 +1823,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -1900,8 +1892,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "tape grass",

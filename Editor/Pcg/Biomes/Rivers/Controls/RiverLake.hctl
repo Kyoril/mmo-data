@@ -1,0 +1,143 @@
+{
+  "defaultTags": [
+    "exclusion",
+    "rivercourse",
+    "riverlake",
+    "water"
+  ],
+  "groups": [
+    {
+      "name": "Lake",
+      "properties": [
+        {
+          "default": {
+            "type": "string",
+            "value": "Editor/Pcg/Biomes/Rivers/Templates/ForestRiver.hriv"
+          },
+          "description": "River template (.hriv): its modules follow each other around the shore, its scatter fills the whole lake",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "template",
+          "type": "asset"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 14.0
+          },
+          "description": "Shelf (m): how far from the shore the lake reaches its full depth",
+          "enumValues": [],
+          "max": 60.0,
+          "min": 1.0,
+          "name": "width",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 3.2
+          },
+          "description": "Depth (m) behind the shelf; the modules scale it",
+          "enumValues": [],
+          "max": 30.0,
+          "min": 0.2,
+          "name": "depth",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": -0.6
+          },
+          "description": "Water surface relative to the lowest place of the shore (m)",
+          "enumValues": [],
+          "max": 5.0,
+          "min": -20.0,
+          "name": "surfaceOffset",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "bool",
+            "value": false
+          },
+          "description": "Use `level` for the water surface instead of the lowest place of the shore",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "fixedLevel",
+          "type": "bool"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 0.0
+          },
+          "description": "Height of the water surface if fixedLevel is on",
+          "enumValues": [],
+          "max": 2000.0,
+          "min": -500.0,
+          "name": "level",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "bool",
+            "value": false
+          },
+          "description": "Leave ground and water as they are and only lay bed, stones and plants into water that is there already",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "keepGround",
+          "type": "bool"
+        },
+        {
+          "default": {
+            "type": "string",
+            "value": ""
+          },
+          "description": "Names of the template's modules in the order they are laid, separated by commas; empty = the seed chooses",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "modules",
+          "type": "string"
+        },
+        {
+          "default": {
+            "type": "int",
+            "value": 1
+          },
+          "description": "Another number gives another river of the same kind",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "seed",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "Surroundings",
+      "properties": [
+        {
+          "default": {
+            "type": "float",
+            "value": 6.0
+          },
+          "description": "Distance around the lake kept free of generated forest (bank + 2 m)",
+          "enumValues": [],
+          "max": 100.0,
+          "min": 0.0,
+          "name": "clearance",
+          "type": "float"
+        }
+      ]
+    }
+  ],
+  "name": "RiverLake",
+  "shape": "closedLoop",
+  "version": 1
+}

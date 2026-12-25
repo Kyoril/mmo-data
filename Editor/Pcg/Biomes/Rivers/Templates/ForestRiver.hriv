@@ -271,8 +271,8 @@
      "height": 0.54
     }
    ],
-   "foliage": false,
-   "collides": true,
+   "foliage": true,
+   "collides": false,
    "cover": -3,
    "sink": 0.3,
    "tilt": 9,
@@ -414,7 +414,6 @@
    "slope": 1,
    "spacing": 0.5,
    "tilt": 3,
-   "foliage": false,
    "depth": [
     -0.35,
     0.5
@@ -490,20 +489,20 @@
      "name": "rock",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -528,20 +527,20 @@
      "name": "rock, middling",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -576,25 +575,25 @@
      "name": "rock, small",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -662,8 +661,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "rock, green",
@@ -760,20 +758,20 @@
      "name": "rock",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -802,20 +800,20 @@
      "name": "rock, middling",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -850,25 +848,25 @@
      "name": "rock, small",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -936,8 +934,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "log",
@@ -991,7 +988,6 @@
        "weight": 0.7
       }
      ],
-     "foliage": false,
      "around": "log",
      "count": [
       1,
@@ -1020,25 +1016,25 @@
      "name": "log, stones",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.35,
      "sink": 0.27,
      "tilt": 9,
@@ -1228,8 +1224,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.1,
      "sink": 0.36,
      "tilt": 9,
@@ -1281,7 +1277,6 @@
      "slope": 1,
      "spacing": 0.42,
      "tilt": 1,
-     "foliage": false,
      "depth": [
       0.05,
       30
@@ -1405,8 +1400,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.1,
      "sink": 0.36,
      "tilt": 9,
@@ -1458,7 +1453,6 @@
      "slope": 1,
      "spacing": 0.42,
      "tilt": 1,
-     "foliage": false,
      "depth": [
       0.05,
       30
@@ -1531,20 +1525,20 @@
      "name": "rock",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -1569,20 +1563,20 @@
      "name": "rock, middling",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -1617,25 +1611,25 @@
      "name": "rock, small",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -1703,8 +1697,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "rock, green",
@@ -1763,20 +1756,20 @@
      "name": "rock",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -1801,20 +1794,20 @@
      "name": "rock, middling",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -1849,25 +1842,25 @@
      "name": "rock, small",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -1935,8 +1928,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "tape grass",
@@ -2028,7 +2020,6 @@
      "slope": 1,
      "spacing": 0.5,
      "tilt": 3,
-     "foliage": false,
      "depth": [
       0.05,
       30
@@ -2107,20 +2098,20 @@
      "name": "rock",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -2145,20 +2136,20 @@
      "name": "rock, middling",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -2193,25 +2184,25 @@
      "name": "rock, small",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -2279,8 +2270,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "tape grass",
@@ -2498,7 +2488,6 @@
        "weight": 0.7
       }
      ],
-     "foliage": false,
      "around": "log",
      "count": [
       1,
@@ -2527,25 +2516,25 @@
      "name": "log, stones",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.35,
      "sink": 0.27,
      "tilt": 9,
@@ -2736,8 +2725,8 @@
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -2805,8 +2794,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "cobbles",
@@ -2836,7 +2824,6 @@
      "slope": 1,
      "spacing": 0.5,
      "tilt": 3,
-     "foliage": false,
      "depth": [
       0.05,
       30
@@ -3025,20 +3012,20 @@
      "name": "rock",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -3063,20 +3050,20 @@
      "name": "rock, middling",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
@@ -3111,25 +3098,25 @@
      "name": "rock, small",
      "meshes": [
       {
-       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_01.hmsh",
        "height": 0.95
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_02.hmsh",
        "height": 0.75
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_03.hmsh",
        "height": 1.22,
        "weight": 0.6
       },
       {
-       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "asset": "Models/River/Stones/RS_Sunken_04.hmsh",
        "height": 0.54
       }
      ],
-     "foliage": false,
-     "collides": true,
+     "foliage": true,
+     "collides": false,
      "cover": 0.12,
      "sink": 0.38,
      "tilt": 9,
@@ -3197,8 +3184,7 @@
      "depth": [
       0.2,
       30
-     ],
-     "foliage": false
+     ]
     },
     {
      "name": "rock, green",

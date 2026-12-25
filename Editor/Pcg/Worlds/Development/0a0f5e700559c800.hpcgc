@@ -1,0 +1,194 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 724901900249057280,
+  "name": "Falwyn waters / Falwyn Forest Brook",
+  "nextPointId": 11,
+  "overrides": {
+    "clearance": {
+      "type": "float",
+      "value": 9.0
+    },
+    "depth": {
+      "type": "float",
+      "value": 1.05
+    },
+    "seed": {
+      "type": "int",
+      "value": 9
+    },
+    "template": {
+      "type": "string",
+      "value": "Editor/Pcg/Biomes/Rivers/Templates/StonyBrook.hriv"
+    },
+    "width": {
+      "type": "float",
+      "value": 3.4
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 2.0,
+        "x": -592.0,
+        "y": 9.271174430847168,
+        "z": 642.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 2.2,
+        "x": -580.0,
+        "y": 5.480681896209717,
+        "z": 668.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 2.4,
+        "x": -570.0,
+        "y": 2.838151454925537,
+        "z": 694.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 2.6,
+        "x": -550.0,
+        "y": 2.1012744903564453,
+        "z": 712.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 2.8,
+        "x": -522.0,
+        "y": 1.1541143655776978,
+        "z": 724.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 2.9,
+        "x": -497.0,
+        "y": 0.45378628373146057,
+        "z": 737.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 3.0,
+        "x": -470.0,
+        "y": 1.353546380996704,
+        "z": 729.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 3.1,
+        "x": -444.0,
+        "y": 0.43295153975486755,
+        "z": 723.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 3.2,
+        "x": -418.0,
+        "y": -0.16430781781673431,
+        "z": 740.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 3.4,
+        "x": -396.0,
+        "y": 0.043188147246837616,
+        "z": 776.0
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/Rivers/Controls/RiverCourse.hctl",
+  "version": 1
+}

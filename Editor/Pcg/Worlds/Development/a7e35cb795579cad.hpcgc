@@ -1,0 +1,236 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 12097614967601601709,
+  "name": "Falwyn waters / Haven South Arm",
+  "nextPointId": 14,
+  "overrides": {
+    "clearance": {
+      "type": "float",
+      "value": 20.0
+    },
+    "depth": {
+      "type": "float",
+      "value": 2.6
+    },
+    "seed": {
+      "type": "int",
+      "value": 23
+    },
+    "template": {
+      "type": "string",
+      "value": "Editor/Pcg/Biomes/Rivers/Templates/LowlandRiver.hriv"
+    },
+    "width": {
+      "type": "float",
+      "value": 30.0
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.0,
+        "x": -470.0,
+        "y": 0.1511678397655487,
+        "z": 858.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.5,
+        "x": -416.0,
+        "y": 0.10296706110239029,
+        "z": 890.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.0,
+        "x": -368.0,
+        "y": 0.08053076267242432,
+        "z": 944.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.5,
+        "x": -354.0,
+        "y": 0.07438425719738007,
+        "z": 1008.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.0,
+        "x": -328.0,
+        "y": 0.16277649998664856,
+        "z": 1076.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.5,
+        "x": -352.0,
+        "y": 0.2657528817653656,
+        "z": 1156.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.5,
+        "x": -333.0,
+        "y": 0.09028638899326324,
+        "z": 1238.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 13.0,
+        "x": -350.0,
+        "y": 0.21189649403095245,
+        "z": 1316.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 13.5,
+        "x": -339.0,
+        "y": 0.15738309919834137,
+        "z": 1382.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 14.0,
+        "x": -341.0,
+        "y": 0.08748159557580948,
+        "z": 1430.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 15.0,
+        "x": -345.0,
+        "y": 0.14955121278762817,
+        "z": 1455.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 20.0,
+        "x": -341.0,
+        "y": 0.16261690855026245,
+        "z": 1476.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 30.0,
+        "x": -333.0,
+        "y": 0.20450490713119507,
+        "z": 1498.0
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/Rivers/Controls/RiverCourse.hctl",
+  "version": 1
+}
