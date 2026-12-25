@@ -1,0 +1,188 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 7351501462298779267,
+  "name": "Oakenshire Road / To the steps of the town hall",
+  "nextPointId": 8,
+  "overrides": {
+    "bumps": {
+      "type": "float",
+      "value": 0.05
+    },
+    "endFade": {
+      "type": "float",
+      "value": 4.0
+    },
+    "growth": {
+      "type": "float",
+      "value": 0.35
+    },
+    "islands": {
+      "type": "float",
+      "value": 0.15
+    },
+    "sink": {
+      "type": "float",
+      "value": 0.06
+    },
+    "spots": {
+      "type": "float",
+      "value": 0.18
+    },
+    "trackOffset": {
+      "type": "float",
+      "value": 0.95
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 1.0
+    },
+    "tracks": {
+      "type": "float",
+      "value": 0.85
+    },
+    "variation": {
+      "type": "float",
+      "value": 0.8
+    },
+    "verge": {
+      "type": "float",
+      "value": 1.8
+    },
+    "wander": {
+      "type": "float",
+      "value": 0.45
+    },
+    "width": {
+      "type": "float",
+      "value": 2.5
+    },
+    "wobble": {
+      "type": "float",
+      "value": 0.7
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 262,
+        "y": 1.192746877670288,
+        "z": 573.6
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 269.5,
+        "y": 0.5534418821334839,
+        "z": 572.6
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 277.5,
+        "y": 0.7582628726959229,
+        "z": 572.6
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 285.5,
+        "y": 1.3902912139892578,
+        "z": 576.6
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 292.5,
+        "y": 1.5352026224136353,
+        "z": 579.4
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 300,
+        "y": 3.0705220699310303,
+        "z": 578.8
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 307.4,
+        "y": 5.1157331466674805,
+        "z": 575.2
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}

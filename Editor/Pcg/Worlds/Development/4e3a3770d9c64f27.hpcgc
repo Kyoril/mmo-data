@@ -1,0 +1,166 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 5636878841437114151,
+  "name": "Old Kings Road / Tarn landing",
+  "nextPointId": 7,
+  "overrides": {
+    "endFade": {
+      "type": "float",
+      "value": 5.0
+    },
+    "growth": {
+      "type": "float",
+      "value": 0.35
+    },
+    "islands": {
+      "type": "float",
+      "value": 0.15
+    },
+    "spots": {
+      "type": "float",
+      "value": 0.18
+    },
+    "trackOffset": {
+      "type": "float",
+      "value": 0.45
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 0.9
+    },
+    "tracks": {
+      "type": "float",
+      "value": 0.85
+    },
+    "variation": {
+      "type": "float",
+      "value": 0.8
+    },
+    "verge": {
+      "type": "float",
+      "value": 1.8
+    },
+    "wander": {
+      "type": "float",
+      "value": 0.5
+    },
+    "width": {
+      "type": "float",
+      "value": 1.6
+    },
+    "wobble": {
+      "type": "float",
+      "value": 0.7
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -297.0,
+        "y": 1.2382898330688477,
+        "z": 430.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -293.88,
+        "y": 1.6999815702438354,
+        "z": 418.46
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -292.57,
+        "y": 1.7000389099121094,
+        "z": 409.42
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -292.72,
+        "y": 2.1430323123931885,
+        "z": 398.31
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -293.82,
+        "y": 0.14128370583057404,
+        "z": 389.05
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -296.0,
+        "y": -2.0931928157806396,
+        "z": 377.0
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}

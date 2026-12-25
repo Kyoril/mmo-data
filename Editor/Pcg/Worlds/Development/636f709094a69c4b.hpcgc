@@ -1,0 +1,244 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 7165069298441296971,
+  "name": "Oakenshire Road / Court and northern arch",
+  "nextPointId": 12,
+  "overrides": {
+    "bumps": {
+      "type": "float",
+      "value": 0.0
+    },
+    "endFade": {
+      "type": "float",
+      "value": 8.0
+    },
+    "growth": {
+      "type": "float",
+      "value": 0.15
+    },
+    "islands": {
+      "type": "float",
+      "value": 0.06
+    },
+    "sink": {
+      "type": "float",
+      "value": 0.0
+    },
+    "spots": {
+      "type": "float",
+      "value": 0.2
+    },
+    "trackOffset": {
+      "type": "float",
+      "value": 1.15
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 1.4
+    },
+    "tracks": {
+      "type": "float",
+      "value": 0.9
+    },
+    "variation": {
+      "type": "float",
+      "value": 0.8
+    },
+    "verge": {
+      "type": "float",
+      "value": 0.0
+    },
+    "wander": {
+      "type": "float",
+      "value": 0.5
+    },
+    "width": {
+      "type": "float",
+      "value": 2.7
+    },
+    "wobble": {
+      "type": "float",
+      "value": 1.0
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 87,
+        "y": 3.9406075477600098,
+        "z": 500
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 92.5,
+        "y": 3.9352176189422607,
+        "z": 497.4
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 97.5,
+        "y": 3.8633134365081787,
+        "z": 492
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 102,
+        "y": 3.9378271102905273,
+        "z": 485
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 106.5,
+        "y": 3.951453447341919,
+        "z": 479.8
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 112,
+        "y": 3.949300765991211,
+        "z": 479.2
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 119,
+        "y": 3.9253835678100586,
+        "z": 481
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 126,
+        "y": 3.847038745880127,
+        "z": 487
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 131.5,
+        "y": 3.116694927215576,
+        "z": 495
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 137,
+        "y": 2.521275758743286,
+        "z": 501.5
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 143,
+        "y": 1.909873604774475,
+        "z": 505
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}
