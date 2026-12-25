@@ -1,0 +1,134 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 17423818344482109767,
+  "name": "Greenvale_River_Island_Arm",
+  "nextPointId": 7,
+  "overrides": {
+    "clearance": {
+      "type": "float",
+      "value": 16.0
+    },
+    "depth": {
+      "type": "float",
+      "value": 2.0999999046325684
+    },
+    "seed": {
+      "type": "int",
+      "value": 12
+    },
+    "width": {
+      "type": "float",
+      "value": 6.5
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -307.0,
+        "y": 8.550344467163086,
+        "z": 4590.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -258.0,
+        "y": 7.790004253387451,
+        "z": 4552.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -238.0,
+        "y": 6.106893539428711,
+        "z": 4490.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -262.0,
+        "y": 4.256011009216309,
+        "z": 4430.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -330.0,
+        "y": 3.1324076652526855,
+        "z": 4398.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -427.0,
+        "y": 3.0748097896575928,
+        "z": 4400.0
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/Rivers/Controls/RiverCourse.hctl",
+  "version": 1
+}

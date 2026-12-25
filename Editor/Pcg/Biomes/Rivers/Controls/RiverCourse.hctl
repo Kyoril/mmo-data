@@ -1,0 +1,106 @@
+{
+  "defaultTags": [
+    "exclusion",
+    "rivercourse",
+    "water"
+  ],
+  "groups": [
+    {
+      "name": "River",
+      "properties": [
+        {
+          "default": {
+            "type": "string",
+            "value": "Editor/Pcg/Biomes/Rivers/Templates/ForestRiver.hriv"
+          },
+          "description": "River template (.hriv): which stretches the river has and what grows and lies in it",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "template",
+          "type": "asset"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 9.0
+          },
+          "description": "Half width (m) of the water, per side. Where two rivers meet the wider one goes on, the other one joins it",
+          "enumValues": [],
+          "max": 60.0,
+          "min": 1.0,
+          "name": "width",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 2.6
+          },
+          "description": "Depth (m) at the deepest line of an ordinary stretch; the modules scale it",
+          "enumValues": [],
+          "max": 30.0,
+          "min": 0.2,
+          "name": "depth",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": -0.6
+          },
+          "description": "Water surface relative to the ground along the river (m)",
+          "enumValues": [],
+          "max": 5.0,
+          "min": -20.0,
+          "name": "surfaceOffset",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "string",
+            "value": ""
+          },
+          "description": "Names of the template's modules in the order they are laid, separated by commas; empty = the seed chooses",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "modules",
+          "type": "string"
+        },
+        {
+          "default": {
+            "type": "int",
+            "value": 1
+          },
+          "description": "Another number gives another river of the same kind",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "seed",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "name": "Surroundings",
+      "properties": [
+        {
+          "default": {
+            "type": "float",
+            "value": 18.0
+          },
+          "description": "Distance from the centre line kept free of generated forest (half width + bank + 2 m)",
+          "enumValues": [],
+          "max": 100.0,
+          "min": 0.0,
+          "name": "clearance",
+          "type": "float"
+        }
+      ]
+    }
+  ],
+  "name": "RiverCourse",
+  "shape": "openSpline",
+  "version": 1
+}

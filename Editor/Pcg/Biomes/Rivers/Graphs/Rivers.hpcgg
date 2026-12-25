@@ -1,0 +1,39 @@
+{
+ "links": [
+  {
+   "fromNode": 1,
+   "fromPin": "Out",
+   "toNode": 2,
+   "toPin": "In"
+  }
+ ],
+ "name": "Rivers",
+ "nextNodeId": 3,
+ "nodes": [
+  {
+   "comment": "Every river course in the area",
+   "debug": false,
+   "editorX": 0.0,
+   "editorY": 0.0,
+   "id": 1,
+   "settings": {
+    "tags": {
+     "type": "string",
+     "value": "rivercourse"
+    }
+   },
+   "type": "GetControls"
+  },
+  {
+   "comment": "Forks, confluences, bed, plants and water",
+   "debug": false,
+   "editorX": 260.0,
+   "editorY": 0.0,
+   "id": 2,
+   "settings": {},
+   "type": "RiverNetwork"
+  }
+ ],
+ "parameters": [],
+ "version": 1
+}
