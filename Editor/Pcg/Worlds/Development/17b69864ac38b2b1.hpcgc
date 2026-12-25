@@ -1,0 +1,132 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 1708720666787230385,
+  "name": "Oakenshire Road / To the inn",
+  "nextPointId": 4,
+  "overrides": {
+    "bumps": {
+      "type": "float",
+      "value": 0.05
+    },
+    "endFade": {
+      "type": "float",
+      "value": 4.0
+    },
+    "growth": {
+      "type": "float",
+      "value": 0.35
+    },
+    "islands": {
+      "type": "float",
+      "value": 0.15
+    },
+    "sink": {
+      "type": "float",
+      "value": 0.06
+    },
+    "spots": {
+      "type": "float",
+      "value": 0.18
+    },
+    "trackOffset": {
+      "type": "float",
+      "value": 0.7
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 1.0
+    },
+    "tracks": {
+      "type": "float",
+      "value": 0.85
+    },
+    "variation": {
+      "type": "float",
+      "value": 0.8
+    },
+    "verge": {
+      "type": "float",
+      "value": 1.8
+    },
+    "wander": {
+      "type": "float",
+      "value": 0.45
+    },
+    "width": {
+      "type": "float",
+      "value": 1.9
+    },
+    "wobble": {
+      "type": "float",
+      "value": 0.7
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 263.6,
+        "y": 1.5687949657440186,
+        "z": 570.8
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 265,
+        "y": -0.2730261981487274,
+        "z": 579
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 266.4,
+        "y": 1.2056845426559448,
+        "z": 587.5
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}
