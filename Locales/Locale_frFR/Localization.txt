@@ -75,6 +75,8 @@ strings =
 	(key = "REALM_SHUTDOWN_CANCELLED", string = "[Système] Arrêt du royaume annulé.")
 	(key = "WORLD_NOTICE_GROUP_FULL", string = "Il n'y a plus de place dans le monde de votre groupe pour le moment. Vous le rejoindrez dès qu'une place se libérera.")
 	(key = "WORLD_NOTICE_MOVE_PAUSED", string = "Vous avez changé de monde trop souvent. Vous rejoindrez votre groupe plus tard.")
+	(key = "WORLD_NOTICE_SERVICES_UNAVAILABLE", string = "Ce n'est pas possible pour le moment. Veuillez réessayer plus tard.")
+	(key = "WORLD_NOTICE_NO_PLACE", string = "Il n'y a pas de place pour vous là-bas pour le moment. Veuillez réessayer plus tard.")
 	(key = "KICK_REASON_REALM_SHUTDOWN", string = "Vous avez été déconnecté car le royaume s'arrête.")
 	(key = "KICK_REASON_ACCOUNT_DELETED", string = "Vous avez été déconnecté car votre compte a été supprimé.")
 	(key = "KICK_REASON_CHARACTER_CHANGED", string = "Vous avez été déconnecté car un administrateur a modifié l'un de vos personnages.\n\nVous pouvez vous reconnecter immédiatement.")
