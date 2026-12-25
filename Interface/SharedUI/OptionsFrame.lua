@@ -697,8 +697,8 @@ OPTIONS_CATEGORIES = {
 				type = "dropdown",
 				labelKey = "OPTIONS_LANGUAGE",
 				tooltipKey = "OPTIONS_TT_LANGUAGE",
+				-- No default here: "Defaults" must not switch a player away from their own language.
 				cvar = "locale",
-				defaultValue = "enUS",
 				needsRestart = true,
 				items = {
 					{ labelKey = "OPTIONS_LOCALE_ENUS", value = "enUS" },
