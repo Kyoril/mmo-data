@@ -12,9 +12,9 @@
  "pointBar": 1.4,
  "bankVariation": 0.5,
  "blend": 7,
- "bedTexture": "Textures/River/T_RiverGravel_C.htex",
+ "bedTexture": "Textures/River/T_RiverSlab_C.htex",
  "siltTexture": "Textures/River/T_RiverSilt_C.htex",
- "shoreTexture": "Textures/Tilesets/Oakenshire_ChurnedDirt_BaseColor.htex",
+ "shoreTexture": "Textures/River/T_RiverGravel_C.htex",
  "tileMaterial": "Models/Terrain/Greenvale_RiverBed.hmi",
  "waterMaterial": "Worlds/Water_River_Clear.hmi",
  "scatter": [
@@ -390,15 +390,18 @@
    "meshes": [
     {
      "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-     "height": 0.23
+     "height": 0.23,
+     "radius": 1.05
     },
     {
      "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-     "height": 0.2
+     "height": 0.2,
+     "radius": 0.65
     },
     {
      "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
      "height": 0.2,
+     "radius": 1.4,
      "weight": 0.8
     }
    ],
@@ -583,15 +586,18 @@
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
@@ -818,15 +824,18 @@
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
@@ -904,7 +913,7 @@
   },
   {
    "name": "steps",
-   "weight": 1,
+   "weight": 1.4,
    "width": 0.9,
    "depth": 0.7,
    "shape": 3.5,
@@ -949,7 +958,7 @@
       0.25,
       30
      ],
-     "density": 2.8,
+     "density": 1.2,
      "spacing": 1.05,
      "scale": [
       0.35,
@@ -1057,15 +1066,18 @@
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
@@ -1095,42 +1107,121 @@
      "foliage": false
     },
     {
-     "name": "cobbles",
+     "name": "stone",
+     "meshes": [
+      {
+       "asset": "Models/River/Stones/RS_Boulder_01.hmsh",
+       "height": 0.95
+      },
+      {
+       "asset": "Models/River/Stones/RS_Boulder_02.hmsh",
+       "height": 0.75
+      },
+      {
+       "asset": "Models/River/Stones/RS_Boulder_03.hmsh",
+       "height": 1.22,
+       "weight": 0.6
+      },
+      {
+       "asset": "Models/River/Stones/RS_Boulder_04.hmsh",
+       "height": 0.54
+      }
+     ],
+     "foliage": false,
+     "collides": true,
+     "cover": 0.1,
+     "sink": 0.36,
+     "tilt": 9,
+     "slope": 1,
+     "depth": [
+      0.2,
+      30
+     ],
+     "density": 2.08,
+     "clump": 0.3,
+     "clumpSize": 9,
+     "taper": 0.35,
+     "spacing": 0.9,
+     "scale": [
+      0.3,
+      0.68
+     ],
+     "shore": [
+      0.3,
+      1000
+     ]
+    },
+    {
+     "name": "loose stones",
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
-     "density": 12,
-     "clump": 0.3,
-     "clumpSize": 6,
-     "cover": 0.06,
-     "sink": 0.45,
+     "density": 15.200000000000001,
+     "clump": 0.22,
+     "clumpSize": 7,
+     "taper": 0.3,
+     "cover": 0.04,
+     "sink": 0.36,
      "slope": 1,
-     "spacing": 0.5,
-     "tilt": 3,
+     "spacing": 0.42,
+     "tilt": 1,
      "foliage": false,
      "depth": [
       0.05,
       30
      ],
      "shore": [
-      -0.4,
+      -0.5,
       1000
      ],
      "scale": [
-      0.7,
-      1.4
+      0.8,
+      1.6
+     ]
+    },
+    {
+     "name": "grass between stones",
+     "meshes": [
+      {
+       "asset": "Models/River/Plants/WP_RiverGrass_01.hmsh",
+       "height": 0.28
+      },
+      {
+       "asset": "Models/River/Plants/WP_RiverGrass_02.hmsh",
+       "height": 0.21,
+       "weight": 0.7
+      }
+     ],
+     "density": 12.8,
+     "clump": 0.62,
+     "clumpSize": 6,
+     "taper": 0.4,
+     "scale": [
+      0.9,
+      1.7
+     ],
+     "align": 0.6,
+     "cover": 0.15,
+     "spacing": 0.1,
+     "slope": 0.6,
+     "depth": [
+      0.3,
+      30
      ]
     }
    ]
@@ -1297,15 +1388,18 @@
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
@@ -1528,15 +1622,18 @@
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
@@ -1570,15 +1667,18 @@
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
@@ -1763,15 +1863,18 @@
      "meshes": [
       {
        "asset": "Models/River/Stones/RS_Cobbles_01.hmsh",
-       "height": 0.23
+       "height": 0.23,
+       "radius": 1.05
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_02.hmsh",
-       "height": 0.2
+       "height": 0.2,
+       "radius": 0.65
       },
       {
        "asset": "Models/River/Stones/RS_Cobbles_03.hmsh",
        "height": 0.2,
+       "radius": 1.4,
        "weight": 0.8
       }
      ],
