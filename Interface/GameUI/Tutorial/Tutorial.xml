@@ -44,7 +44,6 @@
 	</Frame>
 
 	<Frame name="TutorialPanel" inherits="DialogBorderFrame" parent="GameParent" frameLevel="90">
-		<Property name="SoundSet" value="Dialog" />
 		<Property name="Visible" value="False" />
 		<Property name="MousePassThrough" value="true" />
 		<Area>

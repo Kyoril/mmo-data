@@ -235,6 +235,7 @@ function LootFrame_OnLoad(self)
     self:RegisterEvent("LOOT_OPENED", LootFrame_OnLootOpened);
     self:RegisterEvent("LOOT_SLOT_CLEARED", LootFrame_OnLootSlotCleared);
     self:RegisterEvent("LOOT_CLOSED", LootFrame_OnLootClosed);
+    self:RegisterEvent("LOOT_MONEY_CLEARED", function() PlayUISound("COINS"); end);
 end
 
 function LootFrame_OnShow(self)

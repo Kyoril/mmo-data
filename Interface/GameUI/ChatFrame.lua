@@ -638,7 +638,6 @@ end
 function ChatFrame_OnLootMoneyNotify(this, goldAmount)
     local info = ChatTypeInfo["LOOT"];
     ChatFrame:AddMessage(string.format(Localize("LOOT_MONEY_NOTIFY"), ChatFrame_FormatMoney(goldAmount)), info.r, info.g, info.b);
-    PlayUISound("COINS");
 end
 
 function ChatFrame_OnTimePlayedUpdated(this, timePlayedSeconds)

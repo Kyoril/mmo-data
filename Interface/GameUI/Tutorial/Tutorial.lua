@@ -46,6 +46,7 @@ local lastUpdate = 0;
 local enteredAt = nil;
 local shownKey = nil;    -- identifies the hint the panel is filled with
 local shownSince = 0;
+local announcedKey = nil; -- title of the hint that was last heard appearing
 
 -- The frame a hint points at, or nil if there is none on screen right now.
 local function FindTarget(name)
@@ -172,6 +173,12 @@ local function ShowHint(hint, now)
 		shownKey = key;
 		shownSince = now;
 		FillPanel(hint, text);
+
+		-- Not a SoundSet of the panel: it hides behind every blocking window and comes back afterwards.
+		if hint.titleKey ~= announcedKey then
+			announcedKey = hint.titleKey;
+			PlayUISound("DIALOG_SHOW");
+		end
 	end
 
 	local target = FindTarget(hint.target);
