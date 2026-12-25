@@ -536,6 +536,20 @@ OPTIONS_CATEGORIES = {
 			},
 			{
 				type = "dropdown",
+				labelKey = "OPTIONS_PROP_DISTANCE",
+				tooltipKey = "OPTIONS_TT_PROP_DISTANCE",
+				cvar = "gxPropDistance",
+				preset = true,
+				indent = 1,
+				items = {
+					{ labelKey = "OPTIONS_QUALITY_LOW",    value = "0.6", tipKey = "OPTIONS_TT_PROP_DISTANCE_60" },
+					{ labelKey = "OPTIONS_QUALITY_MEDIUM", value = "0.8", tipKey = "OPTIONS_TT_PROP_DISTANCE_80" },
+					{ labelKey = "OPTIONS_QUALITY_HIGH",   value = "1.0", tipKey = "OPTIONS_TT_PROP_DISTANCE_100" },
+					{ labelKey = "OPTIONS_QUALITY_ULTRA",  value = "1.5", tipKey = "OPTIONS_TT_PROP_DISTANCE_150" },
+				},
+			},
+			{
+				type = "dropdown",
 				labelKey = "OPTIONS_DISTANT_TERRAIN",
 				tooltipKey = "OPTIONS_TT_DISTANT_TERRAIN",
 				cvar = "TerrainFarRadius",
