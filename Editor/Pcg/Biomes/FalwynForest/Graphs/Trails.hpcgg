@@ -1,0 +1,52 @@
+{
+  "links": [
+    {
+      "fromNode": 1,
+      "fromPin": "Out",
+      "toNode": 2,
+      "toPin": "In"
+    }
+  ],
+  "name": "Trails",
+  "nextNodeId": 3,
+  "nodes": [
+    {
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 0.0,
+      "id": 1,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "trail"
+        }
+      },
+      "type": "GetControls"
+    },
+    {
+      "comment": "width, look and tileMaterial come from the Trail control",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 0.0,
+      "id": 2,
+      "settings": {
+        "groundTexture": {
+          "type": "string",
+          "value": "Textures/Tilesets/Collision_PoC/Grass_01.htex"
+        },
+        "trailTexture": {
+          "type": "string",
+          "value": "Textures/Tilesets/Oakenshire_ChurnedDirt_BaseColor.htex"
+        },
+        "wornTexture": {
+          "type": "string",
+          "value": "Textures/Tilesets/T_Dirt_01_C.htex"
+        }
+      },
+      "type": "PaintTrail"
+    }
+  ],
+  "parameters": [],
+  "version": 1
+}

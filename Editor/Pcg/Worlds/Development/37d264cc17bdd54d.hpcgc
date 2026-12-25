@@ -1,0 +1,96 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 4022388244929697101,
+  "name": "Old Kings Road / Abbey turning",
+  "nextPointId": 4,
+  "overrides": {
+    "endFade": {
+      "type": "float",
+      "value": 5.0
+    },
+    "trackOffset": {
+      "type": "float",
+      "value": 1.1
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 1.2
+    },
+    "width": {
+      "type": "float",
+      "value": 3.0
+    },
+    "wobble": {
+      "type": "float",
+      "value": 0.699999988079071
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 59.79999923706055,
+        "y": 3.294647693634033,
+        "z": 498.6000061035156
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 59.900001525878906,
+        "y": 3.620541572570801,
+        "z": 493.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 59.0,
+        "y": 3.7897069454193115,
+        "z": 487.5
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}

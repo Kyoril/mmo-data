@@ -1,0 +1,165 @@
+{
+  "defaultTags": [
+    "exclusion",
+    "trail"
+  ],
+  "groups": [
+    {
+      "name": "Trail",
+      "properties": [
+        {
+          "default": {
+            "type": "float",
+            "value": 3.5
+          },
+          "description": "Mean half width of the trodden ground, per side",
+          "enumValues": [],
+          "max": 50.0,
+          "min": 0.0,
+          "name": "width",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 2.0
+          },
+          "description": "Strip beside the trail repainted with grass; covers older paint",
+          "enumValues": [],
+          "max": 50.0,
+          "min": 0.0,
+          "name": "verge",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 6.0
+          },
+          "description": "Distance over which both ends fade out; 0 = round ends",
+          "enumValues": [],
+          "max": 100.0,
+          "min": 0.0,
+          "name": "endFade",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 5.0
+          },
+          "description": "Distance from the centre line kept free of generated content",
+          "enumValues": [],
+          "max": 100.0,
+          "min": 0.0,
+          "name": "clearance",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "string",
+            "value": "Models/Terrain/Oakenshire_Trail.hmi"
+          },
+          "description": "Tile material with the grass, trail and dry dirt layers and the gravel",
+          "enumValues": [],
+          "max": 0.0,
+          "min": 0.0,
+          "name": "tileMaterial",
+          "type": "asset"
+        }
+      ]
+    },
+    {
+      "name": "Look",
+      "properties": [
+        {
+          "default": {
+            "type": "float",
+            "value": 1.0
+          },
+          "description": "Largest distance the edge wanders in or out",
+          "enumValues": [],
+          "max": 20.0,
+          "min": 0.0,
+          "name": "wobble",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 0.85
+          },
+          "description": "Strength of the two trodden tracks; 0 = none",
+          "enumValues": [],
+          "max": 1.0,
+          "min": 0.0,
+          "name": "tracks",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 1.3
+          },
+          "description": "Distance of the tracks from the centre line",
+          "enumValues": [],
+          "max": 20.0,
+          "min": 0.0,
+          "name": "trackOffset",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 1.6
+          },
+          "description": "Width of one track",
+          "enumValues": [],
+          "max": 20.0,
+          "min": 0.0,
+          "name": "trackWidth",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 0.25
+          },
+          "description": "Share of the trail covered by dry spots",
+          "enumValues": [],
+          "max": 1.0,
+          "min": 0.0,
+          "name": "spots",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 0.2
+          },
+          "description": "Share of the trail beside the tracks where grass shows through",
+          "enumValues": [],
+          "max": 1.0,
+          "min": 0.0,
+          "name": "islands",
+          "type": "float"
+        },
+        {
+          "default": {
+            "type": "float",
+            "value": 0.25
+          },
+          "description": "Strength of the thin cover of grass everywhere beside the tracks",
+          "enumValues": [],
+          "max": 1.0,
+          "min": 0.0,
+          "name": "growth",
+          "type": "float"
+        }
+      ]
+    }
+  ],
+  "name": "Trail",
+  "shape": "openSpline",
+  "version": 1
+}
