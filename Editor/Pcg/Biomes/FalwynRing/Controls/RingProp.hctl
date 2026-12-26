@@ -1,0 +1,27 @@
+{
+  "defaultTags": [
+    "ringProp"
+  ],
+  "groups": [
+    {
+      "name": "Settings",
+      "properties": [
+        {
+          "name": "mesh",
+          "type": "asset",
+          "default": {
+            "type": "string",
+            "value": ""
+          },
+          "description": "Model to place",
+          "enumValues": [],
+          "min": 0.0,
+          "max": 0.0
+        }
+      ]
+    }
+  ],
+  "name": "RingProp",
+  "shape": "point",
+  "version": 1
+}
