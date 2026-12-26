@@ -1,0 +1,188 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 15557777838939053036,
+  "name": "Ring road / Seestraße / 3",
+  "nextPointId": 10,
+  "overrides": {
+    "bumps": {
+      "type": "float",
+      "value": 0.10000000149011612
+    },
+    "clearance": {
+      "type": "float",
+      "value": 7.0
+    },
+    "endFade": {
+      "type": "float",
+      "value": 4.0
+    },
+    "shade": {
+      "type": "float",
+      "value": 0.10000000149011612
+    },
+    "sink": {
+      "type": "float",
+      "value": 0.11999999731779099
+    },
+    "verge": {
+      "type": "float",
+      "value": 0.0
+    },
+    "width": {
+      "type": "float",
+      "value": 3.200000047683716
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -575.4199829101563,
+        "y": -0.006291210651397705,
+        "z": 2614.280029296875
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -565.3900146484375,
+        "y": 2.13885235786438,
+        "z": 2627.590087890625
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -558.1400146484375,
+        "y": 2.0479607582092285,
+        "z": 2642.68994140625
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -551.77001953125,
+        "y": 2.079387664794922,
+        "z": 2658.179931640625
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -545.5399780273438,
+        "y": 2.0799560546875,
+        "z": 2673.739990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -539.2899780273438,
+        "y": 2.0285375118255615,
+        "z": 2689.280029296875
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -533.1099853515625,
+        "y": 1.9204938411712646,
+        "z": 2704.860107421875
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -527.0900268554688,
+        "y": 1.763676643371582,
+        "z": 2720.5
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -521.3300170898438,
+        "y": 1.6413578987121582,
+        "z": 2736.22998046875
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}
