@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 18004278926526140316,
+  "name": "Quellwald / Riese 14",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Fern_04.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.8999999761581421
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -492.5,
+    5.180978298187256,
+    -978.5
+  ],
+  "rotation": [
+    0.5807029604911804,
+    0.0,
+    0.8141155242919922,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
