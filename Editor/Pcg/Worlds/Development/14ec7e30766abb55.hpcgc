@@ -1,0 +1,36 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 1507718721872509781,
+  "name": "Grenzwald / Riese 01",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Giant_02.hmsh"
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -277.0,
+    10.9903564453125,
+    -1903.0
+  ],
+  "rotation": [
+    0.8660253882408142,
+    0.0,
+    0.5,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

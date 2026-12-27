@@ -1,0 +1,194 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 14019772936463408819,
+  "name": "Ring waters / Ablauf Rohrsee",
+  "nextPointId": 11,
+  "overrides": {
+    "clearance": {
+      "type": "float",
+      "value": 22.0
+    },
+    "depth": {
+      "type": "float",
+      "value": 3.200000047683716
+    },
+    "seed": {
+      "type": "int",
+      "value": 107
+    },
+    "template": {
+      "type": "string",
+      "value": "Editor/Pcg/Biomes/Rivers/Templates/WillowStream.hriv"
+    },
+    "width": {
+      "type": "float",
+      "value": 13.0
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 13.0,
+        "x": -320.0,
+        "y": 0.11951152980327606,
+        "z": 2500.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 11.039999961853027,
+        "x": -353.79998779296875,
+        "y": 0.15003517270088196,
+        "z": 2502.89990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 10.390000343322754,
+        "x": -387.5,
+        "y": 0.16798920929431915,
+        "z": 2500.300048828125
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 10.140000343322754,
+        "x": -421.3999938964844,
+        "y": 0.17268851399421692,
+        "z": 2498.5
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 10.65999984741211,
+        "x": -455.0,
+        "y": 0.15064048767089844,
+        "z": 2493.5
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 10.8100004196167,
+        "x": -487.70001220703125,
+        "y": 0.12813478708267212,
+        "z": 2484.699951171875
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 11.229999542236328,
+        "x": -519.5999755859375,
+        "y": 0.11152037978172302,
+        "z": 2472.89990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 11.510000228881836,
+        "x": -553.0,
+        "y": 0.10655444115400314,
+        "z": 2469.300048828125
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.380000114440918,
+        "x": -586.5,
+        "y": 0.12000000476837158,
+        "z": 2472.39990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.0,
+        "x": -600.0,
+        "y": 0.12000000476837158,
+        "z": 2470.0
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/Rivers/Controls/RiverCourse.hctl",
+  "version": 1
+}

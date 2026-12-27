@@ -1,0 +1,124 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 15782073112816816836,
+  "name": "Ring road / Platz der Schmiede",
+  "nextPointId": 4,
+  "overrides": {
+    "bumps": {
+      "type": "float",
+      "value": 0.03999999910593033
+    },
+    "clearance": {
+      "type": "float",
+      "value": 0.0
+    },
+    "endFade": {
+      "type": "float",
+      "value": 1.2000000476837158
+    },
+    "growth": {
+      "type": "float",
+      "value": 0.07999999821186066
+    },
+    "shade": {
+      "type": "float",
+      "value": 0.10000000149011612
+    },
+    "sink": {
+      "type": "float",
+      "value": 0.029999999329447746
+    },
+    "spots": {
+      "type": "float",
+      "value": 0.20000000298023224
+    },
+    "trackOffset": {
+      "type": "float",
+      "value": 0.0
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 3.0399999618530273
+    },
+    "verge": {
+      "type": "float",
+      "value": 0.0
+    },
+    "wander": {
+      "type": "float",
+      "value": 0.25
+    },
+    "width": {
+      "type": "float",
+      "value": 3.799999952316284
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 1154.5999755859375,
+        "y": 29.52716636657715,
+        "z": 684.5999755859375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 1157.0,
+        "y": 29.6124324798584,
+        "z": 684.2999877929688
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": 1160.0,
+        "y": 29.701711654663086,
+        "z": 684.9000244140625
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}

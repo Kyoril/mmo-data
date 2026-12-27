@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "RingProps",
+  "nextNodeId": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 0.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "ringProp"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "SpawnMeshes",
+      "comment": "One model per control, exactly where it was put",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 0.0,
+      "settings": {
+        "assetAttribute": {
+          "type": "string",
+          "value": "mesh"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "fromNode": 1,
+      "fromPin": "Out",
+      "toNode": 2,
+      "toPin": "In"
+    }
+  ],
+  "parameters": []
+}

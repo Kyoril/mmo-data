@@ -1,0 +1,52 @@
+{
+  "defaultTags": [
+    "exclusion",
+    "ringField"
+  ],
+  "groups": [
+    {
+      "name": "Settings",
+      "properties": [
+        {
+          "name": "texture",
+          "type": "asset",
+          "default": {
+            "type": "string",
+            "value": "Textures/Tilesets/T_Field_Plowed_C.htex"
+          },
+          "description": "Soil texture",
+          "enumValues": [],
+          "min": 0.0,
+          "max": 0.0
+        },
+        {
+          "name": "tileMaterial",
+          "type": "asset",
+          "default": {
+            "type": "string",
+            "value": "Models/Terrain/Briarwatch_Farmland_Plowed.hmi"
+          },
+          "description": "Tile material that has the soil",
+          "enumValues": [],
+          "min": 0.0,
+          "max": 0.0
+        },
+        {
+          "name": "falloff",
+          "type": "float",
+          "default": {
+            "type": "float",
+            "value": 1.5
+          },
+          "description": "Distance (m) over which the soil fades out",
+          "enumValues": [],
+          "min": 0.0,
+          "max": 20.0
+        }
+      ]
+    }
+  ],
+  "name": "RingField",
+  "shape": "closedLoop",
+  "version": 1
+}

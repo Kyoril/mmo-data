@@ -1,0 +1,36 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 10281396842476555965,
+  "name": "Urwald / Riese 00",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Giant_03.hmsh"
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -613.5,
+    8.758345603942871,
+    -1112.5
+  ],
+  "rotation": [
+    0.9396926164627075,
+    0.0,
+    0.3420201539993286,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

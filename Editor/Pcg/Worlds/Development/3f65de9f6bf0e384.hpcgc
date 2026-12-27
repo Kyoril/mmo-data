@@ -1,0 +1,236 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 4568302173329351556,
+  "name": "Ring road / Pfahlbauten",
+  "nextPointId": 12,
+  "overrides": {
+    "bumps": {
+      "type": "float",
+      "value": 0.10000000149011612
+    },
+    "clearance": {
+      "type": "float",
+      "value": 4.0
+    },
+    "endFade": {
+      "type": "float",
+      "value": 4.0
+    },
+    "growth": {
+      "type": "float",
+      "value": 0.3499999940395355
+    },
+    "shade": {
+      "type": "float",
+      "value": 0.10000000149011612
+    },
+    "sink": {
+      "type": "float",
+      "value": 0.11999999731779099
+    },
+    "spots": {
+      "type": "float",
+      "value": 0.15000000596046448
+    },
+    "trackOffset": {
+      "type": "float",
+      "value": 0.0
+    },
+    "trackWidth": {
+      "type": "float",
+      "value": 1.100000023841858
+    },
+    "verge": {
+      "type": "float",
+      "value": 0.0
+    },
+    "wander": {
+      "type": "float",
+      "value": 1.600000023841858
+    },
+    "width": {
+      "type": "float",
+      "value": 1.5
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -198.6699981689453,
+        "y": 3.980739116668701,
+        "z": 2253.10009765625
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -188.69000244140625,
+        "y": 3.995560646057129,
+        "z": 2264.659912109375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -180.86000061035156,
+        "y": 3.9503724575042725,
+        "z": 2277.739990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -176.58999633789063,
+        "y": 3.7681736946105957,
+        "z": 2292.35009765625
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -175.42999267578125,
+        "y": 3.428341865539551,
+        "z": 2307.56005859375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -176.11000061035156,
+        "y": 2.967594623565674,
+        "z": 2322.81005859375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -178.4499969482422,
+        "y": 2.4740350246429443,
+        "z": 2337.89990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -181.52000427246094,
+        "y": 2.0065786838531494,
+        "z": 2352.8701171875
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -184.16000366210938,
+        "y": 1.6116173267364502,
+        "z": 2367.909912109375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -186.72999572753906,
+        "y": 1.3160736560821533,
+        "z": 2382.969970703125
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 0.0,
+        "x": -189.3300018310547,
+        "y": 1.151345133781433,
+        "z": 2398.030029296875
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynForest/Controls/Trail.hctl",
+  "version": 1
+}

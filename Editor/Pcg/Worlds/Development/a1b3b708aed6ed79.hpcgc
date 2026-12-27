@@ -1,0 +1,236 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 11651857908858547577,
+  "name": "Ring waters / Ablauf Schilfsee",
+  "nextPointId": 14,
+  "overrides": {
+    "clearance": {
+      "type": "float",
+      "value": 23.0
+    },
+    "depth": {
+      "type": "float",
+      "value": 3.4000000953674316
+    },
+    "seed": {
+      "type": "int",
+      "value": 106
+    },
+    "template": {
+      "type": "string",
+      "value": "Editor/Pcg/Biomes/Rivers/Templates/WillowStream.hriv"
+    },
+    "width": {
+      "type": "float",
+      "value": 14.0
+    }
+  },
+  "pointIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "position": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "catmullRom",
+    "points": [
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 14.0,
+        "x": -1000.0,
+        "y": 0.1188267171382904,
+        "z": 2340.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 14.039999961853027,
+        "x": -967.0,
+        "y": 0.11927174031734467,
+        "z": 2347.699951171875
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 13.699999809265137,
+        "x": -933.5,
+        "y": 0.1255461871623993,
+        "z": 2349.5
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.8100004196167,
+        "x": -900.4000244140625,
+        "y": 0.13000231981277466,
+        "z": 2342.10009765625
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.449999809265137,
+        "x": -867.0,
+        "y": 0.13398435711860657,
+        "z": 2345.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.140000343322754,
+        "x": -835.5999755859375,
+        "y": 0.1402982771396637,
+        "z": 2358.10009765625
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.039999961853027,
+        "x": -802.2999877929688,
+        "y": 0.15936195850372314,
+        "z": 2364.0
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 11.899999618530273,
+        "x": -768.2999877929688,
+        "y": 0.18274350464344025,
+        "z": 2365.39990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.130000114440918,
+        "x": -735.9000244140625,
+        "y": 0.2046353965997696,
+        "z": 2356.5
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.350000381469727,
+        "x": -704.7999877929688,
+        "y": 0.20877090096473694,
+        "z": 2343.300048828125
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.579999923706055,
+        "x": -671.2999877929688,
+        "y": 0.35511547327041626,
+        "z": 2347.800048828125
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 12.90999984741211,
+        "x": -637.4000244140625,
+        "y": 0.45284304022789,
+        "z": 2349.39990234375
+      },
+      {
+        "autoTangents": true,
+        "inX": 0.0,
+        "inY": 0.0,
+        "inZ": 0.0,
+        "outX": 0.0,
+        "outY": 0.0,
+        "outZ": 0.0,
+        "width": 13.0,
+        "x": -607.0,
+        "y": -0.504898190498352,
+        "z": 2350.0
+      }
+    ]
+  },
+  "typePath": "Editor/Pcg/Biomes/Rivers/Controls/RiverCourse.hctl",
+  "version": 1
+}
