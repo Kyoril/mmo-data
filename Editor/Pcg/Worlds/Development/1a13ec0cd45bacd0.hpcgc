@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 1879105009390169296,
+  "name": "Turmsee / Riese 29",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Giant_02.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.8500000238418579
+    }
+  },
+  "pointIds": [],
+  "position": [
+    36.0,
+    77.52830505371094,
+    -938.0
+  ],
+  "rotation": [
+    -0.7071067690849304,
+    0.0,
+    0.7071067690849304,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

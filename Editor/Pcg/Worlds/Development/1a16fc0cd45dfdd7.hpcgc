@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 1879967026506497495,
+  "name": "Turmsee / Riese 51",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Slim_04.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.1200000047683716
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -33.79999923706055,
+    84.35049438476563,
+    -948.0
+  ],
+  "rotation": [
+    0.7313537001609802,
+    0.0,
+    0.6819983720779419,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

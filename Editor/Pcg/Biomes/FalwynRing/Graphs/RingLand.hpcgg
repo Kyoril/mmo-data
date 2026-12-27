@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "RingLand",
-  "nextNodeId": 5005,
+  "nextNodeId": 5007,
   "nodes": [
     {
       "id": 1,
@@ -3963,6 +3963,20 @@
       }
     },
     {
+      "id": 5001,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 111000.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "ringWay"
+        }
+      }
+    },
+    {
       "id": 161,
       "type": "GetControls",
       "comment": "",
@@ -4139,6 +4153,24 @@
         "distance": {
           "type": "float",
           "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 5002,
+      "type": "Difference",
+      "comment": "No giant on a way",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 111000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 6.0
         },
         "clearanceAttribute": {
           "type": "string",
@@ -4929,11 +4961,11 @@
       }
     },
     {
-      "id": 5001,
+      "id": 5003,
       "type": "DistanceTo",
       "comment": "Near a giant",
       "debug": false,
-      "editorX": 1560.0,
+      "editorX": 2080.0,
       "editorY": 111000.0,
       "settings": {
         "attributeName": {
@@ -4947,12 +4979,12 @@
       }
     },
     {
-      "id": 5002,
+      "id": 5004,
       "type": "FilterByAttribute",
       "comment": "",
       "debug": false,
-      "editorX": 1820.0,
-      "editorY": 111000.0,
+      "editorX": 0.0,
+      "editorY": 111200.0,
       "settings": {
         "attribute": {
           "type": "string",
@@ -5155,12 +5187,12 @@
       }
     },
     {
-      "id": 5003,
+      "id": 5005,
       "type": "DistanceTo",
       "comment": "In the lee of a giant",
       "debug": false,
-      "editorX": 2080.0,
-      "editorY": 111000.0,
+      "editorX": 260.0,
+      "editorY": 111200.0,
       "settings": {
         "attributeName": {
           "type": "string",
@@ -5173,11 +5205,11 @@
       }
     },
     {
-      "id": 5004,
+      "id": 5006,
       "type": "FilterByAttribute",
       "comment": "",
       "debug": false,
-      "editorX": 0.0,
+      "editorX": 520.0,
       "editorY": 111200.0,
       "settings": {
         "attribute": {
@@ -9455,6 +9487,24 @@
       "toPin": "Subtract"
     },
     {
+      "fromNode": 170,
+      "fromPin": "Out",
+      "toNode": 5002,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 160,
+      "fromPin": "Out",
+      "toNode": 5002,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 5001,
+      "fromPin": "Out",
+      "toNode": 5002,
+      "toPin": "Subtract"
+    },
+    {
       "fromNode": 159,
       "fromPin": "Out",
       "toNode": 171,
@@ -9521,6 +9571,12 @@
       "toPin": "Subtract"
     },
     {
+      "fromNode": 5001,
+      "fromPin": "Out",
+      "toNode": 179,
+      "toPin": "Subtract"
+    },
+    {
       "fromNode": 159,
       "fromPin": "Out",
       "toNode": 180,
@@ -9575,6 +9631,12 @@
       "toPin": "Subtract"
     },
     {
+      "fromNode": 5001,
+      "fromPin": "Out",
+      "toNode": 187,
+      "toPin": "Subtract"
+    },
+    {
       "fromNode": 187,
       "fromPin": "Out",
       "toNode": 188,
@@ -9587,7 +9649,7 @@
       "toPin": "Subtract"
     },
     {
-      "fromNode": 170,
+      "fromNode": 5002,
       "fromPin": "Out",
       "toNode": 189,
       "toPin": "In"
@@ -9623,7 +9685,7 @@
       "toPin": "In"
     },
     {
-      "fromNode": 170,
+      "fromNode": 5002,
       "fromPin": "Out",
       "toNode": 195,
       "toPin": "In"
@@ -9691,29 +9753,29 @@
     {
       "fromNode": 205,
       "fromPin": "Out",
-      "toNode": 5001,
+      "toNode": 5003,
       "toPin": "In"
     },
     {
       "fromNode": 192,
       "fromPin": "Out",
-      "toNode": 5001,
+      "toNode": 5003,
       "toPin": "Target"
     },
     {
       "fromNode": 200,
       "fromPin": "Out",
-      "toNode": 5001,
+      "toNode": 5003,
       "toPin": "Target"
     },
     {
-      "fromNode": 5001,
+      "fromNode": 5003,
       "fromPin": "Out",
-      "toNode": 5002,
+      "toNode": 5004,
       "toPin": "In"
     },
     {
-      "fromNode": 5002,
+      "fromNode": 5004,
       "fromPin": "Out",
       "toNode": 206,
       "toPin": "In"
@@ -9757,29 +9819,29 @@
     {
       "fromNode": 212,
       "fromPin": "Out",
-      "toNode": 5003,
+      "toNode": 5005,
       "toPin": "In"
     },
     {
       "fromNode": 192,
       "fromPin": "Out",
-      "toNode": 5003,
+      "toNode": 5005,
       "toPin": "Target"
     },
     {
       "fromNode": 200,
       "fromPin": "Out",
-      "toNode": 5003,
+      "toNode": 5005,
       "toPin": "Target"
     },
     {
-      "fromNode": 5003,
+      "fromNode": 5005,
       "fromPin": "Out",
-      "toNode": 5004,
+      "toNode": 5006,
       "toPin": "In"
     },
     {
-      "fromNode": 5004,
+      "fromNode": 5006,
       "fromPin": "Out",
       "toNode": 213,
       "toPin": "In"
@@ -10026,6 +10088,12 @@
     },
     {
       "fromNode": 160,
+      "fromPin": "Out",
+      "toNode": 251,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 5001,
       "fromPin": "Out",
       "toNode": 251,
       "toPin": "Subtract"

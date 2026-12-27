@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 1879958230413471807,
+  "name": "Turmsee / Riese 59",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Nordwald/Spruce_Young_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.8700000047683716
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -27.899999618530273,
+    89.01642608642578,
+    -935.2000122070313
+  ],
+  "rotation": [
+    -0.008726648986339569,
+    0.0,
+    0.9999619126319885,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

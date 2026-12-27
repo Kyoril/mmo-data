@@ -609,7 +609,7 @@
    "type": "GetControls"
   },
   {
-   "comment": "Everything that keeps scatter out",
+   "comment": "Everything that keeps scatter out. Not the glades: they take old groves out of the composed pieces next door, and their soft edge would thin this wood out for 45 m",
    "debug": false,
    "editorX": 0.0,
    "editorY": 1200.0,
@@ -618,6 +618,10 @@
     "tags": {
      "type": "string",
      "value": "exclusion"
+    },
+    "excludeTags": {
+     "type": "string",
+     "value": "glade"
     }
    },
    "type": "GetControls"

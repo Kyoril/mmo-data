@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 1879957130901843596,
+  "name": "Turmsee / Riese 58",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/Trees/SM_Tree_05.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.340000033378601
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -32.20000076293945,
+    87.11546325683594,
+    -939.9000244140625
+  ],
+  "rotation": [
+    0.6018150448799133,
+    0.0,
+    0.7986355423927307,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
