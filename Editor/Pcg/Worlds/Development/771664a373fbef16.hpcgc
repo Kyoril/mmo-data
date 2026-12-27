@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 8581156793189396246,
+  "name": "Bergpfad / Riese 18",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Giant_04.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.8500000238418579
+    }
+  },
+  "pointIds": [],
+  "position": [
+    172.0,
+    66.12245178222656,
+    -874.0
+  ],
+  "rotation": [
+    -0.3420201241970062,
+    0.0,
+    0.9396926164627075,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
