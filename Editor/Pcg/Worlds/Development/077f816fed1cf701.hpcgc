@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 540292798027200257,
+  "name": "Seewald / Riese 20",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Slim_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.2000000476837158
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -438.0,
+    2.6820406913757324,
+    -1583.0
+  ],
+  "rotation": [
+    0.9848077297210693,
+    0.0,
+    0.1736481934785843,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

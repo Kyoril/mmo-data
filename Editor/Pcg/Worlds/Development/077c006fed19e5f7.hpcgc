@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 539306536096884215,
+  "name": "Seewald / Riese 35",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Nordwald/Spruce_Young_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.2999999523162842
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -461.0,
+    3.9081993103027344,
+    -1580.5999755859375
+  ],
+  "rotation": [
+    0.17364810407161713,
+    0.0,
+    0.9848077893257141,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

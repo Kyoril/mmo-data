@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "RingLand",
-  "nextNodeId": 325,
+  "nextNodeId": 326,
   "nodes": [
     {
       "id": 1,
@@ -7950,10 +7950,32 @@
     },
     {
       "id": 324,
+      "type": "AttributeMath",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 7200.0,
+      "settings": {
+        "target": {
+          "type": "string",
+          "value": "scale"
+        },
+        "op": {
+          "type": "string",
+          "value": "mul"
+        },
+        "operand": {
+          "type": "string",
+          "value": "size"
+        }
+      }
+    },
+    {
+      "id": 325,
       "type": "SpawnMeshes",
       "comment": "Single trees set by hand",
       "debug": false,
-      "editorX": 0.0,
+      "editorX": 260.0,
       "editorY": 7200.0,
       "settings": {
         "assetAttribute": {
@@ -9968,6 +9990,12 @@
       "fromNode": 323,
       "fromPin": "Out",
       "toNode": 324,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 324,
+      "fromPin": "Out",
+      "toNode": 325,
       "toPin": "In"
     }
   ],

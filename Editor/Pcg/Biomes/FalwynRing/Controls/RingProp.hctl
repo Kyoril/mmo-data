@@ -17,6 +17,18 @@
           "enumValues": [],
           "min": 0.0,
           "max": 0.0
+        },
+        {
+          "name": "size",
+          "type": "float",
+          "default": {
+            "type": "float",
+            "value": 1.0
+          },
+          "description": "Scale of the model",
+          "enumValues": [],
+          "min": 0.0,
+          "max": 0.0
         }
       ]
     }
