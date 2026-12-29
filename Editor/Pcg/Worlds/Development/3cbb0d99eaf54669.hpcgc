@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 4376106417643669097,
+  "name": "Kornland / Baum 63",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Kornland/Oak_Old_02.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.1799999475479126
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -1250.0,
+    12.596607208251953,
+    1100.0
+  ],
+  "rotation": [
+    -0.02617708221077919,
+    0.0,
+    0.9996573328971863,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
