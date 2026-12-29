@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 9524298548680157110,
+  "name": "Meres / Baum 36",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Seenland/Alder_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.0499999523162842
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -600.0,
+    0.2254590392112732,
+    2386.0
+  ],
+  "rotation": [
+    0.41469326615333557,
+    0.0,
+    0.9099612832069397,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

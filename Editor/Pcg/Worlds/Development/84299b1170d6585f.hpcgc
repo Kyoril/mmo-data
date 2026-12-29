@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 9523313386261469279,
+  "name": "Meres / Baum 44",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Seenland/Willow_03.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.0
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -5.0,
+    0.12510067224502563,
+    2506.0
+  ],
+  "rotation": [
+    0.649448037147522,
+    0.0,
+    0.760405957698822,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

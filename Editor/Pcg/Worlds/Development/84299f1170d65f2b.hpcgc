@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 9523317784307982123,
+  "name": "Meres / Baum 48",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Windschatten/Pine_Wind_03.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.800000011920929
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -322.3999938964844,
+    5.509467124938965,
+    2091.0
+  ],
+  "rotation": [
+    0.6626200079917908,
+    0.0,
+    0.7489557266235352,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
