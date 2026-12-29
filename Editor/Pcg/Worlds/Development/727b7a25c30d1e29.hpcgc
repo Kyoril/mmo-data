@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 8249321445063990825,
+  "name": "Schilfsee / Baum 13",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Seenland/Willow_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.949999988079071
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -1122.0,
+    -0.062245771288871765,
+    2322.0
+  ],
+  "rotation": [
+    -0.7716245651245117,
+    0.0,
+    0.6360782384872437,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

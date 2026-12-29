@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 8251154330947840112,
+  "name": "Schilfsee / Baum 36",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Windschatten/Pine_Wind_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.100000023841858
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -1118.0,
+    3.1278793811798096,
+    2110.0
+  ],
+  "rotation": [
+    -0.9366722702980042,
+    0.0,
+    0.3502071797847748,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
