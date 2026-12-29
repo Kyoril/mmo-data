@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 12433191963495679896,
+  "name": "Kornland Mitte / Baum 01",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Kornland/Oak_Old_02.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.350000023841858
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -1754.0,
+    23.69171905517578,
+    951.0
+  ],
+  "rotation": [
+    0.4999999701976776,
+    0.0,
+    0.866025447845459,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
