@@ -315,7 +315,23 @@ local function UpdateBuyButtons()
     end
 end
 
--- Shows the rows from an offset on. The mouse may be over another item now, so the tooltip follows.
+-- Rebuilds the tooltip of the button the mouse rests on: it may stand for another slot, or its slot hold another
+-- item. The engine does not enter a button again that stays under the mouse. Other windows keep their tooltips.
+local function RefreshTooltip()
+    for _, buttons in ipairs({ itemButtons, bagButtons }) do
+        for _, button in ipairs(buttons) do
+            if button:IsHovered() then
+                GameTooltip:Hide();
+                if button:IsVisible() then
+                    InventoryItemButton_OnEnter(button);
+                end
+                return;
+            end
+        end
+    end
+end
+
+-- Shows the rows from an offset on.
 local function ScrollTo(offset)
     if offset == scrollOffset then
         return;
@@ -323,14 +339,7 @@ local function ScrollTo(offset)
 
     scrollOffset = offset;
     PlaceRows();
-
-    GameTooltip:Hide();
-    for _, button in ipairs(itemButtons) do
-        if button:IsVisible() and button:IsHovered() then
-            InventoryItemButton_OnEnter(button);
-            break;
-        end
-    end
+    RefreshTooltip();
 end
 
 -- Scrolls so that a row is the first visible one, 0 being the top.
@@ -365,6 +374,8 @@ function InventoryFrame_UpdateSlots()
     if movedPosition then
         MoveWindowTo(movedPosition.left, movedPosition.top, width, height);
     end
+
+    RefreshTooltip();
 end
 
 local function CreateSlotButton()
@@ -432,6 +443,11 @@ function InventoryFrame_Load(this)
     -- A bag that is put in, taken out or replaced changes the equipment, a bought slot the number of slots.
     this:RegisterEvent("EQUIPMENT_CHANGED", InventoryFrame_UpdateSlots);
     this:RegisterEvent("BAG_SLOTS_CHANGED", InventoryFrame_UpdateSlots);
+
+    -- The buttons read their item every frame, only the tooltip has to be told: about the backpack, and about items
+    -- that change, disappear or move inside a bag.
+    this:RegisterEvent("INVENTORY_CHANGED", RefreshTooltip);
+    this:RegisterEvent("ITEM_COUNT_CHANGED", RefreshTooltip);
 
 	InventoryFrame:GetChild(0):GetChild(0):SetClickedHandler(ToggleInventory);
 	AddMenuBarButton("Interface/GameUI/Alestia/MenuIcons/Inventory.htex", ToggleInventory, "MENUBAR_TOOLTIP_INVENTORY", "TOGGLEINVENTORY");

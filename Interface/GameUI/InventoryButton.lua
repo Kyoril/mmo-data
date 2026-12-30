@@ -33,7 +33,25 @@ function InventoryItemButton_EnableQualityBorder(this)
     this:SetProperty("QualityBorder", "true");
 end
 
+-- The slot each mouse button was pressed on. The release goes to the pressed frame, which can stand for another slot
+-- by then: the inventory and the bank give their buttons other slots when they scroll or the bags change.
+local MOUSE_BUTTON_NAMES = { [1] = "LEFT", [2] = "RIGHT" };
+local pressedSlots = {};
+
+local function InventoryItemButton_OnMouseDown(this, button)
+    local name = MOUSE_BUTTON_NAMES[button];
+    if name then
+        pressedSlots[name] = this.id;
+    end
+end
+
+local function HasSlotChangedSincePress(this, button)
+    local slot = pressedSlots[button];
+    return slot ~= nil and slot ~= this.id;
+end
+
 function InventoryItemButton_OnLoad(this)
+    this:SetOnMouseDownHandler(InventoryItemButton_OnMouseDown);
     this:SetOnEnterHandler(InventoryItemButton_OnEnter);
     this:SetOnLeaveHandler(ActionButton_OnLeave);
     this:SetClickedHandler(InventoryItemButton_OnClick);
@@ -41,6 +59,9 @@ function InventoryItemButton_OnLoad(this)
 end
 
 function InventoryItemButton_OnDrag(this, button, position)
+    if HasSlotChangedSincePress(this, button) then
+        return;
+    end
     PickupContainerItem(this.id);
 end
 
@@ -105,6 +126,10 @@ function InventoryItemButton_OnEnter(this)
 end
 
 function InventoryItemButton_OnClick(this, button)
+    if HasSlotChangedSincePress(this, button) then
+        return;
+    end
+
     if (button == "LEFT") then        
         if (IsShiftKeyDown()) then
             local item = GetInventorySlotItem("player", this.id);
