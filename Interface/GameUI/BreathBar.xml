@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
+	<Script file="BreathBar.lua" />
+
+	<!-- Breath of the own character: a slim bar in the upper middle of the screen, shown while the
+	     character is under water and until its breath is full again. -->
+	<Frame name="BreathBar" type="ProgressBar" parent="GameParent">
+		<Property name="FillMaterial" value="Interface/ProgressFill.hmat" />
+		<Property name="FillMaterialTint" value="FF3F8FE0" />
+		<Property name="SmoothSpeed" value="10" />
+		<Property name="Progress" value="1" />
+		<Property name="Text" value="BREATH" />
+		<Property name="Font" value="ExperienceHudFont" />
+		<Property name="Visible" value="False" />
+
+		<Area>
+			<Size><AbsDimension x="480" y="32" /></Size>
+			<Anchor point="H_CENTER" />
+			<Anchor point="TOP" offset="300" />
+		</Area>
+
+		<Visual inherits="ThemePlayerExperienceBarVisual" />
+
+		<Scripts>
+			<OnLoad>
+				return function(this)
+					BreathBar_OnLoad(this);
+				end
+			</OnLoad>
+			<OnUpdate>
+				return function(this, elapsed)
+					BreathBar_OnUpdate(this, elapsed);
+				end
+			</OnUpdate>
+		</Scripts>
+	</Frame>
+</UiLayout>
