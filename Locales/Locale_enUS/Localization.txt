@@ -1003,6 +1003,9 @@ strings =
 	(key = "COMBAT_BLOCKED", string = "Blocked")
 
 	(key = "COMBAT_BLOCKED_SUFFIX", string = "blocked")
+	(key = "COMBAT_DODGED", string = "DODGED")
+	(key = "COMBAT_PARRIED", string = "PARRIED")
+	(key = "COMBAT_MISSED", string = "MISSED")
 	
 	(key = "DAMAGE_METER_TITLE", string = "Damage Meter")
 	(key = "DAMAGE_METER_VIEW_CURRENT", string = "Current data")
