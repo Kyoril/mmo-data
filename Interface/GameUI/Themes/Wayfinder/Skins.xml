@@ -1112,6 +1112,64 @@
 		</Visual>
 	</Frame>
 	<!-- Tutorial/Tutorial.xml: TutorialOutline -->
+	<!-- InventoryFrame.xml: headings, the text about realm bags and the button that buys a bag slot -->
+	<Frame name="WayfinderInventorySectionTitleSkin">
+		<Visual>
+			<ImagerySection name="Title">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="485D6871">
+					<Area><Inset left="4" right="4" top="38" bottom="8" /></Area>
+				</ImageComponent>
+				<TextComponent color="FFDFBF85" horzAlign="LEFT" vertAlign="BOTTOM">
+					<Area><Inset left="6" bottom="15" /></Area>
+				</TextComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Title" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="WayfinderInventoryHintSkin">
+		<Visual>
+			<ImagerySection name="Text">
+				<TextComponent color="FFB9B4A6" horzAlign="LEFT" vertAlign="CENTER">
+					<Area><Inset left="16" right="8" /></Area>
+				</TextComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="WayfinderInventoryBuyBagSlotSkin">
+		<Visual>
+			<ImagerySection name="NormalFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<ImageComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/GlyphPlus.htex" tint="FFE4C38A">
+					<Area><Inset all="26" /></Area>
+				</ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="HoveredFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6C6BBA6" />
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/Selection.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F0FFE0AA" />
+				<ImageComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/GlyphPlus.htex" tint="FFFFE9BC">
+					<Area><Inset all="26" /></Area>
+				</ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="PushedFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="F6A09888" />
+				<ImageComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/GlyphPlus.htex" tint="FFB0935F">
+					<Area><Inset all="26" /></Area>
+				</ImageComponent>
+			</ImagerySection>
+			<ImagerySection name="DisabledFace">
+				<BorderComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/SocketRim.htex" borderSize="12" leftSize="32" rightSize="32" topSize="32" bottomSize="32" tint="A0A09888" />
+				<ImageComponent texture="Interface/GameUI/Themes/Wayfinder/Textures/GlyphPlus.htex" tint="FF5C6064">
+					<Area><Inset all="26" /></Area>
+				</ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFace" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFace" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFace" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFace" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
 	<Frame name="WayfinderTutorialOutlineSkin">
 		<Visual>
 			<ImagerySection name="Outline">

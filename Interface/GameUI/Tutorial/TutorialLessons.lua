@@ -23,7 +23,6 @@ local SPELL_DASH = 1437;
 
 local CLASS_UNLOCK_LEVEL = 5;       -- from here on the class trainers offer to teach another class
 local REST_BELOW_HEALTH = 0.5;
-local FIRST_BAG_CONTAINER = 19;      -- slot ids of bag contents, see InventoryFrame.lua
 local ACTION_BUTTON_COUNT = 24;
 local UPGRADE_CHECK_INTERVAL = 1000; -- ms
 
@@ -73,19 +72,10 @@ end
 
 local function HasUpgradeInBags()
 	local player = Player();
-	local function IsUpgradeAt(slot)
-		local item = GetInventorySlotItem("player", slot);
-		return item ~= nil and IsUpgrade(player, item);
-	end
-
-	for index = 0, NUM_BACKPACK_SLOTS - 1 do
-		if IsUpgradeAt(GetBackpackSlot(index)) then
-			return true;
-		end
-	end
-	for bag = 0, NUM_BAG_SLOTS - 1 do
-		for index = 0, GetContainerNumSlots(bag) - 1 do
-			if IsUpgradeAt((FIRST_BAG_CONTAINER + bag) * 256 + index) then
+	for _, section in ipairs({ BAG_SLOT_CHARACTER, BAG_SLOT_REALM }) do
+		for _, slot in ipairs(InventoryFrame_GetItemSlots(section)) do
+			local item = GetInventorySlotItem("player", slot);
+			if item and IsUpgrade(player, item) then
 				return true;
 			end
 		end

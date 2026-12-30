@@ -261,7 +261,8 @@ function GameTooltip_AddDualLine(leftText, rightText, leftColor, rightColor, rol
     end
 end
 
-function GameTooltip_SetMoney(money)
+-- labelKey names the sum, by default as the price a vendor pays.
+function GameTooltip_SetMoney(money, labelKey)
     local tooltip = _G[tooltipTarget.frame];
     local moneyFrame = _G[tooltipTarget.money];
 
@@ -269,6 +270,7 @@ function GameTooltip_SetMoney(money)
 
     RefreshMoneyFrame(tooltipTarget.money, money, false, false, true);
     moneyFrame:Show();
+    _G[tooltipTarget.moneyText]:SetText(Localize(labelKey or "SELL_PRICE"));
     _G[tooltipTarget.moneyText]:Show();
 
     tooltip:SetHeight(TooltipHeight);
