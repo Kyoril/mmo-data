@@ -1,12 +1,15 @@
--- In-game bug reporter.
+-- In-game feedback: ideas and wishes first, problems second.
+--
+-- The window has a switch for the two kinds. It always opens on "wish", because the invitation to
+-- say what one would like is the point of it. The internal names still say "bug report".
 --
 -- Self-contained UI module: GameUI.toc loads it through one line (BugReporter/BugReporter.toc),
 -- and without that line nothing here exists, including the F6 key binding.
 --
 -- It remembers what the game tooltip currently shows by wrapping the global tooltip functions,
--- so pressing the report key while a tooltip is open files a report about exactly that item,
--- spell, creature, aura or world object. With the quest log or a quest dialog open it reports the
--- quest; otherwise it opens a generic report. Everything is gated on the BUG_REPORT subsystem,
+-- so pressing the feedback key while a tooltip is open files feedback about exactly that item,
+-- spell, creature, aura or world object. With the quest log or a quest dialog open it is about the
+-- quest; otherwise it is general feedback. Everything is gated on the BUG_REPORT subsystem,
 -- which the server announces (and may switch off at any time).
 
 local BUGREPORT_SUBSYSTEM = "BUG_REPORT";
@@ -16,12 +19,17 @@ local BUGREPORT_RESPONSE_TIMEOUT = 10.0;
 local BUGREPORT_ICON = "Interface/GameUI/BugReporter/BugReport.htex";
 local BUGREPORT_QUEST_ICON = "Interface/GameUI/Alestia/MenuIcons/Quests.htex";
 local BUGREPORT_HINT_COLOR = "FF8FA8C8";
+-- Kinds as SubmitBugReport knows them.
+local BUGREPORT_KIND_WISH = "wish";
+local BUGREPORT_KIND_PROBLEM = "problem";
 
 BugReporter = {
 	-- What the game tooltip currently shows: { type, id, guid, name, icon } or nil.
 	tooltipSubject = nil,
-	-- What the open dialog reports.
+	-- What the open dialog is about.
 	dialogSubject = nil,
+	-- Whether the open dialog sends a wish or a problem.
+	kind = BUGREPORT_KIND_WISH,
 	available = false,
 	waitingForResult = false,
 	waitTime = 0,
@@ -45,9 +53,9 @@ local function BugReporter_GetKeyName()
 	return nil;
 end
 
--- Each subject type has its own prompt so translations can use the right grammatical gender.
-local function BugReporter_Prompt(subjectType)
-	return Localize("BUGREPORT_PROMPT_" .. string.upper(subjectType));
+-- Each kind and subject type has its own prompt so translations can use the right grammatical gender.
+local function BugReporter_Prompt(kind, subjectType)
+	return Localize("BUGREPORT_PROMPT_" .. string.upper(kind) .. "_" .. string.upper(subjectType));
 end
 
 -- Number of characters (not bytes) in a UTF-8 string.
@@ -227,7 +235,26 @@ local function BugReportFrame_UpdateCounter()
 	BugReportCounter:SetText(string.format(Localize("BUGREPORT_COUNTER"), length, BUGREPORT_MAX_CHARACTERS));
 end
 
--- Opens the dialog for a subject, or a generic report when subject is nil.
+local function BugReportFrame_UpdateKind()
+	local subject = BugReporter.dialogSubject;
+
+	BugReportWishButton:SetChecked(BugReporter.kind == BUGREPORT_KIND_WISH);
+	BugReportProblemButton:SetChecked(BugReporter.kind == BUGREPORT_KIND_PROBLEM);
+	BugReportPrompt:SetText(BugReporter_Prompt(BugReporter.kind, subject ~= nil and subject.type or "generic"));
+end
+
+-- Switches between wish and problem. Only the question changes: what was typed so far stays.
+function BugReportFrame_SelectKind(kind)
+	-- The entry on its way keeps its kind; the buttons are redrawn because a click toggles them.
+	if (not BugReporter.waitingForResult) then
+		BugReporter.kind = kind;
+	end
+
+	BugReportFrame_UpdateKind();
+	BugReportCommentField:CaptureInput();
+end
+
+-- Opens the dialog for a subject, or for general feedback when subject is nil.
 function BugReporter_Open(subject)
 	if (not BugReporter_IsAvailable()) then
 		return;
@@ -235,17 +262,17 @@ function BugReporter_Open(subject)
 
 	BugReporter.dialogSubject = subject;
 	BugReporter.waitingForResult = false;
+	BugReporter.kind = BUGREPORT_KIND_WISH;
 
 	if (subject ~= nil) then
 		BugReportTitleBar:SetText(string.format(Localize("BUGREPORT_TITLE_SUBJECT"), subject.name or ""));
-		BugReportPrompt:SetText(BugReporter_Prompt(subject.type));
 		BugReportSubjectIcon:SetProperty("Icon", subject.icon or BUGREPORT_ICON);
 	else
 		BugReportTitleBar:SetText(Localize("BUGREPORT_TITLE"));
-		BugReportPrompt:SetText(BugReporter_Prompt("generic"));
 		BugReportSubjectIcon:SetProperty("Icon", BUGREPORT_ICON);
 	end
 
+	BugReportFrame_UpdateKind();
 	BugReportCommentField:SetText("");
 	BugReportFrame_SetStatus(nil);
 	BugReportFrame_UpdateCounter();
@@ -259,7 +286,7 @@ function BugReportFrame_Close()
 	BugReportFrame:Hide();
 end
 
--- Report key: the tooltip's subject, the open quest, or a generic report.
+-- Feedback key: the tooltip's subject, the open quest, or general feedback.
 function BugReporter_OnKey()
 	if (not BugReporter_IsAvailable()) then
 		return;
@@ -285,9 +312,9 @@ function BugReportFrame_Submit()
 	local subject = BugReporter.dialogSubject;
 	local sent;
 	if (subject ~= nil) then
-		sent = SubmitBugReport(subject.type, subject.id or 0, subject.guid or "0", subject.name or "", comment);
+		sent = SubmitBugReport(BugReporter.kind, subject.type, subject.id or 0, subject.guid or "0", subject.name or "", comment);
 	else
-		sent = SubmitBugReport("generic", 0, "0", "", comment);
+		sent = SubmitBugReport(BugReporter.kind, "generic", 0, "0", "", comment);
 	end
 
 	if (not sent) then
@@ -344,7 +371,7 @@ local function BugReporter_OnResult(self, result)
 
 	if (result == "ACCEPTED") then
 		BugReportFrame_Close();
-		ChatFrame:AddMessage(Localize("BUGREPORT_RESULT_ACCEPTED"), 0.4, 0.8, 1.0);
+		ChatFrame:AddMessage(Localize("BUGREPORT_RESULT_ACCEPTED_" .. string.upper(BugReporter.kind)), 0.4, 0.8, 1.0);
 		return;
 	end
 
@@ -400,8 +427,9 @@ function BugReporterMenuButton_OnEnter(self)
 
 	GameTooltip_Clear();
 	GameTooltip_AddLine(Localize("BUGREPORT_HELP_TITLE"), TOOLTIP_LINE_LEFT, "FFFFFFFF");
-	GameTooltip_AddLine(string.format(Localize("BUGREPORT_HELP_KEYBIND"), key), TOOLTIP_LINE_LEFT, "FFFFD100");
+	GameTooltip_AddLine(Localize("BUGREPORT_HELP_WISH"), TOOLTIP_LINE_LEFT, "FFFFD100");
 	GameTooltip_AddLine(Localize("BUGREPORT_HELP_PROVIDE"), TOOLTIP_LINE_LEFT, "FFFFD100");
+	GameTooltip_AddLine(string.format(Localize("BUGREPORT_HELP_KEYBIND"), key), TOOLTIP_LINE_LEFT, "FFFFD100");
 	GameTooltip_AddLine(Localize("BUGREPORT_HELP_COLLECTED"), TOOLTIP_LINE_LEFT, "FFFFD100");
 	GameTooltip:ClearAnchors();
 	GameTooltip:SetAnchor(AnchorPoint.BOTTOM, AnchorPoint.TOP, self, -16);

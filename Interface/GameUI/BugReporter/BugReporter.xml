@@ -14,7 +14,7 @@
 		</Area>
 	</Frame>
 
-	<!-- The bug report dialog: generic, or about one item / spell / creature / quest / aura / object. -->
+	<!-- The feedback dialog: general, or about one item / spell / creature / quest / aura / object. -->
 	<Frame name="BugReportFrame" parent="GameParent" renderer="DefaultRenderer">
 		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
@@ -22,7 +22,7 @@
 		<Visual inherits="ThemeBugReportFrameVisual" />
 
 		<Area>
-			<Size><AbsDimension x="1200" y="1000" /></Size>
+			<Size><AbsDimension x="1200" y="1100" /></Size>
 			<Anchor point="H_CENTER" />
 			<Anchor point="V_CENTER" offset="-80" />
 		</Area>
@@ -37,16 +37,49 @@
 			</Area>
 		</Frame>
 
-		<Frame name="BugReportSubjectIcon" inherits="BugReportIconTemplate">
+		<!-- The switch: an idea or wish (always the start), or a problem. -->
+		<Frame name="BugReportWishButton" inherits="MailFrameTabButtonTemplate">
+			<Property name="Text" value="BUGREPORT_KIND_WISH" />
 			<Area>
 				<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="BugReportTitleBar" offset="24" />
+				<Anchor point="LEFT" offset="48" />
+				<Size><AbsDimension x="544" y="76" /></Size>
+			</Area>
+			<Scripts>
+				<OnClick>
+					return function(this)
+						BugReportFrame_SelectKind("wish");
+					end
+				</OnClick>
+			</Scripts>
+		</Frame>
+
+		<Frame name="BugReportProblemButton" inherits="MailFrameTabButtonTemplate">
+			<Property name="Text" value="BUGREPORT_KIND_PROBLEM" />
+			<Area>
+				<Anchor point="TOP" relativeTo="BugReportWishButton" />
+				<Anchor point="RIGHT" offset="-48" />
+				<Size><AbsDimension x="544" y="76" /></Size>
+			</Area>
+			<Scripts>
+				<OnClick>
+					return function(this)
+						BugReportFrame_SelectKind("problem");
+					end
+				</OnClick>
+			</Scripts>
+		</Frame>
+
+		<Frame name="BugReportSubjectIcon" inherits="BugReportIconTemplate">
+			<Area>
+				<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="BugReportWishButton" offset="24" />
 				<Anchor point="LEFT" offset="48" />
 				<Size><AbsDimension x="128" y="128" /></Size>
 			</Area>
 		</Frame>
 
 		<Frame name="BugReportPrompt" inherits="TextSmall">
-			<Property name="Text" value="BUGREPORT_PROMPT_GENERIC" />
+			<Property name="Text" value="BUGREPORT_PROMPT_WISH_GENERIC" />
 			<Property name="VertAlign" value="CENTER" />
 			<Area>
 				<Anchor point="TOP" relativeTo="BugReportSubjectIcon" />
@@ -137,7 +170,7 @@
 		</Scripts>
 	</Frame>
 
-	<!-- "Report" button in the quest log footer, next to Abandon. -->
+	<!-- "Feedback" button in the quest log footer, next to Abandon. -->
 	<Frame name="QuestLogReportButton" inherits="GlueButton" parent="QuestLogFooter">
 		<Property name="Text" value="BUGREPORT_REPORT_QUEST" />
 		<Area>

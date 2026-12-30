@@ -420,6 +420,8 @@ local function SetupRemainingWindows()
 	end
 	WayfinderLevelXP:CopyVisuals(VigorBar);
 	VigorBar:SetProperty("Font", "WayfinderXPFont");
+	WayfinderLevelXP:CopyVisuals(BreathBar);
+	BreathBar:SetProperty("Font", "WayfinderXPFont");
 end
 
 -- The one dialog all prompts share (invitations, destroying items, splitting stacks, ...).
