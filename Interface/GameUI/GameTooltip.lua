@@ -366,6 +366,25 @@ local ARMOR_TYPE_TEXTS = {
     [13] = "ARMOR_TYPE_PLATE",
 };
 
+-- Localization keys of the proficiencies by id (data/editor proficiencies.data), whose own names
+-- are English only.
+local PROFICIENCY_TEXTS = {
+    [2] = "ARMOR_TYPE_CLOTH",
+    [3] = "ARMOR_TYPE_LEATHER",
+    [4] = "ARMOR_TYPE_MAIL",
+    [5] = "ARMOR_TYPE_PLATE",
+    [6] = "ONE_HANDED_SWORD",
+    [7] = "TWO_HANDED_SWORD",
+    [8] = "ONE_HANDED_MACE",
+    [9] = "TWO_HANDED_MACE",
+    [10] = "ONE_HANDED_AXE",
+    [11] = "TWO_HANDED_AXE",
+    [12] = "STAFF",
+    [13] = "DAGGER",
+    [14] = "SHIELD",
+    [15] = "SPEAR",
+};
+
 -- Adds the line with the equipment slot of an item. Armor shows its type on the right side, red
 -- while the player lacks the proficiency for it. Returns that proficiency, or nil if the line
 -- shows no armor type.
@@ -403,7 +422,9 @@ local function AddMissingProficiencyLine(requiredProficiency, armorTypeProficien
     if (not player:HasProficiency(requiredProficiency)) then
         local proficiencyEntry = gameData.proficiencies:GetById(requiredProficiency);
         if (proficiencyEntry) then
-            GameTooltip_AddLine(Localize("REQUIRES") .. ": " .. proficiencyEntry.name, TOOLTIP_LINE_LEFT, REQUIREMENT_NOT_MET_COLOR);
+            local proficiencyText = PROFICIENCY_TEXTS[requiredProficiency];
+            local proficiencyName = proficiencyText and Localize(proficiencyText) or proficiencyEntry.name;
+            GameTooltip_AddLine(Localize("REQUIRES") .. ": " .. proficiencyName, TOOLTIP_LINE_LEFT, REQUIREMENT_NOT_MET_COLOR);
         end
     end
 end
