@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 2856315469643676301,
+  "name": "Silber / Riese 06",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Silberhain/Birch_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.0
+    }
+  },
+  "pointIds": [],
+  "position": [
+    1373.0,
+    27.206789016723633,
+    1721.0
+  ],
+  "rotation": [
+    0.9396926164627075,
+    0.0,
+    0.3420201539993286,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
