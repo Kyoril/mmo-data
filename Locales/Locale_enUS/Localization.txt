@@ -1648,4 +1648,7 @@ strings =
 	(key = "EQUIP_ERR_BOUND_ITEM_IN_REALM_BAG", string = "Bound items cannot be put into realm bags.")
 	(key = "EQUIP_ERR_QUEST_ITEM_IN_REALM_BAG", string = "Quest items cannot be put into realm bags.")
 	(key = "CHARACTER_BEING_SAVED", string = "Your last character is still being saved. Please try again in a moment.")
+	(key = "OPTIONS_HEADER_INVENTORY", string = "Inventory")
+	(key = "OPTIONS_LOOT_TO_REALM_BAGS", string = "Put loot into realm bags")
+	(key = "OPTIONS_TT_LOOT_TO_REALM_BAGS", string = "Looted items go into your realm bags first and, once those are full, into your own bags. Bound, conjured and quest items always stay with your character. Applies to all characters of your account on this realm. You need at least one realm bag slot.")
 }

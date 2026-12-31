@@ -30,12 +30,18 @@ OptionsHost.OnOptionChanged = function(opt)
 	end
 end
 
--- The tutorial's progress is stored with the account, not in a cvar.
+-- Both are stored with the account, not in a cvar.
 OptionsHost.values = {
 	TutorialEnabled = {
 		get = function() return IsTutorialEnabled() and "1" or "0"; end,
 		set = function(value) SetTutorialEnabled(value == "1"); end,
 		isAvailable = function() return IsTutorialStateKnown(); end,
+	},
+	-- The server puts the loot there. Without a realm bag slot there is nothing to choose.
+	LootToRealmBags = {
+		get = function() return IsLootToRealmBags() and "1" or "0"; end,
+		set = function(value) SetLootToRealmBags(value == "1"); end,
+		isAvailable = function() return GetNumRealmBagSlots() > 0; end,
 	},
 };
 

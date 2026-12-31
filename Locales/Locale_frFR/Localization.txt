@@ -1649,4 +1649,7 @@ strings =
 	(key = "EQUIP_ERR_BOUND_ITEM_IN_REALM_BAG", string = "Les objets liés ne peuvent pas être placés dans les sacs de royaume.")
 	(key = "EQUIP_ERR_QUEST_ITEM_IN_REALM_BAG", string = "Les objets de quête ne peuvent pas être placés dans les sacs de royaume.")
 	(key = "CHARACTER_BEING_SAVED", string = "Votre dernier personnage est encore en cours de sauvegarde. Réessayez dans un instant.")
+	(key = "OPTIONS_HEADER_INVENTORY", string = "Inventaire")
+	(key = "OPTIONS_LOOT_TO_REALM_BAGS", string = "Placer le butin dans les sacs de royaume")
+	(key = "OPTIONS_TT_LOOT_TO_REALM_BAGS", string = "Les objets ramassés vont d'abord dans vos sacs de royaume, puis dans vos propres sacs une fois ceux-ci pleins. Les objets liés, invoqués et de quête restent toujours avec votre personnage. S'applique à tous les personnages de votre compte sur ce royaume. Il vous faut au moins un emplacement de sac de royaume.")
 }

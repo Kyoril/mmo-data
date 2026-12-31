@@ -1648,4 +1648,7 @@ strings =
 	(key = "EQUIP_ERR_BOUND_ITEM_IN_REALM_BAG", string = "Gebundene Gegenstände können nicht in Realm-Taschen gelegt werden.")
 	(key = "EQUIP_ERR_QUEST_ITEM_IN_REALM_BAG", string = "Questgegenstände können nicht in Realm-Taschen gelegt werden.")
 	(key = "CHARACTER_BEING_SAVED", string = "Euer letzter Charakter wird noch gespeichert. Versucht es gleich noch einmal.")
+	(key = "OPTIONS_HEADER_INVENTORY", string = "Inventar")
+	(key = "OPTIONS_LOOT_TO_REALM_BAGS", string = "Beute in Realm-Taschen legen")
+	(key = "OPTIONS_TT_LOOT_TO_REALM_BAGS", string = "Erbeutete Gegenstände kommen zuerst in Eure Realm-Taschen und in Eure eigenen Taschen, sobald dort kein Platz mehr ist. Gebundene und herbeigezauberte Gegenstände sowie Questgegenstände bleiben immer bei Eurem Charakter. Gilt für alle Charaktere Eures Accounts auf diesem Realm. Ihr braucht mindestens einen Platz für eine Realm-Tasche.")
 }
