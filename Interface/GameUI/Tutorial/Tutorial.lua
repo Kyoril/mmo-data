@@ -24,6 +24,7 @@ local TEXT_BUTTON_GAP = 24;
 -- Windows the lessons ask about.
 local WATCHED_WINDOWS = {
 	"QuestFrame", "WorldMapFrame", "CharacterWindow", "TalentFrame", "SpellBook", "CraftingFrame", "VendorFrame", "TrainerFrame",
+	"EmoteList",
 };
 
 -- Windows a hint would cover or distract from. Hints wait until they are closed.

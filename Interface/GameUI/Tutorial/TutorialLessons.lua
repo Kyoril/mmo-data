@@ -21,6 +21,9 @@ TUTORIAL_CLASS_COUNT = 5;
 local SPELL_GLIDER = 1436;
 local SPELL_DASH = 1437;
 
+local LESSON_EMOTE_BAR = 35;
+
+local EMOTES_LEVEL = 3;             -- when the guided start is over
 local CLASS_UNLOCK_LEVEL = 5;       -- from here on the class trainers offer to teach another class
 local REST_BELOW_HEALTH = 0.5;
 local FIRST_BAG_CONTAINER = 19;      -- slot ids of bag contents, see InventoryFrame.lua
@@ -176,6 +179,10 @@ TutorialLessons = {
 		condition = WindowIsOpen("TrainerFrame"),
 	},
 	{
+		id = 35, name = "EMOTE_BAR", target = "EmoteList", noGap = true, doneWhenGone = true,
+		condition = WindowIsOpen("EmoteList"),
+	},
+	{
 		id = 23, name = "REST", binding = "SITORSTAND",
 		condition = function()
 			local player = Player();
@@ -269,6 +276,14 @@ TutorialLessons = {
 		condition = function()
 			return Player():GetLevel() >= CLASS_UNLOCK_LEVEL;
 		end,
+	},
+	{
+		id = 34, name = "EMOTES", target = "MENUBAR_TOOLTIP_EMOTES",
+		condition = function()
+			-- Whoever has had the window open needs nobody to point at it.
+			return Player():GetLevel() >= EMOTES_LEVEL and not IsTutorialLessonDone(LESSON_EMOTE_BAR);
+		end,
+		isDone = WindowIsOpen("EmoteList"),
 	},
 };
 

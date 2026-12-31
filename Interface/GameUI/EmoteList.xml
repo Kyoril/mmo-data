@@ -1,5 +1,6 @@
 <?xml version="1.0" ?>
 <UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
+	<Script file="EmoteCatalog.lua" />
 	<Script file="EmoteList.lua" />
 
 	<!-- Small label -->
@@ -45,7 +46,7 @@
 
 		<Area>
 			<Size>
-				<AbsDimension x="128" y="128" />
+				<AbsDimension x="112" y="112" />
 			</Size>
 		</Area>
 
@@ -65,7 +66,7 @@
 		<Visual inherits="ThemeBugReportFrameVisual" />
 
 		<Area>
-			<Size><AbsDimension x="960" y="1280" /></Size>
+			<Size><AbsDimension x="960" y="1344" /></Size>
 			<Anchor point="LEFT" offset="0" />
 			<Anchor point="TOP" offset="300" />
 		</Area>
@@ -97,7 +98,7 @@
 					<Anchor point="TOP" offset="20" />
 					<Anchor point="LEFT" offset="12" />
 					<Anchor point="RIGHT" offset="-12" />
-					<Anchor point="BOTTOM" offset="-136" />
+					<Anchor point="BOTTOM" offset="-16" />
 				</Area>
 			</Frame>
 
@@ -110,7 +111,7 @@
 					<Anchor point="TOP" offset="12" />
 					<Anchor point="LEFT" offset="4" />
 					<Anchor point="RIGHT" offset="-4" />
-					<Anchor point="BOTTOM" offset="-128" />
+					<Anchor point="BOTTOM" offset="-8" />
 				</Area>
 			</Frame>
 
@@ -128,138 +129,33 @@
 				</Area>
 			</Frame>
 
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton01">
+			<!-- EmoteList.lua places the buttons, as many as fit into the list. -->
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton01" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton02" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton03" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton04" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton05" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton06" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton07" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton08" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton09" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton10" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton11" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton12" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton13" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton14" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton15" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton16" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton17" />
+			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton18" />
+
+			<Frame name="EmoteListScrollBar" inherits="VerticalScrollBar">
 				<Area>
-					<Anchor point="TOP" offset="52" />
-					<Anchor point="LEFT" offset="48" />
+					<Anchor point="TOP" offset="32" />
+					<Anchor point="RIGHT" offset="-16" />
+					<Size><AbsDimension x="96" y="1068" /></Size>
 				</Area>
 			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton02">
-				<Area>
-					<Anchor point="TOP" relativeTo="EmoteListButton01" />
-					<Anchor point="LEFT" relativePoint="H_CENTER" offset="16" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton03">
-				<Area>
-					<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="EmoteListButton01" offset="16" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton01" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton04">
-				<Area>
-					<Anchor point="TOP" relativeTo="EmoteListButton03" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton02" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton05">
-				<Area>
-					<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="EmoteListButton03" offset="16" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton03" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton06">
-				<Area>
-					<Anchor point="TOP" relativeTo="EmoteListButton05" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton04" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton07">
-				<Area>
-					<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="EmoteListButton05" offset="16" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton05" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton08">
-				<Area>
-					<Anchor point="TOP" relativeTo="EmoteListButton07" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton06" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton09">
-				<Area>
-					<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="EmoteListButton07" offset="16" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton07" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton10">
-				<Area>
-					<Anchor point="TOP" relativeTo="EmoteListButton09" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton08" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton11">
-				<Area>
-					<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="EmoteListButton09" offset="16" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton09" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="EmoteListButtonTemplate" name="EmoteListButton12">
-				<Area>
-					<Anchor point="TOP" relativeTo="EmoteListButton11" />
-					<Anchor point="LEFT" relativeTo="EmoteListButton10" />
-				</Area>
-			</Frame>
-
-			<Frame inherits="TextSmall" name="EmoteListPageLabel">
-				<Property name="HorzAlign" value="CENTER" />
-				<Property name="TextColor" value="FFFFD100" />
-
-				<Area>
-					<Anchor point="BOTTOM" offset="-52" />
-					<Anchor point="LEFT" />
-					<Anchor point="RIGHT" />
-					<Size><AbsDimension y="39" /></Size>
-				</Area>
-			</Frame>
-
-			<Frame inherits="GlueButton" name="EmoteListPrevPageButton">
-				<Property name="Icon" value="Interface/Icons/fg4_iconsGold_leftArrow.htex" />
-
-				<Area>
-					<Anchor point="BOTTOM" offset="-20" />
-					<Anchor point="LEFT" offset="64" />
-					<Size><AbsDimension x="96" y="96" /></Size>
-				</Area>
-
-				<Scripts>
-					<OnClick>
-						return function(this)
-							EmoteList_PrevPage()
-						end
-					</OnClick>
-				</Scripts>
-			</Frame>
-
-			<Frame inherits="GlueButton" name="EmoteListNextPageButton">
-				<Property name="Icon" value="Interface/Icons/fg4_iconsGold_rightArrow.htex" />
-
-				<Area>
-					<Anchor point="BOTTOM" offset="-20" />
-					<Anchor point="RIGHT" offset="-64" />
-					<Size><AbsDimension x="96" y="96" /></Size>
-				</Area>
-
-				<Scripts>
-					<OnClick>
-						return function(this)
-							EmoteList_NextPage()
-						end
-					</OnClick>
-				</Scripts>
-			</Frame>
-
 		</Frame>
 
 		<Scripts>
