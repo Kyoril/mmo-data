@@ -146,6 +146,7 @@ TutorialGuidedSteps = {
 --   doneEvents    events that mean the same while the hint is shown (true, or a function that gets the arguments)
 --   onEvent       events the lesson takes notes on, shown or not (function that gets session and arguments)
 --   doneWhenGone  the hint is done when its reason is gone
+--   onlyWhileWanted  the hint leaves the screen with its reason, without being done, and comes back with it
 --   inCombat      may be shown during a fight
 --   noGap         may be shown right after another hint
 --   interrupts    replaces whatever is shown
@@ -201,6 +202,16 @@ TutorialLessons = {
 			return session.hasUpgrade;
 		end,
 		doneEvents = { EQUIPMENT_CHANGED = true },
+	},
+	{
+		id = 34, name = "BAGS", target = "InventoryFrame", noGap = true, onlyWhileWanted = true,
+		condition = WindowIsOpen("InventoryFrame"),
+	},
+	{
+		id = 35, name = "REALM_BAGS", target = "InventoryFrame", onlyWhileWanted = true,
+		condition = function(session)
+			return session.windows["InventoryFrame"] == true and IsTutorialLessonDone(34);
+		end,
 	},
 	{
 		id = 26, name = "SPELL", target = "MENUBAR_TOOLTIP_SPELLBOOK", binding = "TOGGLESPELLBOOK",
