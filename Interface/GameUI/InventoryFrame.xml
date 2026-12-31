@@ -2,6 +2,40 @@
 <UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
 	<Script file="InventoryFrame.lua" />
 
+	<!-- Heading above the bags of the character and above the realm bags. -->
+	<Frame name="InventorySectionTitleTemplate" renderer="DefaultRenderer">
+		<Property name="Font" value="DefaultSmall" />
+		<Property name="Clickable" value="false" />
+		<Property name="MousePassThrough" value="true" />
+		<Property name="ClippedByParent" value="true" />
+		<Visual inherits="ThemeInventorySectionTitleVisual" />
+	</Frame>
+
+	<!-- Stands behind the last unlocked bag slot and buys the next one. -->
+	<Frame name="InventoryBuyBagSlotTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="Text" value="+" />
+		<Property name="Font" value="CharacterTitleFont" />
+		<Property name="ClippedByParent" value="true" />
+		<Visual inherits="ThemeInventoryBuyBagSlotVisual" />
+		<Scripts>
+			<OnClick>
+				return function(this)
+					InventoryBuyBagSlot_OnClick(this);
+				end
+			</OnClick>
+			<OnEnter>
+				return function(this)
+					InventoryBuyBagSlot_OnEnter(this);
+				end
+			</OnEnter>
+			<OnLeave>
+				return function(this)
+					GameTooltip:Hide();
+				end
+			</OnLeave>
+		</Scripts>
+	</Frame>
+
     <Frame name="InventoryFrame" renderer="DefaultRenderer" parent="GameParent">
 		<Property name="SoundSet" value="Bag" />
 		<Property name="Visible" value="False" />
@@ -75,22 +109,43 @@
 			</Scripts>
 		</Frame>
 
-		<Frame name="BagContainer">
+		<!-- Below the slots in the order of the children, so that it never takes a click from the last column.
+		     InventoryFrame.lua makes it as high as the visible part of the rows. -->
+		<Frame name="InventoryScrollBar" inherits="VerticalScrollBar">
+			<Property name="Visible" value="False" />
 			<Area>
-				<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="InventoryTitleBar" offset="0" />
-				<Anchor point="LEFT" offset="19.2" />
-				<Anchor point="BOTTOM" relativePoint="TOP" relativeTo="PlayerMoney" />
-				<Size><AbsDimension x="102.4" /></Size>
+				<Anchor point="RIGHT" offset="6" />
 			</Area>
 		</Frame>
 
+		<!-- Shows a part of the rows. InventoryFrame.lua places everything in it. -->
 		<Frame name="ItemSlotContainer">
 			<Area>
 				<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="InventoryTitleBar" offset="0" />
-				<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="BagContainer" offset="12.8" />
-				<Anchor point="BOTTOM" relativePoint="TOP" relativeTo="PlayerMoney" />
-				<Anchor point="RIGHT" offset="-19.2" />
+				<Anchor point="LEFT" offset="28" />
+				<Size><AbsDimension x="819.2" y="409.6" /></Size>
 			</Area>
+
+			<Frame name="InventoryBagsTitle" inherits="InventorySectionTitleTemplate">
+				<Property name="Text" value="INVENTORY_BAGS" />
+			</Frame>
+
+			<Frame name="InventoryRealmBagsTitle" inherits="InventorySectionTitleTemplate">
+				<Property name="Text" value="INVENTORY_REALM_BAGS" />
+			</Frame>
+
+			<Frame name="InventoryRealmBagsHint" renderer="DefaultRenderer">
+				<Property name="Text" value="INVENTORY_REALM_BAGS_HINT" />
+				<Property name="Font" value="DefaultSmall" />
+				<Property name="Clickable" value="false" />
+				<Property name="MousePassThrough" value="true" />
+				<Property name="ClippedByParent" value="true" />
+				<Visual inherits="ThemeInventoryHintVisual" />
+			</Frame>
+
+			<Frame name="InventoryBuyBagSlotButton" inherits="InventoryBuyBagSlotTemplate" />
+
+			<Frame name="InventoryBuyRealmBagSlotButton" inherits="InventoryBuyBagSlotTemplate" />
 		</Frame>
 
 		<Scripts>
@@ -99,11 +154,6 @@
 					InventoryFrame_Load(this);
 				end
 			</OnLoad>
-			<OnShow>
-				return function(this)
-					InventoryFrame_OnShow(this);
-				end
-			</OnShow>
 			<OnHide>
 				return function(this)
 					InventoryFrame_StopMoving(this);

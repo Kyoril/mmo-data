@@ -1612,6 +1612,59 @@
 			</StateImagery>
 		</Visual>
 	</Frame>
+	<!-- InventoryFrame.xml: headings, the text about realm bags and the button that buys a bag slot -->
+	<Frame name="ThemeInventorySectionTitleVisual">
+		<Visual>
+			<ImagerySection name="Title">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="607D6B45">
+					<Area><Inset left="4" right="4" top="38" bottom="8" /></Area>
+				</ImageComponent>
+				<TextComponent color="FFE2C68D" horzAlign="LEFT" vertAlign="BOTTOM">
+					<Area><Inset left="6" bottom="15" /></Area>
+				</TextComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Title" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeInventoryHintVisual">
+		<Visual>
+			<ImagerySection name="Text">
+				<TextComponent color="FFB6C5D8" horzAlign="LEFT" vertAlign="CENTER">
+					<Area><Inset left="16" right="8" /></Area>
+				</TextComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeInventoryBuyBagSlotVisual">
+		<Visual>
+			<ImagerySection name="NormalFace">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="FF050B14" />
+				<BorderComponent texture="Interface/GameUI/Themes/BlueGold/Textures/SlotNeutralV4.htex" borderSize="14" leftSize="100" rightSize="100" topSize="100" bottomSize="100" tint="FFC9A765" />
+				<TextComponent color="FFF0CF87" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFace">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="FF050B14" />
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="18FFE2A0" />
+				<BorderComponent texture="Interface/GameUI/Themes/BlueGold/Textures/SlotNeutralV4.htex" borderSize="14" leftSize="100" rightSize="100" topSize="100" bottomSize="100" tint="FFFFE0A0" />
+				<TextComponent color="FFFFF0CC" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="PushedFace">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="FF050B14" />
+				<BorderComponent texture="Interface/GameUI/Themes/BlueGold/Textures/SlotNeutralV4.htex" borderSize="14" leftSize="100" rightSize="100" topSize="100" bottomSize="100" tint="FF8F7648" />
+				<TextComponent color="FFC7A868" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFace">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="FF050B14" />
+				<BorderComponent texture="Interface/GameUI/Themes/BlueGold/Textures/SlotNeutralV4.htex" borderSize="14" leftSize="100" rightSize="100" topSize="100" bottomSize="100" tint="FF50555E" />
+				<TextComponent color="FF6A7078" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFace" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFace" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFace" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFace" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
 	<Frame name="ThemePlayerMoneyVisual">
 		<Visual>
 			<ImagerySection name="Border">

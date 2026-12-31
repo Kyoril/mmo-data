@@ -354,9 +354,6 @@ end
 
 local function SetupSearchWindows()
 	Wayfinder_CreateSearch(InventoryFrame, 104, 24, "WAYFINDER_ITEM_SEARCH", InventoryFrame_SetSearch);
-	for _, container in ipairs({ BagContainer, ItemSlotContainer }) do
-		container:SetAnchor(A.TOP, A.BOTTOM, InventoryTitleBar, 72);
-	end
 	WayfinderEmpty:CopyVisuals(PlayerMoney);
 	WayfinderButton:CopyVisuals(InventorySortButton);
 

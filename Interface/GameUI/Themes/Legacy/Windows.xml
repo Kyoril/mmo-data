@@ -1642,6 +1642,57 @@
 		</Visual>
 	</Frame>
 
+	<!-- InventoryFrame.xml: headings, the text about realm bags and the button that buys a bag slot -->
+	<Frame name="ThemeInventorySectionTitleVisual">
+		<Visual>
+			<ImagerySection name="Title">
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="60806A40">
+					<Area><Inset left="4" right="4" top="38" bottom="8" /></Area>
+				</ImageComponent>
+				<TextComponent color="FFFFD100" horzAlign="LEFT" vertAlign="BOTTOM">
+					<Area><Inset left="6" bottom="15" /></Area>
+				</TextComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Title" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeInventoryHintVisual">
+		<Visual>
+			<ImagerySection name="Text">
+				<TextComponent color="FFE0D8C8" horzAlign="LEFT" vertAlign="CENTER">
+					<Area><Inset left="16" right="8" /></Area>
+				</TextComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Text" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+	<Frame name="ThemeInventoryBuyBagSlotVisual">
+		<Visual>
+			<ImagerySection name="NormalFace">
+				<ImageComponent texture="Interface/GameUI/Alestia/ActionSocket.htex" tint="FFFFFFFF" />
+				<TextComponent color="FFFFD100" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="HoveredFace">
+				<ImageComponent texture="Interface/GameUI/Alestia/ActionSocket.htex" tint="FFFFFFFF" />
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="30FFFFFF" />
+				<TextComponent color="FFFFF0A0" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="PushedFace">
+				<ImageComponent texture="Interface/GameUI/Alestia/ActionSocket.htex" tint="FFFFFFFF" />
+				<ImageComponent texture="Textures/Character/T_EV_BlankWhite_01.htex" tint="50000000" />
+				<TextComponent color="FFB89600" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<ImagerySection name="DisabledFace">
+				<ImageComponent texture="Interface/GameUI/Alestia/ActionSocket.htex" tint="FF808080" />
+				<TextComponent color="FF7A7468" horzAlign="CENTER" vertAlign="CENTER" />
+			</ImagerySection>
+			<StateImagery name="Normal"><Layer><Section section="NormalFace" /></Layer></StateImagery>
+			<StateImagery name="Hovered"><Layer><Section section="HoveredFace" /></Layer></StateImagery>
+			<StateImagery name="Pushed"><Layer><Section section="PushedFace" /></Layer></StateImagery>
+			<StateImagery name="Disabled"><Layer><Section section="DisabledFace" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
 	<!-- InventoryFrame.xml: PlayerMoney -->
 	<Frame name="ThemePlayerMoneyVisual">
 		<Visual>

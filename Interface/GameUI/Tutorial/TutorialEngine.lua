@@ -161,7 +161,7 @@ local function PickLesson(blocked, inCombat, guidedStep)
 				EndHint(lesson);
 			elseif not wanted and shown and (lesson.doneWhenGone or (lesson.isDone and lesson.isDone(session))) then
 				EndHint(lesson);
-			elseif wanted or lesson == currentLesson then
+			elseif wanted or (lesson == currentLesson and not lesson.onlyWhileWanted) then
 				local allowed = not blocked and (lesson.inCombat or not inCombat)
 					and (lesson.interrupts or not guidedStep);
 

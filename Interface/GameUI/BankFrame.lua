@@ -125,33 +125,11 @@ function BankFrame_FindFreeBankSlot()
     return nil;
 end
 
--- Finds the first free backpack or bag slot, or nil if the inventory is full.
-function BankFrame_FindFreeInventorySlot()
-    for i = 0, NUM_BACKPACK_SLOTS - 1 do
-        local slotId = GetBackpackSlot(i);
-        if (not GetInventorySlotItem("player", slotId)) then
-            return slotId;
-        end
-    end
-
-    for bag = 0, NUM_BAG_SLOTS - 1 do
-        local numSlots = GetContainerNumSlots(bag);
-        for slot = 0, numSlots - 1 do
-            local slotId = ((bag + 19) * 256) + slot;
-            if (not GetInventorySlotItem("player", slotId)) then
-                return slotId;
-            end
-        end
-    end
-
-    return nil;
-end
-
--- Right click while the bank is open: move the item between inventory and bank.
+-- Right click while the bank is open: move the item between inventory and bank. Nothing goes into a realm bag by itself.
 function BankFrame_OnItemRightClicked(slotId)
     local targetSlot;
     if (BankFrame_IsBankSlot(slotId)) then
-        targetSlot = BankFrame_FindFreeInventorySlot();
+        targetSlot = InventoryFrame_FindFreeSlot(BAG_SLOT_CHARACTER);
     else
         -- Bags prefer a free bank bag slot before being stored like a regular item
         local item = GetInventorySlotItem("player", slotId);
