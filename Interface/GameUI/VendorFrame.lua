@@ -78,7 +78,9 @@ function VendorFrame_UpdateVendorItems()
                 button:SetText("");
             end
 
-            RefreshMoneyFrame("VendorMoney" .. i, price * quantity, false, false, true);
+            -- The stock has a price per piece, a buyback offer the price of the whole stack.
+            local totalPrice = buyback and price or price * quantity;
+            RefreshMoneyFrame("VendorMoney" .. i, totalPrice, false, false, true);
             money:Show();
 
             button:SetProperty("QualityColor", item.quality > 1 and ItemQualityColors[item.quality] or "FFFFFFFF");

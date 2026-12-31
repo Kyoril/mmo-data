@@ -79,6 +79,23 @@
 		</Area>
 	</Frame>
 
+	<!-- Looks like an inventory slot but is none: InventoryItemButtonTemplate would replace the click handler and
+	     clear the icon every frame, because the button has no slot with an item. -->
+	<Frame name="MailAttachmentButtonTemplate" type="Button" renderer="ButtonRenderer">
+		<Property name="SoundSet" value="Slot" />
+		<Property name="Icon" />
+		<Property name="IconColor" value="FFFFFFFF" />
+		<Property name="Background" />
+		<Property name="BackgroundColor" value="FFFFFFFF" />
+		<Property name="QualityColor" value="FFFFFFFF" />
+
+		<Visual inherits="ThemeCraftingReagentIconTemplateVisual" />
+
+		<Area>
+			<Size><AbsDimension x="128" y="128" /></Size>
+		</Area>
+	</Frame>
+
 	<Frame name="MailFrame" inherits="SidePanelTemplate" parent="GameParent">
 		<Property name="SoundSet" value="Window" />
 		<Property name="Visible" value="False" />
@@ -217,7 +234,7 @@
 					</Scripts>
 				</Frame>
 
-				<Frame name="MailTakeItemButton" inherits="InventoryItemButtonTemplate">
+				<Frame name="MailTakeItemButton" inherits="MailAttachmentButtonTemplate">
 					<Area>
 						<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="MailTakeMoneyButton" offset="8" />
 						<Anchor point="V_CENTER" />
@@ -464,7 +481,7 @@
 					</Area>
 				</Frame>
 
-				<Frame name="MailSendAttachButton" inherits="InventoryItemButtonTemplate">
+				<Frame name="MailSendAttachButton" inherits="MailAttachmentButtonTemplate">
 					<Area>
 						<Anchor point="TOP" relativePoint="BOTTOM" relativeTo="MailSendBodyField" offset="8" />
 						<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="MailSendAttachLabel" offset="12" />
