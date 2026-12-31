@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 5274155043382293074,
+  "name": "Nebelschlucht / Riese 11",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Giant_04.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.0499999523162842
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -1008.0,
+    35.4432373046875,
+    -1196.0
+  ],
+  "rotation": [
+    0.08715580403804779,
+    0.0,
+    0.9961947202682495,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

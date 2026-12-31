@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 16208914799673026411,
+  "name": "Ostwald / Riese 12",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Giant_04.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.8999999761581421
+    }
+  },
+  "pointIds": [],
+  "position": [
+    592.0,
+    3.0302937030792236,
+    -1096.0
+  ],
+  "rotation": [
+    -0.9848077297210693,
+    0.0,
+    0.17364829778671265,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

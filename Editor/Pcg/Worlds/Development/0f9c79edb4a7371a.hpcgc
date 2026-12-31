@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 1124908068780848922,
+  "name": "Holzwald / Riese 05",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Urwald/Giant_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.8999999761581421
+    }
+  },
+  "pointIds": [],
+  "position": [
+    -634.0,
+    13.809206008911133,
+    -636.0
+  ],
+  "rotation": [
+    0.9961947202682495,
+    0.0,
+    0.08715574443340302,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

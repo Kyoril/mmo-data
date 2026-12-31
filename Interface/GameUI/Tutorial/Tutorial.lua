@@ -27,6 +27,7 @@ local TITLE_WIDTH_WITH_STEP = 500;
 local WATCHED_WINDOWS = {
 	"QuestFrame", "WorldMapFrame", "CharacterWindow", "TalentFrame", "SpellBook", "CraftingFrame", "VendorFrame", "TrainerFrame",
 	"InventoryFrame",
+	"EmoteList",
 };
 
 -- Windows a hint would cover or distract from. Hints wait until they are closed.

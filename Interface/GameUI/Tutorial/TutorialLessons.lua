@@ -21,6 +21,10 @@ TUTORIAL_CLASS_COUNT = 5;
 local SPELL_GLIDER = 1436;
 local SPELL_DASH = 1437;
 
+local LESSON_EMOTE_BAR = 35;
+local LESSON_BAGS = 36;
+
+local EMOTES_LEVEL = 3;             -- when the guided start is over
 local CLASS_UNLOCK_LEVEL = 5;       -- from here on the class trainers offer to teach another class
 local REST_BELOW_HEALTH = 0.5;
 local ACTION_BUTTON_COUNT = 24;
@@ -167,6 +171,10 @@ TutorialLessons = {
 		condition = WindowIsOpen("TrainerFrame"),
 	},
 	{
+		id = 35, name = "EMOTE_BAR", target = "EmoteList", noGap = true, doneWhenGone = true,
+		condition = WindowIsOpen("EmoteList"),
+	},
+	{
 		id = 23, name = "REST", binding = "SITORSTAND",
 		condition = function()
 			local player = Player();
@@ -204,13 +212,13 @@ TutorialLessons = {
 		doneEvents = { EQUIPMENT_CHANGED = true },
 	},
 	{
-		id = 34, name = "BAGS", target = "InventoryFrame", noGap = true, onlyWhileWanted = true,
+		id = 36, name = "BAGS", target = "InventoryFrame", noGap = true, onlyWhileWanted = true,
 		condition = WindowIsOpen("InventoryFrame"),
 	},
 	{
-		id = 35, name = "REALM_BAGS", target = "InventoryFrame", onlyWhileWanted = true,
+		id = 37, name = "REALM_BAGS", target = "InventoryFrame", onlyWhileWanted = true,
 		condition = function(session)
-			return session.windows["InventoryFrame"] == true and IsTutorialLessonDone(34);
+			return session.windows["InventoryFrame"] == true and IsTutorialLessonDone(LESSON_BAGS);
 		end,
 	},
 	{
@@ -270,6 +278,14 @@ TutorialLessons = {
 		condition = function()
 			return Player():GetLevel() >= CLASS_UNLOCK_LEVEL;
 		end,
+	},
+	{
+		id = 34, name = "EMOTES", target = "MENUBAR_TOOLTIP_EMOTES",
+		condition = function()
+			-- Whoever has had the window open needs nobody to point at it.
+			return Player():GetLevel() >= EMOTES_LEVEL and not IsTutorialLessonDone(LESSON_EMOTE_BAR);
+		end,
+		isDone = WindowIsOpen("EmoteList"),
 	},
 };
 
