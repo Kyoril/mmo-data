@@ -380,6 +380,10 @@ strings =
 	(key = "ARMOR", string = "Armor")
 	
 	(key = "ARMOR_VALUE", string = "%d Armor")
+	(key = "ARMOR_TYPE_CLOTH", string = "Cloth")
+	(key = "ARMOR_TYPE_LEATHER", string = "Leather")
+	(key = "ARMOR_TYPE_MAIL", string = "Mail")
+	(key = "ARMOR_TYPE_PLATE", string = "Plate")
 	(key = "BLOCK_VALUE", string = "%d Block")
 	(key = "DURABILITY_VALUE", string = "Durability %d / %d")
 	

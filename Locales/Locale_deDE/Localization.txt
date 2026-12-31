@@ -379,6 +379,10 @@ strings =
 	(key = "ARMOR", string = "Rüstung")
 	
 	(key = "ARMOR_VALUE", string = "%d Rüstung")
+	(key = "ARMOR_TYPE_CLOTH", string = "Stoff")
+	(key = "ARMOR_TYPE_LEATHER", string = "Leder")
+	(key = "ARMOR_TYPE_MAIL", string = "Kette")
+	(key = "ARMOR_TYPE_PLATE", string = "Platte")
 	(key = "BLOCK_VALUE", string = "%d Blocken")
 	(key = "DURABILITY_VALUE", string = "Haltbarkeit %d / %d")
 	
