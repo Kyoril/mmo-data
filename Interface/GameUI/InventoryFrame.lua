@@ -469,7 +469,7 @@ function InventoryFrame_BuyBagSlot(section)
     local price = GetNextBagSlotPrice(section);
     if price > 0 then
         buySection, buyPrice = section, price;
-        StaticDialog_Show("BUY_BAG_SLOT");
+        StaticDialog_Show(section == BAG_SLOT_REALM and "BUY_REALM_BAG_SLOT" or "BUY_BAG_SLOT");
     end
 end
 
@@ -501,7 +501,7 @@ function InventoryBuyBagSlot_OnEnter(this)
     if (UnitMoney("player") or 0) < price then
         GameTooltip_AddLine(Localize("ERR_BAG_SLOT_NOT_ENOUGH_MONEY"), TOOLTIP_LINE_LEFT, "FFFF2020");
     end
-    GameTooltip_SetMoney(price, "TRAINER_SPELL_COST");
+    GameTooltip_SetMoney(price, "TRAINER_SPELL_COST", true);
     GameTooltip_AnchorToFrame(this, "LEFT", SIDE_MARGIN + 12);
     GameTooltip:Show();
 end

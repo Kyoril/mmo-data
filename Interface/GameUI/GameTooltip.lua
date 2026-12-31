@@ -261,14 +261,15 @@ function GameTooltip_AddDualLine(leftText, rightText, leftColor, rightColor, rol
     end
 end
 
--- labelKey names the sum, by default as the price a vendor pays.
-function GameTooltip_SetMoney(money, labelKey)
+-- labelKey names the sum, by default as the price a vendor pays. hideEmptyUnits leaves out gold, silver or copper
+-- the sum has none of.
+function GameTooltip_SetMoney(money, labelKey, hideEmptyUnits)
     local tooltip = _G[tooltipTarget.frame];
     local moneyFrame = _G[tooltipTarget.money];
 
     TooltipHeight = TooltipHeight + moneyFrame:GetHeight() + 8;
 
-    RefreshMoneyFrame(tooltipTarget.money, money, false, false, true);
+    RefreshMoneyFrame(tooltipTarget.money, money, false, false, not hideEmptyUnits);
     moneyFrame:Show();
     _G[tooltipTarget.moneyText]:SetText(Localize(labelKey or "SELL_PRICE"));
     _G[tooltipTarget.moneyText]:Show();

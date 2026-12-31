@@ -133,19 +133,25 @@ StaticDialogs["SPLIT_ITEM"] = {
 	exclusive = false
 };
 
-StaticDialogs["BUY_BAG_SLOT"] = {
-	text = Localize("BUY_BAG_SLOT_CONFIRM"),
-	button1 = Localize("YES"),
-	button2 = Localize("NO"),
-	GetMoney = function()
-		return InventoryFrame_GetBuyPrice();
-	end,
-	OnAccept = function()
-		InventoryFrame_ConfirmBuyBagSlot();
-	end,
-	timeout = 0,
-	exclusive = false
-};
+-- The inventory window knows which slot is for sale and its price.
+local function BuyBagSlotDialog(textKey)
+	return {
+		text = Localize(textKey),
+		button1 = Localize("YES"),
+		button2 = Localize("NO"),
+		GetMoney = function()
+			return InventoryFrame_GetBuyPrice();
+		end,
+		OnAccept = function()
+			InventoryFrame_ConfirmBuyBagSlot();
+		end,
+		timeout = 0,
+		exclusive = false
+	};
+end
+
+StaticDialogs["BUY_BAG_SLOT"] = BuyBagSlotDialog("BUY_BAG_SLOT_CONFIRM");
+StaticDialogs["BUY_REALM_BAG_SLOT"] = BuyBagSlotDialog("BUY_REALM_BAG_SLOT_CONFIRM");
 
 StaticDialogs["RESTART_REQUIRED"] = {
 	text = Localize("OPTIONS_RESTART_REQUIRED"),

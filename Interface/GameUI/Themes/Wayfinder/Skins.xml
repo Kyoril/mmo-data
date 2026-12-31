@@ -1111,7 +1111,7 @@
 			</StateImagery>
 		</Visual>
 	</Frame>
-	<!-- Tutorial/Tutorial.xml: TutorialOutline -->
+
 	<!-- InventoryFrame.xml: headings, the text about realm bags and the button that buys a bag slot -->
 	<Frame name="WayfinderInventorySectionTitleSkin">
 		<Visual>
@@ -1170,6 +1170,7 @@
 		</Visual>
 	</Frame>
 
+	<!-- Tutorial/Tutorial.xml: TutorialOutline -->
 	<Frame name="WayfinderTutorialOutlineSkin">
 		<Visual>
 			<ImagerySection name="Outline">
