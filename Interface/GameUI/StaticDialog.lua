@@ -133,6 +133,26 @@ StaticDialogs["SPLIT_ITEM"] = {
 	exclusive = false
 };
 
+-- The inventory window knows which slot is for sale and its price.
+local function BuyBagSlotDialog(textKey)
+	return {
+		text = Localize(textKey),
+		button1 = Localize("YES"),
+		button2 = Localize("NO"),
+		GetMoney = function()
+			return InventoryFrame_GetBuyPrice();
+		end,
+		OnAccept = function()
+			InventoryFrame_ConfirmBuyBagSlot();
+		end,
+		timeout = 0,
+		exclusive = false
+	};
+end
+
+StaticDialogs["BUY_BAG_SLOT"] = BuyBagSlotDialog("BUY_BAG_SLOT_CONFIRM");
+StaticDialogs["BUY_REALM_BAG_SLOT"] = BuyBagSlotDialog("BUY_REALM_BAG_SLOT_CONFIRM");
+
 StaticDialogs["RESTART_REQUIRED"] = {
 	text = Localize("OPTIONS_RESTART_REQUIRED"),
 	button1 = Localize("OKAY"),
@@ -294,12 +314,24 @@ function StaticDialog_Show(which, text_arg1, text_arg2)
 		dialog.editBox = nil;
 	end
 
+	-- A sum of money below the text, e.g. a price
+	local moneyFrame = _G[dialog:GetName().."MoneyFrame"];
+	if (info.GetMoney) then
+		RefreshMoneyFrame(moneyFrame:GetName(), info.GetMoney(), false, false, false);
+		moneyFrame:ClearAnchors();
+		moneyFrame:SetAnchor(AnchorPoint.TOP, AnchorPoint.BOTTOM, text, 16);
+		moneyFrame:SetAnchor(AnchorPoint.H_CENTER, AnchorPoint.H_CENTER, text, 0);
+		moneyFrame:Show();
+	else
+		moneyFrame:Hide();
+	end
+
 	-- Set the buttons of the dialog
 	local button1 = _G[dialog:GetName().."Button1"];
 	local button2 = _G[dialog:GetName().."Button2"];
 	local button3 = _G[dialog:GetName().."Button3"];
 
-	local lastElement = StaticDialogs[which].hasEditBox and editBox or text;
+	local lastElement = StaticDialogs[which].hasEditBox and editBox or info.GetMoney and moneyFrame or text;
 
 	if ( StaticDialogs[which].button3 ) then
 		-- Three-button layout: the middle button is centered, the others flank it.
@@ -377,6 +409,9 @@ function StaticDialog_Show(which, text_arg1, text_arg2)
 	local dialogHeight = 32 + text:GetTextHeight() + 8;
 	if (dialog.editBox) then
 		dialogHeight = dialogHeight + dialog.editBox:GetHeight() + 16;
+	end
+	if (info.GetMoney) then
+		dialogHeight = dialogHeight + moneyFrame:GetHeight() + 16;
 	end
 	dialogHeight = dialogHeight + BUTTON_SPACING + button1:GetHeight() + 32;
 	dialog:SetHeight(dialogHeight);

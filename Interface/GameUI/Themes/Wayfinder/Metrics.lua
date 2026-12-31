@@ -3,6 +3,7 @@
 GameUITheme.Wayfinder = true;
 GameUITheme.ConnectedWindowHeaders = false;
 GameUITheme.RefinedUnitCardLayout = false;
+GameUITheme.EmoteListTop = 92; -- below the search field
 GameUITheme.FriendsVisibleRows = 7;
 GameUITheme.ExperienceBarHeight = 22;
 GameUITheme.ExperienceBarSpacing = 8;

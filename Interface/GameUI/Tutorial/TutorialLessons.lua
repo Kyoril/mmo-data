@@ -21,9 +21,12 @@ TUTORIAL_CLASS_COUNT = 5;
 local SPELL_GLIDER = 1436;
 local SPELL_DASH = 1437;
 
+local LESSON_EMOTE_BAR = 35;
+local LESSON_BAGS = 36;
+
+local EMOTES_LEVEL = 3;             -- when the guided start is over
 local CLASS_UNLOCK_LEVEL = 5;       -- from here on the class trainers offer to teach another class
 local REST_BELOW_HEALTH = 0.5;
-local FIRST_BAG_CONTAINER = 19;      -- slot ids of bag contents, see InventoryFrame.lua
 local ACTION_BUTTON_COUNT = 24;
 local UPGRADE_CHECK_INTERVAL = 1000; -- ms
 
@@ -73,19 +76,10 @@ end
 
 local function HasUpgradeInBags()
 	local player = Player();
-	local function IsUpgradeAt(slot)
-		local item = GetInventorySlotItem("player", slot);
-		return item ~= nil and IsUpgrade(player, item);
-	end
-
-	for index = 0, NUM_BACKPACK_SLOTS - 1 do
-		if IsUpgradeAt(GetBackpackSlot(index)) then
-			return true;
-		end
-	end
-	for bag = 0, NUM_BAG_SLOTS - 1 do
-		for index = 0, GetContainerNumSlots(bag) - 1 do
-			if IsUpgradeAt((FIRST_BAG_CONTAINER + bag) * 256 + index) then
+	for _, section in ipairs({ BAG_SLOT_CHARACTER, BAG_SLOT_REALM }) do
+		for _, slot in ipairs(InventoryFrame_GetItemSlots(section)) do
+			local item = GetInventorySlotItem("player", slot);
+			if item and IsUpgrade(player, item) then
 				return true;
 			end
 		end
@@ -156,6 +150,7 @@ TutorialGuidedSteps = {
 --   doneEvents    events that mean the same while the hint is shown (true, or a function that gets the arguments)
 --   onEvent       events the lesson takes notes on, shown or not (function that gets session and arguments)
 --   doneWhenGone  the hint is done when its reason is gone
+--   onlyWhileWanted  the hint leaves the screen with its reason, without being done, and comes back with it
 --   inCombat      may be shown during a fight
 --   noGap         may be shown right after another hint
 --   interrupts    replaces whatever is shown
@@ -174,6 +169,10 @@ TutorialLessons = {
 	{
 		id = 28, name = "TRAINER", target = "TrainerFrame", noGap = true, doneWhenGone = true,
 		condition = WindowIsOpen("TrainerFrame"),
+	},
+	{
+		id = 35, name = "EMOTE_BAR", target = "EmoteList", noGap = true, doneWhenGone = true,
+		condition = WindowIsOpen("EmoteList"),
 	},
 	{
 		id = 23, name = "REST", binding = "SITORSTAND",
@@ -211,6 +210,16 @@ TutorialLessons = {
 			return session.hasUpgrade;
 		end,
 		doneEvents = { EQUIPMENT_CHANGED = true },
+	},
+	{
+		id = 36, name = "BAGS", target = "InventoryFrame", noGap = true, onlyWhileWanted = true,
+		condition = WindowIsOpen("InventoryFrame"),
+	},
+	{
+		id = 37, name = "REALM_BAGS", target = "InventoryFrame", onlyWhileWanted = true,
+		condition = function(session)
+			return session.windows["InventoryFrame"] == true and IsTutorialLessonDone(LESSON_BAGS);
+		end,
 	},
 	{
 		id = 26, name = "SPELL", target = "MENUBAR_TOOLTIP_SPELLBOOK", binding = "TOGGLESPELLBOOK",
@@ -269,6 +278,14 @@ TutorialLessons = {
 		condition = function()
 			return Player():GetLevel() >= CLASS_UNLOCK_LEVEL;
 		end,
+	},
+	{
+		id = 34, name = "EMOTES", target = "MENUBAR_TOOLTIP_EMOTES",
+		condition = function()
+			-- Whoever has had the window open needs nobody to point at it.
+			return Player():GetLevel() >= EMOTES_LEVEL and not IsTutorialLessonDone(LESSON_EMOTE_BAR);
+		end,
+		isDone = WindowIsOpen("EmoteList"),
 	},
 };
 

@@ -261,14 +261,17 @@ function GameTooltip_AddDualLine(leftText, rightText, leftColor, rightColor, rol
     end
 end
 
-function GameTooltip_SetMoney(money)
+-- labelKey names the sum, by default as the price a vendor pays. hideEmptyUnits leaves out gold, silver or copper
+-- the sum has none of.
+function GameTooltip_SetMoney(money, labelKey, hideEmptyUnits)
     local tooltip = _G[tooltipTarget.frame];
     local moneyFrame = _G[tooltipTarget.money];
 
     TooltipHeight = TooltipHeight + moneyFrame:GetHeight() + 8;
 
-    RefreshMoneyFrame(tooltipTarget.money, money, false, false, true);
+    RefreshMoneyFrame(tooltipTarget.money, money, false, false, not hideEmptyUnits);
     moneyFrame:Show();
+    _G[tooltipTarget.moneyText]:SetText(Localize(labelKey or "SELL_PRICE"));
     _G[tooltipTarget.moneyText]:Show();
 
     tooltip:SetHeight(TooltipHeight);
@@ -352,6 +355,59 @@ local function AppendItemSpellCooldownLine(trigger, spell)
     end
 end
 
+-- Color of a requirement the player does not meet.
+local REQUIREMENT_NOT_MET_COLOR = "FFFF2020";
+
+-- Localization keys of the armor types by item subclass id (data/editor item_subclasses.data).
+local ARMOR_TYPE_TEXTS = {
+    [10] = "ARMOR_TYPE_CLOTH",
+    [11] = "ARMOR_TYPE_LEATHER",
+    [12] = "ARMOR_TYPE_MAIL",
+    [13] = "ARMOR_TYPE_PLATE",
+};
+
+-- Adds the line with the equipment slot of an item. Armor shows its type on the right side, red
+-- while the player lacks the proficiency for it. Returns that proficiency, or nil if the line
+-- shows no armor type.
+local function AddItemSlotLine(inventoryType, subClassId)
+    if (inventoryType == INVENTORY_TYPE_NONEQUIP) then
+        return nil;
+    end
+
+    local armorTypeText = ARMOR_TYPE_TEXTS[subClassId];
+    local subclass = armorTypeText and gameData.itemSubclasses:GetById(subClassId);
+    if (not subclass) then
+        GameTooltip_AddLine(Localize(inventoryType), TOOLTIP_LINE_LEFT);
+        return nil;
+    end
+
+    local proficiency = subclass.requiredproficiency;
+    local player = GetUnit("player");
+    local color = nil;
+    if (player and not player:HasProficiency(proficiency)) then
+        color = REQUIREMENT_NOT_MET_COLOR;
+    end
+
+    GameTooltip_AddDualLine(Localize(inventoryType), Localize(armorTypeText), nil, color);
+    return proficiency;
+end
+
+-- Adds a red line naming the proficiency an item requires if the player lacks it, unless it is the
+-- one the armor type in the slot line already stands for (see AddItemSlotLine).
+local function AddMissingProficiencyLine(requiredProficiency, armorTypeProficiency)
+    local player = GetUnit("player");
+    if (not player or not requiredProficiency or requiredProficiency == 0 or requiredProficiency == armorTypeProficiency) then
+        return;
+    end
+
+    if (not player:HasProficiency(requiredProficiency)) then
+        local proficiencyEntry = gameData.proficiencies:GetById(requiredProficiency);
+        if (proficiencyEntry) then
+            GameTooltip_AddLine(Localize("REQUIRES") .. ": " .. proficiencyEntry.name, TOOLTIP_LINE_LEFT, REQUIREMENT_NOT_MET_COLOR);
+        end
+    end
+end
+
 -- Appends the lines of an item template tooltip (name, binding, stats, ...) to the current
 -- tooltip without clearing it. When embedded is true the item is only a part of a bigger
 -- tooltip (e.g. the item a recipe creates), so the equipment comparison hint is left out.
@@ -368,10 +424,8 @@ local function AppendItemTemplateLines(item, embedded)
 
     local inventoryType = item.inventoryType;
 
-    -- Show inventory type for equippable items
-    if (inventoryType ~= INVENTORY_TYPE_NONEQUIP) then
-        GameTooltip_AddLine(Localize(inventoryType), TOOLTIP_LINE_LEFT);
-    end
+    -- Show inventory type for equippable items, and the armor type for armor
+    local armorTypeProficiency = AddItemSlotLine(inventoryType, item.subClassId);
 
     -- Show weapon damage if min/max damage > 0
     local minDamage = item.minDamage;
@@ -406,19 +460,7 @@ local function AppendItemTemplateLines(item, embedded)
     end
 
     -- Check for missing proficiencies
-    local player = GetUnit("player");
-    if (player) then
-        local requiredProficiency = item.proficiency;
-        if (requiredProficiency and requiredProficiency > 0) then
-            if (not player:HasProficiency(requiredProficiency)) then
-                local proficiencyEntry = gameData.proficiencies:GetById(requiredProficiency);
-                if (proficiencyEntry) then
-                    local requiresText = Localize("REQUIRES") .. ": " .. proficiencyEntry.name;
-                    GameTooltip_AddLine(requiresText, TOOLTIP_LINE_LEFT, "FFFF2020");
-                end
-            end
-        end
-    end
+    AddMissingProficiencyLine(item.proficiency, armorTypeProficiency);
 
     -- Required level
     local requiredLevel = item.requiredLevel;
@@ -505,10 +547,8 @@ local function FillItemTooltip(item, header)
 
     local inventoryType = item:GetInventoryType();
 
-    -- Show inventory type for equippable items
-    if (inventoryType ~= INVENTORY_TYPE_NONEQUIP) then
-        GameTooltip_AddLine(Localize(inventoryType), TOOLTIP_LINE_LEFT);
-    end
+    -- Show inventory type for equippable items, and the armor type for armor
+    local armorTypeProficiency = AddItemSlotLine(inventoryType, item:GetSubClassId());
 
     -- Show weapon damage if min/max damage > 0
     local minDamage = item:GetMinDamage();
@@ -543,19 +583,7 @@ local function FillItemTooltip(item, header)
     end
 
     -- Check for missing proficiencies
-    local player = GetUnit("player");
-    if (player) then
-        local requiredProficiency = item:GetProficiency();
-        if (requiredProficiency and requiredProficiency > 0) then
-            if (not player:HasProficiency(requiredProficiency)) then
-                local proficiencyEntry = gameData.proficiencies:GetById(requiredProficiency);
-                if (proficiencyEntry) then
-                    local requiresText = Localize("REQUIRES") .. ": " .. proficiencyEntry.name;
-                    GameTooltip_AddLine(requiresText, TOOLTIP_LINE_LEFT, "FFFF2020");
-                end
-            end
-        end
-    end
+    AddMissingProficiencyLine(item:GetProficiency(), armorTypeProficiency);
 
     -- Required level
     local requiredLevel = item:GetRequiredLevel();

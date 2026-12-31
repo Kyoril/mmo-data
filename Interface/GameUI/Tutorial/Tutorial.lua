@@ -20,10 +20,14 @@ local UNTARGETED_TOP = 0.42;
 local PANEL_PADDING_BOTTOM = 28;
 local TEXT_TOP = 80;
 local TEXT_BUTTON_GAP = 24;
+local TITLE_WIDTH = 608;        -- the panel less its margins
+local TITLE_WIDTH_WITH_STEP = 500;
 
 -- Windows the lessons ask about.
 local WATCHED_WINDOWS = {
 	"QuestFrame", "WorldMapFrame", "CharacterWindow", "TalentFrame", "SpellBook", "CraftingFrame", "VendorFrame", "TrainerFrame",
+	"InventoryFrame",
+	"EmoteList",
 };
 
 -- Windows a hint would cover or distract from. Hints wait until they are closed.
@@ -149,6 +153,8 @@ local function GetHintText(hint)
 end
 
 local function FillPanel(hint, text)
+	-- Set before the text, which wraps at the width.
+	TutorialPanelTitle:SetWidth(hint.step and TITLE_WIDTH_WITH_STEP or TITLE_WIDTH);
 	TutorialPanelTitle:SetText(Localize(hint.titleKey));
 	TutorialPanelStep:SetText(hint.step and string.format(Localize("TUTORIAL_STEP"), hint.step, hint.stepCount) or "");
 	TutorialPanelButton:SetText(Localize(hint.button == "skip" and "TUTORIAL_SKIP" or "TUTORIAL_GOT_IT"));

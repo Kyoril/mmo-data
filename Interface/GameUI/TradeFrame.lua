@@ -66,14 +66,14 @@ function TradeFrame_FindFirstFreeSlot()
 end
 
 --- Returns true if the inventory slot is tradeable (not equipment or bag-pack).
---- Bag_0 = 255 (0xFF); slots 0-22 are equipment and bag containers.
+--- Bag_0 = 255 (0xFF); slots 0-22 are equipment and the first bags. The other bags have slots of their own.
 function IsTradeableSlot(inventorySlot)
 	local bagByte  = math.floor(inventorySlot / 256);
 	local slotByte = inventorySlot % 256;
 	if bagByte == 255 and slotByte <= 22 then
 		return false;
 	end
-	return true;
+	return not InventoryFrame_IsBagSlot(inventorySlot);
 end
 
 --- Called by InventoryButton right-click when a trade session is open.

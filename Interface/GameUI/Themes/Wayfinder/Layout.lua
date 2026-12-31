@@ -354,9 +354,6 @@ end
 
 local function SetupSearchWindows()
 	Wayfinder_CreateSearch(InventoryFrame, 104, 24, "WAYFINDER_ITEM_SEARCH", InventoryFrame_SetSearch);
-	for _, container in ipairs({ BagContainer, ItemSlotContainer }) do
-		container:SetAnchor(A.TOP, A.BOTTOM, InventoryTitleBar, 72);
-	end
 	WayfinderEmpty:CopyVisuals(PlayerMoney);
 	WayfinderButton:CopyVisuals(InventorySortButton);
 
@@ -372,11 +369,9 @@ local function SetupSearchWindows()
 	for i = 1, SPELLS_PER_PAGE do
 		WayfinderBookIcon:CopyVisuals(_G[string.format("SpellBookButton%02d", i)]);
 	end
+	EmoteList_SearchField = Wayfinder_CreateSearch(EmoteListBackground, 24, 12, "EMOTELIST_SEARCH", EmoteList_SetSearch);
 	WayfinderInsetWell:CopyVisuals(EmoteListPaper);
 	WayfinderEmpty:CopyVisuals(EmoteListPaperBorder);
-	for i = 1, 12 do
-		WayfinderBookIcon:CopyVisuals(_G[string.format("EmoteListButton%02d", i)]);
-	end
 	WayfinderInsetWell:CopyVisuals(CharacterAttributesPage);
 	WayfinderInsetWell:CopyVisuals(CharacterClassesPage);
 	WayfinderInsetWell:CopyVisuals(CharacterModelFrameBorder);
@@ -411,10 +406,6 @@ local function SetupRemainingWindows()
 	WayfinderEmpty:CopyVisuals(VendorFooter);
 	WayfinderEmpty:CopyVisuals(TrainerFooter);
 	WayfinderButton:CopyVisuals(VendorBuybackTabButton);
-	for i, button in ipairs({ EmoteListPrevPageButton, EmoteListNextPageButton }) do
-		WayfinderUtility:CopyVisuals(button);
-		button:SetProperty("Icon", Wayfinder_Art(i == 1 and "GlyphChevronLeft" or "GlyphChevronRight"));
-	end
 	for i = 1, 11 do
 		WayfinderPetActionSlot:CopyVisuals(_G["PetActionButton" .. i]);
 	end

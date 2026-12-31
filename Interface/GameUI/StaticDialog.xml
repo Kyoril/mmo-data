@@ -36,6 +36,10 @@
 			</Area>
 		</Frame>
 		
+		<Frame name="StaticDialogMoneyFrame" inherits="MoneyFrameTemplate">
+			<Property name="Visible" value="false" />
+		</Frame>
+
 		<Frame name="StaticDialogButton1" inherits="GlueButton">
 			<Property name="Text" value="CANCEL" />
 			

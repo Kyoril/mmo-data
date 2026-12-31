@@ -738,6 +738,16 @@ OPTIONS_CATEGORIES = {
 				hostKey = "TutorialReset",
 			},
 
+			{ type = "header", labelKey = "OPTIONS_HEADER_INVENTORY", hostKey = "LootToRealmBags" },
+			{
+				type = "toggle",
+				labelKey = "OPTIONS_LOOT_TO_REALM_BAGS",
+				tooltipKey = "OPTIONS_TT_LOOT_TO_REALM_BAGS",
+				hostKey = "LootToRealmBags",
+				-- Off, so that sharing loot with the other characters is always the player's own choice.
+				defaultValue = "0",
+			},
+
 			{ type = "header", labelKey = "OPTIONS_HEADER_ACTION_BARS" },
 			{
 				type = "toggle",
