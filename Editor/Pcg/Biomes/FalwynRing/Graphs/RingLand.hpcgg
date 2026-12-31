@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "RingLand",
-  "nextNodeId": 43691,
+  "nextNodeId": 43958,
   "nodes": [
     {
       "id": 1,
@@ -37651,6 +37651,55 @@
       "settings": {}
     },
     {
+      "id": 43940,
+      "type": "DistanceTo",
+      "comment": "All trees that rank before",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 132850.0,
+      "settings": {
+        "attributeName": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "maxDistance": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "id": 43941,
+      "type": "FilterByAttribute",
+      "comment": "No two trees on one spot",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 132900.0,
+      "settings": {
+        "attribute": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "op": {
+          "type": "string",
+          "value": ">="
+        },
+        "value": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 43942,
+      "type": "FilterByTag",
+      "comment": "These and the ones before",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 132950.0,
+      "settings": {}
+    },
+    {
       "id": 20864,
       "type": "DistanceTo",
       "comment": "All trees that rank before",
@@ -38410,6 +38459,55 @@
       "debug": false,
       "editorX": 1300.0,
       "editorY": 129500.0,
+      "settings": {
+        "attribute": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "op": {
+          "type": "string",
+          "value": ">="
+        },
+        "value": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 43350,
+      "type": "FilterByTag",
+      "comment": "These and the ones before",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 129550.0,
+      "settings": {}
+    },
+    {
+      "id": 43956,
+      "type": "DistanceTo",
+      "comment": "All trees that rank before",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 132850.0,
+      "settings": {
+        "attributeName": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "maxDistance": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "id": 43957,
+      "type": "FilterByAttribute",
+      "comment": "No two trees on one spot",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 132900.0,
       "settings": {
         "attribute": {
           "type": "string",
@@ -47374,7 +47472,7 @@
       "toPin": "In"
     },
     {
-      "fromNode": 5984,
+      "fromNode": 43941,
       "fromPin": "Out",
       "toNode": 5985,
       "toPin": "In"
@@ -47398,7 +47496,7 @@
       "toPin": "In"
     },
     {
-      "fromNode": 5988,
+      "fromNode": 43957,
       "fromPin": "Out",
       "toNode": 5989,
       "toPin": "In"
@@ -48508,13 +48606,43 @@
       "toPin": "In"
     },
     {
+      "fromNode": 5984,
+      "fromPin": "Out",
+      "toNode": 43940,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43690,
+      "fromPin": "Out",
+      "toNode": 43940,
+      "toPin": "Target"
+    },
+    {
+      "fromNode": 43940,
+      "fromPin": "Out",
+      "toNode": 43941,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43690,
+      "fromPin": "Out",
+      "toNode": 43942,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43941,
+      "fromPin": "Out",
+      "toNode": 43942,
+      "toPin": "In"
+    },
+    {
       "fromNode": 215,
       "fromPin": "Out",
       "toNode": 20864,
       "toPin": "In"
     },
     {
-      "fromNode": 43690,
+      "fromNode": 43942,
       "fromPin": "Out",
       "toNode": 20864,
       "toPin": "Target"
@@ -48526,7 +48654,7 @@
       "toPin": "In"
     },
     {
-      "fromNode": 43690,
+      "fromNode": 43942,
       "fromPin": "Out",
       "toNode": 20866,
       "toPin": "In"
@@ -48973,6 +49101,36 @@
       "fromNode": 43348,
       "fromPin": "Out",
       "toNode": 43349,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43062,
+      "fromPin": "Out",
+      "toNode": 43350,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43349,
+      "fromPin": "Out",
+      "toNode": 43350,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 5988,
+      "fromPin": "Out",
+      "toNode": 43956,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43350,
+      "fromPin": "Out",
+      "toNode": 43956,
+      "toPin": "Target"
+    },
+    {
+      "fromNode": 43956,
+      "fromPin": "Out",
+      "toNode": 43957,
       "toPin": "In"
     }
   ],
