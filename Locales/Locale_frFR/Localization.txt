@@ -379,6 +379,10 @@ strings =
 	(key = "ARMOR", string = "Armure")
 	
 	(key = "ARMOR_VALUE", string = "%d points d'armure")
+	(key = "ARMOR_TYPE_CLOTH", string = "Tissu")
+	(key = "ARMOR_TYPE_LEATHER", string = "Cuir")
+	(key = "ARMOR_TYPE_MAIL", string = "Mailles")
+	(key = "ARMOR_TYPE_PLATE", string = "Plaques")
 	(key = "BLOCK_VALUE", string = "%d capacité de blocage")
 	(key = "DURABILITY_VALUE", string = "Durabilité : %d / %d")
 	
