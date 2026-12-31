@@ -8,6 +8,11 @@ INVENTORY_ICON_COLOR_DISABLED = "FFFF4040";
 INVENTORY_QUALITY_COLOR_NONE = "FFFFFFFF";
 INVENTORY_QUALITY_COLOR_EMPTY = (GameUITheme and GameUITheme.EmptySlotQualityColor) or "FF505050";
 
+-- Child indices of InventoryItemButtonTemplate (see InventoryButton.xml).
+INVENTORY_BUTTON_CHILD_COOLDOWN = 0;
+INVENTORY_BUTTON_CHILD_COOLDOWN_TEXT = 1;
+INVENTORY_BUTTON_CHILD_COOLDOWN_COUNT = 2;
+
 -- Recolors the button frame to the item's quality color. Only slots whose "QualityBorder"
 -- property is enabled participate; every other inventory button keeps its plain frame.
 function InventoryItemButton_UpdateQualityBorder(this, item)
@@ -173,6 +178,69 @@ function InventoryItemButton_OnLeave(this)
     GameTooltip:Hide();
 end
 
+-- Returns the spell an item casts when it is used, or nil. Spells without the "On Use" trigger are procs.
+local function GetItemUseSpell(item)
+    for i = 0, 4 do
+        local spell = item:GetSpell(i);
+        if not spell then
+            return nil;
+        end
+        if item:GetSpellTriggerType(i) == "ON_USE" then
+            return spell;
+        end
+    end
+    return nil;
+end
+
+-- Returns the progress (0 to 1) and the remaining seconds of the cooldown to show for an item, or nil. The global
+-- cooldown does not count, otherwise the bags would flicker with every spell that is cast.
+local function GetItemCooldown(item)
+    local spell = item and GetItemUseSpell(item);
+    if not spell then
+        return nil;
+    end
+
+    local remaining = GetSpellOwnCooldownRemaining(spell.id);
+    if remaining <= 0 then
+        return nil;
+    end
+
+    -- After a login the server only reports the time that is left, so the duration alone can make the rest of a
+    -- long cooldown look like a short one.
+    local duration = GetSpellOwnCooldownDuration(spell.id);
+    if duration <= ACTION_COOLDOWN_GLOBAL_MAX and GetSpellEffectiveCooldown(spell.id) / 1000 <= ACTION_COOLDOWN_GLOBAL_MAX then
+        return nil;
+    end
+
+    return 1.0 - remaining / duration, remaining;
+end
+
+-- Shows the running cooldown of the item in the slot like the action bar does. Nothing is remembered between two
+-- calls, so the display always belongs to the item that is in the slot now.
+function InventoryItemButton_UpdateCooldown(this, item)
+    local sweep = this:GetChild(INVENTORY_BUTTON_CHILD_COOLDOWN);
+    local text = this:GetChild(INVENTORY_BUTTON_CHILD_COOLDOWN_TEXT);
+    local count = this:GetChild(INVENTORY_BUTTON_CHILD_COOLDOWN_COUNT);
+
+    local progress, remaining = GetItemCooldown(item);
+    if not progress then
+        sweep:Hide();
+        text:Hide();
+        count:Hide();
+        return;
+    end
+
+    sweep:SetProgress(progress);
+    sweep:Show();
+
+    text:SetText(ActionButton_FormatCooldown(remaining));
+    text:SetProperty("TextColor", remaining < ACTION_COOLDOWN_SOON and ACTION_COOLDOWN_SOON_COLOR or ACTION_COOLDOWN_TEXT_COLOR);
+    text:Show();
+
+    count:SetText(this:GetText());
+    count:Show();
+end
+
 function InventoryItemButton_OnUpdate(this, elapsed)
     local item = GetInventorySlotItem("player", this.id);
     if GameUITheme and GameUITheme.Wayfinder then
@@ -182,6 +250,7 @@ function InventoryItemButton_OnUpdate(this, elapsed)
         this:SetText("");
         this:SetProperty("Icon", "");
         InventoryItemButton_UpdateQualityBorder(this, nil);
+        InventoryItemButton_UpdateCooldown(this, nil);
         return;
     end
 
@@ -191,6 +260,7 @@ function InventoryItemButton_OnUpdate(this, elapsed)
     if not icon then
         this:SetText("");
         this:SetProperty("Icon", "");
+        InventoryItemButton_UpdateCooldown(this, nil);
         return;
     end
 
@@ -202,6 +272,7 @@ function InventoryItemButton_OnUpdate(this, elapsed)
     end
 
     this:SetProperty("Icon", icon);
+    InventoryItemButton_UpdateCooldown(this, item);
 
     -- Tint the icon red when the item is equipped but the active class can no longer use it.
     if item:IsUsable() then
