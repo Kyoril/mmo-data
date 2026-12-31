@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 4119212255295345864,
+  "name": "Silberweg / Riese 13",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Silberhain/Silver_Giant_01.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.9800000190734863
+    }
+  },
+  "pointIds": [],
+  "position": [
+    1000.0,
+    20.968591690063477,
+    2076.0
+  ],
+  "rotation": [
+    0.25881895422935486,
+    0.0,
+    0.9659258723258972,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 4120198517225661906,
+  "name": "Silberweg / Riese 28",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Silberhain/Birch_02.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.0
+    }
+  },
+  "pointIds": [],
+  "position": [
+    1258.0,
+    26.784015655517578,
+    1924.0
+  ],
+  "rotation": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

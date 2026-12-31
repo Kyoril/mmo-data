@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 15899573130955356388,
+  "name": "Akademie / Riese 01",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Silberhain/Silver_Giant_02.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 1.149999976158142
+    }
+  },
+  "pointIds": [],
+  "position": [
+    937.0,
+    30.702320098876953,
+    1645.0
+  ],
+  "rotation": [
+    -0.1736481934785843,
+    0.0,
+    0.9848077297210693,
+    0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}

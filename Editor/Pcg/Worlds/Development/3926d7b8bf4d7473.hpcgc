@@ -1,0 +1,40 @@
+{
+  "extraTags": [],
+  "halfExtents": [
+    5.0,
+    5.0,
+    5.0
+  ],
+  "id": 4118216097760375923,
+  "name": "Silberweg / Riese 09",
+  "nextPointId": 1,
+  "overrides": {
+    "mesh": {
+      "type": "string",
+      "value": "Models/FalwynRing/Silberhain/Apple_Bare.hmsh"
+    },
+    "size": {
+      "type": "float",
+      "value": 0.9200000166893005
+    }
+  },
+  "pointIds": [],
+  "position": [
+    1118.120849609375,
+    22.72295379638672,
+    1971.5753173828125
+  ],
+  "rotation": [
+    -0.6691305041313171,
+    -0.0,
+    -0.7431448698043823,
+    -0.0
+  ],
+  "spline": {
+    "closed": false,
+    "interpolation": "linear",
+    "points": []
+  },
+  "typePath": "Editor/Pcg/Biomes/FalwynRing/Controls/RingProp.hctl",
+  "version": 1
+}
