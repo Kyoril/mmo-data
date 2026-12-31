@@ -46,5 +46,79 @@
                 end
             </OnDrop>
         </Scripts>
+
+		<!-- Children 0 to 2, driven by InventoryItemButton_UpdateCooldown: sweep, remaining time and, above the
+		     sweep, the stack count again. The mouse passes through them to the button. Frame names are global,
+		     so they must differ from those in ActionBarButtonTemplate. -->
+		<Frame name="InventoryItemCooldown" type="Cooldown">
+			<Property name="MousePassThrough" value="true" />
+			<Property name="Clickable" value="false" />
+			<Property name="Enabled" value="false" />
+			<Property name="Visible" value="false" />
+			<Property name="Material" value="Interface/Cooldown_Instance.hmi" />
+			<Area>
+				<Anchor point="TOP" offset="10" />
+				<Anchor point="LEFT" offset="10" />
+				<Anchor point="BOTTOM" offset="-10" />
+				<Anchor point="RIGHT" offset="-10" />
+			</Area>
+		</Frame>
+		<Frame name="InventoryItemCooldownText" renderer="DefaultRenderer">
+			<Property name="MousePassThrough" value="true" />
+			<Property name="Enabled" value="false" />
+			<Property name="Clickable" value="false" />
+			<Property name="Visible" value="false" />
+			<Property name="Font" value="InventoryCooldownFont" />
+			<Property name="TextColor" value="FFFFF6E0" />
+			<Area>
+				<Anchor point="TOP" offset="10" />
+				<Anchor point="LEFT" offset="4" />
+				<Anchor point="BOTTOM" offset="-10" />
+				<Anchor point="RIGHT" offset="-4" />
+			</Area>
+			<Visual>
+				<ImagerySection name="Text">
+					<TextComponent color="$TextColor" horzAlign="CENTER" vertAlign="CENTER" />
+				</ImagerySection>
+				<StateImagery name="Enabled">
+					<Layer>
+						<Section section="Text" />
+					</Layer>
+				</StateImagery>
+				<StateImagery name="Disabled">
+					<Layer>
+						<Section section="Text" />
+					</Layer>
+				</StateImagery>
+			</Visual>
+		</Frame>
+		<!-- Same font (inherited) and place as the count in ThemeCraftingReagentIconTemplateVisual. -->
+		<Frame name="InventoryItemCooldownCount" renderer="DefaultRenderer">
+			<Property name="MousePassThrough" value="true" />
+			<Property name="Enabled" value="false" />
+			<Property name="Clickable" value="false" />
+			<Property name="Visible" value="false" />
+			<Area>
+				<Anchor point="TOP" offset="16" />
+				<Anchor point="LEFT" offset="16" />
+				<Anchor point="BOTTOM" offset="-16" />
+				<Anchor point="RIGHT" offset="-16" />
+			</Area>
+			<Visual>
+				<ImagerySection name="Text">
+					<TextComponent horzAlign="RIGHT" vertAlign="BOTTOM" />
+				</ImagerySection>
+				<StateImagery name="Enabled">
+					<Layer>
+						<Section section="Text" />
+					</Layer>
+				</StateImagery>
+				<StateImagery name="Disabled">
+					<Layer>
+						<Section section="Text" />
+					</Layer>
+				</StateImagery>
+			</Visual>
+		</Frame>
 	</Frame>
 </UiLayout>
