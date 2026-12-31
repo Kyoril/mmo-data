@@ -378,6 +378,10 @@ strings =
 	(key = "ARMOR", string = "Armor")
 	
 	(key = "ARMOR_VALUE", string = "%d Armor")
+	(key = "ARMOR_TYPE_CLOTH", string = "Ткань")
+	(key = "ARMOR_TYPE_LEATHER", string = "Кожа")
+	(key = "ARMOR_TYPE_MAIL", string = "Кольчуга")
+	(key = "ARMOR_TYPE_PLATE", string = "Латы")
 	(key = "BLOCK_VALUE", string = "%d Block")
 	(key = "DURABILITY_VALUE", string = "Durability %d / %d")
 	
