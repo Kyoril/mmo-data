@@ -373,7 +373,7 @@
    "toPin": "In"
   },
   {
-   "fromNode": 47,
+   "fromNode": 20193,
    "fromPin": "Out",
    "toNode": 48,
    "toPin": "In"
@@ -491,10 +491,28 @@
    "fromPin": "Out",
    "toNode": 32,
    "toPin": "In"
+  },
+  {
+   "fromNode": 47,
+   "fromPin": "Out",
+   "toNode": 20192,
+   "toPin": "In"
+  },
+  {
+   "fromNode": 32,
+   "fromPin": "Out",
+   "toNode": 20192,
+   "toPin": "Target"
+  },
+  {
+   "fromNode": 20192,
+   "fromPin": "Out",
+   "toNode": 20193,
+   "toPin": "In"
   }
  ],
  "name": "MountainLake",
- "nextNodeId": 63,
+ "nextNodeId": 20194,
  "nodes": [
   {
    "comment": "Tower forest areas",
@@ -1810,6 +1828,46 @@
     }
    },
    "type": "DensityFilter"
+  },
+  {
+   "id": 20192,
+   "type": "DistanceTo",
+   "comment": "All trees that rank before",
+   "debug": false,
+   "editorX": 2080.0,
+   "editorY": 0.0,
+   "settings": {
+    "attributeName": {
+     "type": "string",
+     "value": "toTree"
+    },
+    "maxDistance": {
+     "type": "float",
+     "value": 4.0
+    }
+   }
+  },
+  {
+   "id": 20193,
+   "type": "FilterByAttribute",
+   "comment": "No two trees on one spot",
+   "debug": false,
+   "editorX": 2080.0,
+   "editorY": 50.0,
+   "settings": {
+    "attribute": {
+     "type": "string",
+     "value": "toTree"
+    },
+    "op": {
+     "type": "string",
+     "value": ">="
+    },
+    "value": {
+     "type": "float",
+     "value": 1.0
+    }
+   }
   }
  ],
  "parameters": [
