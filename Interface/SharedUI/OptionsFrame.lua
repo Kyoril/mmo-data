@@ -764,6 +764,15 @@ OPTIONS_CATEGORIES = {
 				defaultValue = "0",
 			},
 
+			{ type = "header", labelKey = "OPTIONS_HEADER_UNIT_FRAMES" },
+			{
+				type = "toggle",
+				labelKey = "OPTIONS_SHOW_TARGET_OF_TARGET",
+				tooltipKey = "OPTIONS_TT_SHOW_TARGET_OF_TARGET",
+				cvar = "ShowTargetOfTarget",
+				defaultValue = "1",
+			},
+
 			{ type = "header", labelKey = "OPTIONS_HEADER_NAMEPLATES" },
 			{
 				type = "toggle",
