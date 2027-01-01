@@ -1,0 +1,98 @@
+<?xml version="1.0" ?>
+<UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
+	<Script file="TargetOfTargetFrame.lua" />
+	<!-- Sits left of the target frame: the buffs are to its right, the debuffs below it. -->
+	<Frame name="TargetOfTargetFrame" parent="GameParent" renderer="DefaultRenderer">
+		<Property name="Visible" value="false" />
+		<Area>
+			<Size>
+				<AbsDimension x="280" y="110" />
+			</Size>
+			<Anchor point="RIGHT" offset="-24" relativeTo="TargetFrame" relativePoint="LEFT" />
+			<Anchor point="TOP" offset="0" relativeTo="TargetFrame" />
+		</Area>
+		<Visual inherits="ThemePartyFrameVisual" />
+		<Frame name="TargetOfTargetName" inherits="TextSmall">
+			<Property name="TextColor" value="FFF0E7D6" />
+			<Property name="Font" value="CombatHudNameFont" />
+			<Property name="HorzAlign" value="LEFT" />
+			<Area>
+				<Size>
+					<AbsDimension y="42" />
+				</Size>
+				<Anchor point="LEFT" offset="68" />
+				<Anchor point="RIGHT" offset="-8" />
+				<Anchor point="TOP" offset="4" />
+			</Area>
+		</Frame>
+		<Frame name="TargetOfTargetHealthBar" type="ProgressBar">
+			<Property name="FillMaterial" value="Interface/ProgressFill.hmat" />
+			<Property name="SmoothSpeed" value="12" />
+			<Property name="TrailDelay" value="0.35" />
+			<Property name="TrailSpeed" value="0.7" />
+			<Property name="TrailColor" value="B3FFE9B8" />
+			<Property name="FillMaterialTint" value="FF43C653" />
+			<Property name="Progress" value="1" />
+			<Property name="Font" value="CombatHudTextFont" />
+			<Area>
+				<Size>
+					<AbsDimension y="60" />
+				</Size>
+				<Anchor point="LEFT" offset="8" />
+				<Anchor point="RIGHT" offset="-8" />
+				<Anchor point="TOP" offset="0" relativeTo="TargetOfTargetName" relativePoint="BOTTOM" />
+			</Area>
+			<Visual inherits="ThemePlayerHealthBarVisual" />
+		</Frame>
+		<!-- Level, or a skull for hostile units far above the player. Wayfinder turns it into the brass
+		     diamond on the left end of the health bar. -->
+		<Frame name="TargetOfTargetLevel" renderer="DefaultRenderer">
+			<Property name="Enabled" value="false" />
+			<Property name="Clickable" value="false" />
+			<Property name="Font" value="CombatHudTextFont" />
+			<Property name="TextColor" value="FFFFD24F" />
+			<Area>
+				<Size>
+					<AbsDimension x="56" y="40" />
+				</Size>
+				<Anchor point="LEFT" offset="8" />
+				<Anchor point="TOP" offset="5" />
+			</Area>
+			<Visual inherits="ThemeTargetPortraitLevelVisual" />
+			<Frame name="TargetOfTargetLevelSkull" inherits="NameplateSkullTemplate">
+				<Property name="Visible" value="false" />
+				<Property name="Clickable" value="false" />
+				<Area>
+					<Size>
+						<AbsDimension x="32" y="32" />
+					</Size>
+					<Anchor point="H_CENTER" offset="0" />
+					<Anchor point="V_CENTER" offset="0" />
+				</Area>
+			</Frame>
+		</Frame>
+		<Frame name="TargetOfTargetFrameClick" setAllPoints="true">
+			<Property name="HoverUnit" value="targettarget" />
+			<Scripts>
+				<OnClick>
+					return function(self, button)
+						TargetOfTargetFrame_OnClick(button);
+					end
+				</OnClick>
+			</Scripts>
+		</Frame>
+	</Frame>
+	<!-- Always visible and without a size: hidden frames get no OnUpdate, so the frame above could not
+	     bring itself back. -->
+	<Frame name="TargetOfTargetUpdater" parent="GameParent">
+		<Property name="Clickable" value="false" />
+		<Property name="MousePassThrough" value="true" />
+		<Scripts>
+			<OnUpdate>
+				return function(self, elapsed)
+					TargetOfTargetFrame_Update();
+				end
+			</OnUpdate>
+		</Scripts>
+	</Frame>
+</UiLayout>

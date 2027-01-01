@@ -41,6 +41,24 @@ function UnitLevel_GetColor(unit)
     return UNIT_LEVEL_COLOR_TRIVIAL;
 end
 
+-- Shows a unit's reaction to the player: as the fill colour of its health bar in Wayfinder, as the
+-- colour of its name in the other themes.
+function UnitReaction_ApplyColors(unit, nameFrame, healthBar)
+    if GameUITheme and GameUITheme.Wayfinder then
+        nameFrame:SetProperty("TextColor", "FFF3EAD8");
+        local healthColor = unit:IsHostile() and "FFE17C6D" or (unit:IsFriendly() and "FF76BC93" or "FFD6B677");
+        healthBar:SetProperty("ProgressColor", healthColor);
+        -- The reaction colour is the whole fill colour here, not a tint over the green fill.
+        healthBar:SetProperty("FillMaterialTint", "FFFFFFFF");
+    elseif (unit:IsFriendly()) then
+        nameFrame:SetProperty("TextColor", "FF90CF8A");
+    elseif (unit:IsHostile()) then
+        nameFrame:SetProperty("TextColor", "FFE94B38");
+    else
+        nameFrame:SetProperty("TextColor", "FFF0C632");
+    end
+end
+
 local function SetLevelVisible(frame, visible)
     if visible then
         frame:Show();
@@ -264,22 +282,7 @@ function TargetFrame_Update()
         TargetFrame_UpdateLevel(target);
         TargetPortraitModel:SetUnit("target");
 
-        if GameUITheme and GameUITheme.Wayfinder then
-            TargetName:SetProperty("TextColor", "FFF3EAD8");
-        elseif (target:IsFriendly()) then
-            TargetName:SetProperty("TextColor", "FF90CF8A");
-        elseif (target:IsHostile()) then
-            TargetName:SetProperty("TextColor", "FFE94B38");
-        else
-            TargetName:SetProperty("TextColor", "FFF0C632");
-        end
-
-        if GameUITheme and GameUITheme.Wayfinder then
-            local healthColor = target:IsHostile() and "FFE17C6D" or (target:IsFriendly() and "FF76BC93" or "FFD6B677");
-            TargetHealthBar:SetProperty("ProgressColor", healthColor);
-            -- The reaction colour is the whole fill colour here, not a tint over the green fill.
-            TargetHealthBar:SetProperty("FillMaterialTint", "FFFFFFFF");
-        end
+        UnitReaction_ApplyColors(target, TargetName, TargetHealthBar);
 
         -- Update progress bars
         health = target:GetHealth();

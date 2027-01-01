@@ -153,6 +153,40 @@ local function SetupTargetFrame()
 	Wayfinder_LayoutTargetFrame(true, false);
 end
 
+local targetOfTargetBarInset = 52;
+
+-- Keeps the target's target 24 units away from the target frame, whose level diamond or elite crest
+-- sticks out to the left of it. Called by TargetOfTargetFrame.lua when the one replaces the other.
+function Wayfinder_LayoutTargetOfTargetFrame(targetIsElite)
+	TargetOfTargetFrame:SetAnchor(A.RIGHT, A.LEFT, targetIsElite and TargetEliteLevelBadge or TargetLevelBadge, -24);
+end
+
+-- As the target frame, at half its width: the name and the health bar are level with the target's.
+local function SetupTargetOfTargetFrame()
+	WayfinderEmpty:CopyVisuals(TargetOfTargetFrame);
+	TargetOfTargetFrame:SetHeight(targetNameHeight + 2 + targetHealthHeight);
+
+	TargetOfTargetName:SetAnchor(A.LEFT, A.LEFT, TargetOfTargetFrame, targetOfTargetBarInset);
+	TargetOfTargetName:SetAnchor(A.RIGHT, A.RIGHT, TargetOfTargetFrame, 0);
+	TargetOfTargetName:SetAnchor(A.TOP, A.TOP, TargetOfTargetFrame, 0);
+	TargetOfTargetName:SetHeight(targetNameHeight);
+	TargetOfTargetName:SetProperty("HorzAlign", "CENTER");
+
+	TargetOfTargetHealthBar:SetAnchor(A.LEFT, A.LEFT, TargetOfTargetFrame, targetOfTargetBarInset);
+	TargetOfTargetHealthBar:SetAnchor(A.RIGHT, A.RIGHT, TargetOfTargetFrame, 0);
+	TargetOfTargetHealthBar:SetAnchor(A.TOP, A.TOP, TargetOfTargetFrame, targetNameHeight + 2);
+	TargetOfTargetHealthBar:SetHeight(targetHealthHeight);
+	TargetOfTargetHealthBar:SetProperty("ProgressInset", "4");
+	WayfinderMeter:CopyVisuals(TargetOfTargetHealthBar);
+
+	TargetLevelBadge:CopyVisuals(TargetOfTargetLevel);
+	TargetOfTargetLevel:ClearAnchors();
+	TargetOfTargetLevel:SetSize(64, 64);
+	TargetOfTargetLevel:SetAnchor(A.LEFT, A.LEFT, TargetOfTargetFrame, 0);
+	TargetOfTargetLevel:SetAnchor(A.V_CENTER, A.V_CENTER, TargetOfTargetHealthBar, 0);
+	Wayfinder_LayoutTargetOfTargetFrame(false);
+end
+
 local petFrameWidth = 440;
 local petBarInset = 40;
 
@@ -555,6 +589,7 @@ function Wayfinder_ApplyLayout()
 	ActionBarPageIndicator:SetAnchor(A.TOP, A.TOP, PlayerHealthBar, 0);
 
 	SetupTargetFrame();
+	SetupTargetOfTargetFrame();
 	SetupPetFrame();
 	SetupPartyFrame();
 	WayfinderLevelXP:CopyVisuals(PlayerExperienceBar);
