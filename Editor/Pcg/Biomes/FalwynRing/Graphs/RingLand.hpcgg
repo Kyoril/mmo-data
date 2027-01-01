@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "RingLand",
-  "nextNodeId": 43958,
+  "nextNodeId": 44466,
   "nodes": [
     {
       "id": 1,
@@ -36083,6 +36083,3246 @@
       }
     },
     {
+      "id": 6006,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 133400.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "trail"
+        }
+      }
+    },
+    {
+      "id": 6007,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 133400.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "ringWay"
+        }
+      }
+    },
+    {
+      "id": 6008,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 133400.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "ringPlot"
+        }
+      }
+    },
+    {
+      "id": 6009,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 133400.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "gorgeRock"
+        }
+      }
+    },
+    {
+      "id": 6010,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 133400.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "water"
+        }
+      }
+    },
+    {
+      "id": 6011,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 133400.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "bergGlade"
+        }
+      }
+    },
+    {
+      "id": 6012,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 133600.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "heathWood"
+        }
+      }
+    },
+    {
+      "id": 6013,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 133600.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "heathBloom"
+        }
+      }
+    },
+    {
+      "id": 6014,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 133600.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "heathGold"
+        }
+      }
+    },
+    {
+      "id": 6015,
+      "type": "GetControls",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 133600.0,
+      "settings": {
+        "tags": {
+          "type": "string",
+          "value": "heathLee"
+        }
+      }
+    },
+    {
+      "id": 6016,
+      "type": "SampleArea",
+      "comment": "Pines of the heath",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 133600.0,
+      "settings": {
+        "cellSize": {
+          "type": "float",
+          "value": 3.6
+        },
+        "minSpacing": {
+          "type": "float",
+          "value": 2.6
+        },
+        "jitter": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6017,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 133600.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 5.2
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6018,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 133600.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6019,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 133600.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 1.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6020,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 133600.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 5.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6021,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 133800.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6022,
+      "type": "DensityNoise",
+      "comment": "Groups of pines, sky between them",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 133800.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.034
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6023,
+      "type": "DensityFilter",
+      "comment": "Heart of a group: the tall ones",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 133800.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.6
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6024,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 133800.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 6.2
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6025,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 133800.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 30.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6026,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 133800.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.86,
+            0.86,
+            0.86
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.22,
+            1.22,
+            1.22
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -22.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 22.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -2.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 2.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -2.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 2.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.15,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.15,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6027,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 133800.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Pine_Heath_01.hmsh|3;Models/FalwynRing/Heide/Pine_Heath_02.hmsh|4;Models/FalwynRing/Heide/Pine_Heath_04.hmsh|3"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6028,
+      "type": "DensityFilter",
+      "comment": "Lower ones on the side of the wind",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 133800.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.53
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 0.5999
+        }
+      }
+    },
+    {
+      "id": 6029,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 133800.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 6.4
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6030,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 134000.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 32.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6031,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 134000.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.12,
+            1.12,
+            1.12
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -26.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 26.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -3.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 3.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -3.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 3.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.15,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.15,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6032,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134000.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Pine_Heath_03.hmsh|4;Models/FalwynRing/Heide/Pine_Heath_01.hmsh|1;Models/FalwynRing/Heide/Pine_Dwarf_01.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6033,
+      "type": "SampleArea",
+      "comment": "Small ones round the groups",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 134000.0,
+      "settings": {
+        "cellSize": {
+          "type": "float",
+          "value": 2.4
+        },
+        "minSpacing": {
+          "type": "float",
+          "value": 1.6
+        },
+        "jitter": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6034,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 134000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 3.4
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6035,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6036,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 134000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.8
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6037,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 134000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 4.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6038,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 134000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6039,
+      "type": "DensityNoise",
+      "comment": "The same groups",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 134200.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.034
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6040,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 134200.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.47
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 0.58
+        }
+      }
+    },
+    {
+      "id": 6041,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134200.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 7.0
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6042,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 134200.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 34.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6043,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 134200.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.25,
+            1.25,
+            1.25
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -26.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 26.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.08,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.08,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6044,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134200.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Pine_Dwarf_01.hmsh|2;Models/FalwynRing/Heide/Pine_Dwarf_02.hmsh|4;Models/FalwynRing/Heide/Pine_Young_01.hmsh|3;Models/FalwynRing/Heide/Pine_Young_02.hmsh|3"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6045,
+      "type": "DensityNoise",
+      "comment": "Junipers, three or four together",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 134200.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.047
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6046,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 134200.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.69
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6047,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 134200.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 4.2
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6048,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 134400.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 34.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6049,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 134400.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.2,
+            1.2,
+            1.2
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -30.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 30.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -2.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 2.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -2.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 2.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.05,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.05,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6050,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134400.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Juniper_01.hmsh|3;Models/FalwynRing/Heide/Juniper_02.hmsh|4;Models/FalwynRing/Heide/Juniper_Group_01.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6051,
+      "type": "SampleArea",
+      "comment": "Under the pines",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 134400.0,
+      "settings": {
+        "cellSize": {
+          "type": "float",
+          "value": 1.5
+        },
+        "minSpacing": {
+          "type": "float",
+          "value": 0.9
+        },
+        "jitter": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6052,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 134400.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 2.4
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6053,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134400.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6054,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 134400.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.5
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6055,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 134400.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 3.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6056,
+      "type": "DensityNoise",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 134400.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.05
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6057,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 134600.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.62
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6058,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 134600.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.7
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6059,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134600.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 40.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6060,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 134600.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "alignToTerrain"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.2,
+            1.2,
+            1.2
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -180.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 180.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6061,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 134600.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Scrub_01.hmsh|2;Models/FalwynRing/Heide/Scrub_02.hmsh|3"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6062,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134600.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.55
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 0.6199
+        }
+      }
+    },
+    {
+      "id": 6063,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 134600.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.2
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6064,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 134600.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 42.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6065,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 134600.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "alignToTerrain"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -180.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 180.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.02,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.02,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6066,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 134800.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Heath_02.hmsh|3;Models/FalwynRing/Heide/Heath_04.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6067,
+      "type": "SampleArea",
+      "comment": "Heather",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 134800.0,
+      "settings": {
+        "cellSize": {
+          "type": "float",
+          "value": 1.02
+        },
+        "minSpacing": {
+          "type": "float",
+          "value": 0.66
+        },
+        "jitter": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6068,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134800.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 3.6
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6069,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 134800.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6070,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 134800.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.3
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6071,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134800.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 3.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6072,
+      "type": "DensityNoise",
+      "comment": "Carpets of heather",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 134800.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.03
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6073,
+      "type": "DensityFilter",
+      "comment": "Closed carpet",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 134800.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.5
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6074,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 134800.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.12
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6075,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 135000.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 33.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6076,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 135000.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "alignToTerrain"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.85,
+            0.85,
+            0.85
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.35,
+            1.35,
+            1.35
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -180.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 180.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -3.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 3.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -3.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 3.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.05,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.05,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6077,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 135000.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Heath_01.hmsh|5;Models/FalwynRing/Heide/Heath_03.hmsh|2;Models/FalwynRing/Heide/Heath_04.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6078,
+      "type": "DensityFilter",
+      "comment": "It thins out at its edge",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 135000.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.455
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 0.4999
+        }
+      }
+    },
+    {
+      "id": 6079,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 135000.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.5
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6080,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 135000.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 24.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6081,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 135000.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "alignToTerrain"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.2,
+            1.2,
+            1.2
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -180.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 180.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.04,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.04,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6082,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 135000.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Heath_02.hmsh|4;Models/FalwynRing/Heide/Heath_04.hmsh|3"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6083,
+      "type": "DensityFilter",
+      "comment": "Gold grass beside it",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 135000.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.36
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 0.4549
+        }
+      }
+    },
+    {
+      "id": 6084,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 135200.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.35
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6085,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 135200.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 40.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6086,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 135200.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.15,
+            1.15,
+            1.15
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -40.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 40.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6087,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 135200.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Gold_01.hmsh|3;Models/FalwynRing/Heide/Gold_02.hmsh|3;Models/FalwynRing/Heide/Gold_03.hmsh|2;Models/FalwynRing/Heide/Gold_04.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6088,
+      "type": "SampleArea",
+      "comment": "Gold grass",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 135200.0,
+      "settings": {
+        "cellSize": {
+          "type": "float",
+          "value": 1.1
+        },
+        "minSpacing": {
+          "type": "float",
+          "value": 0.7
+        },
+        "jitter": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6089,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 135200.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 3.6
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6090,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 135200.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6091,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 135200.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.3
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6092,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 135200.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 3.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6093,
+      "type": "DensityNoise",
+      "comment": "Waves of gold grass",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 135400.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.042
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6094,
+      "type": "DensityFilter",
+      "comment": "Tall waves",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 135400.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.555
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6095,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 135400.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.05
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6096,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 135400.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 42.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6097,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 135400.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.18,
+            1.18,
+            1.18
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -40.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 40.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6098,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 135400.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Gold_01.hmsh|4;Models/FalwynRing/Heide/Gold_04.hmsh|4;Models/FalwynRing/Heide/Gold_03.hmsh|3"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6099,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 135400.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.5
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 0.5549
+        }
+      }
+    },
+    {
+      "id": 6100,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 135400.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.5
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6101,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 135400.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 42.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6102,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 135600.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.15,
+            1.15,
+            1.15
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -40.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 40.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -5.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 5.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -5.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 5.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.03,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6103,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 135600.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Gold_02.hmsh|5;Models/FalwynRing/Heide/Gold_01.hmsh|1"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6104,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 135600.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "id": 6105,
+      "type": "DensityNoise",
+      "comment": "Small islands of heather",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 135600.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.085
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6106,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 135600.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.7
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6107,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 135600.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.15
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6108,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 135600.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 34.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6109,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 135600.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "alignToTerrain"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.15,
+            1.15,
+            1.15
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -180.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 180.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.04,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.04,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6110,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 135600.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Heath_02.hmsh|3;Models/FalwynRing/Heide/Heath_04.hmsh|3;Models/FalwynRing/Heide/Heath_01.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6111,
+      "type": "DensityNoise",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 135800.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.11
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6112,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 135800.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.785
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6113,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 135800.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 9.0
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6114,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 135800.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 34.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6115,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 135800.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "upright"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.75,
+            0.75,
+            0.75
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -30.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 30.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -3.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 3.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -3.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 3.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.05,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.05,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6116,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 135800.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Juniper_02.hmsh|3;Models/FalwynRing/Heide/Juniper_01.hmsh|1;Models/FalwynRing/Heide/Pine_Dwarf_02.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "id": 6117,
+      "type": "SampleArea",
+      "comment": "Where the wind does not reach",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 135800.0,
+      "settings": {
+        "cellSize": {
+          "type": "float",
+          "value": 1.2
+        },
+        "minSpacing": {
+          "type": "float",
+          "value": 0.8
+        },
+        "jitter": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6118,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 135800.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 4.6
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6119,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 2080.0,
+      "editorY": 135800.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6120,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 0.0,
+      "editorY": 136000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 0.3
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6121,
+      "type": "Difference",
+      "comment": "",
+      "debug": false,
+      "editorX": 260.0,
+      "editorY": 136000.0,
+      "settings": {
+        "distance": {
+          "type": "float",
+          "value": 2.0
+        },
+        "clearanceAttribute": {
+          "type": "string",
+          "value": ""
+        }
+      }
+    },
+    {
+      "id": 6122,
+      "type": "DensityNoise",
+      "comment": "",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 136000.0,
+      "settings": {
+        "frequency": {
+          "type": "float",
+          "value": 0.05
+        },
+        "octaves": {
+          "type": "int",
+          "value": 2
+        },
+        "persistence": {
+          "type": "float",
+          "value": 0.5
+        },
+        "amount": {
+          "type": "float",
+          "value": 1.0
+        },
+        "mode": {
+          "type": "string",
+          "value": "set"
+        }
+      }
+    },
+    {
+      "id": 6123,
+      "type": "DensityFilter",
+      "comment": "",
+      "debug": false,
+      "editorX": 780.0,
+      "editorY": 136000.0,
+      "settings": {
+        "minDensity": {
+          "type": "float",
+          "value": 0.72
+        },
+        "maxDensity": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 6124,
+      "type": "SelfPrune",
+      "comment": "",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 136000.0,
+      "settings": {
+        "minSpacing": {
+          "type": "float",
+          "value": 1.2
+        },
+        "priority": {
+          "type": "string",
+          "value": "seed"
+        }
+      }
+    },
+    {
+      "id": 6125,
+      "type": "FilterByTerrain",
+      "comment": "",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 136000.0,
+      "settings": {
+        "minSlope": {
+          "type": "float",
+          "value": 0.0
+        },
+        "maxSlope": {
+          "type": "float",
+          "value": 30.0
+        },
+        "excludeUnderWater": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": 6126,
+      "type": "TransformPoints",
+      "comment": "",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 136000.0,
+      "settings": {
+        "orientation": {
+          "type": "string",
+          "value": "alignToTerrain"
+        },
+        "scaleMin": {
+          "type": "vector3",
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        },
+        "scaleMax": {
+          "type": "vector3",
+          "value": [
+            1.1,
+            1.1,
+            1.1
+          ]
+        },
+        "uniformScale": {
+          "type": "bool",
+          "value": true
+        },
+        "yawMin": {
+          "type": "float",
+          "value": -180.0
+        },
+        "yawMax": {
+          "type": "float",
+          "value": 180.0
+        },
+        "pitchMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "pitchMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "rollMin": {
+          "type": "float",
+          "value": -4.0
+        },
+        "rollMax": {
+          "type": "float",
+          "value": 4.0
+        },
+        "toGround": {
+          "type": "bool",
+          "value": true
+        },
+        "offsetMin": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.02,
+            0.0
+          ]
+        },
+        "offsetMax": {
+          "type": "vector3",
+          "value": [
+            0.0,
+            -0.02,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "id": 6127,
+      "type": "SpawnMeshes",
+      "comment": "",
+      "debug": false,
+      "editorX": 1820.0,
+      "editorY": 136000.0,
+      "settings": {
+        "meshes": {
+          "type": "string",
+          "value": "Models/FalwynRing/Heide/Heath_02.hmsh|3;Models/FalwynRing/Heide/Heath_04.hmsh|2"
+        },
+        "kind": {
+          "type": "string",
+          "value": "Foliage"
+        },
+        "collides": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
       "id": 20808,
       "type": "DistanceTo",
       "comment": "All trees that rank before",
@@ -38508,6 +41748,251 @@
       "debug": false,
       "editorX": 1040.0,
       "editorY": 132900.0,
+      "settings": {
+        "attribute": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "op": {
+          "type": "string",
+          "value": ">="
+        },
+        "value": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 43958,
+      "type": "FilterByTag",
+      "comment": "These and the ones before",
+      "debug": false,
+      "editorX": 1040.0,
+      "editorY": 132950.0,
+      "settings": {}
+    },
+    {
+      "id": 44108,
+      "type": "DistanceTo",
+      "comment": "All trees that rank before",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 133650.0,
+      "settings": {
+        "attributeName": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "maxDistance": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "id": 44109,
+      "type": "FilterByAttribute",
+      "comment": "No two trees on one spot",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 133700.0,
+      "settings": {
+        "attribute": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "op": {
+          "type": "string",
+          "value": ">="
+        },
+        "value": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 44110,
+      "type": "FilterByTag",
+      "comment": "These and the ones before",
+      "debug": false,
+      "editorX": 1560.0,
+      "editorY": 133750.0,
+      "settings": {}
+    },
+    {
+      "id": 44128,
+      "type": "DistanceTo",
+      "comment": "All trees that rank before",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 133850.0,
+      "settings": {
+        "attributeName": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "maxDistance": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "id": 44129,
+      "type": "FilterByAttribute",
+      "comment": "No two trees on one spot",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 133900.0,
+      "settings": {
+        "attribute": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "op": {
+          "type": "string",
+          "value": ">="
+        },
+        "value": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 44130,
+      "type": "FilterByTag",
+      "comment": "These and the ones before",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 133950.0,
+      "settings": {}
+    },
+    {
+      "id": 44176,
+      "type": "DistanceTo",
+      "comment": "All trees that rank before",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134050.0,
+      "settings": {
+        "attributeName": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "maxDistance": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "id": 44177,
+      "type": "FilterByAttribute",
+      "comment": "No two trees on one spot",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134100.0,
+      "settings": {
+        "attribute": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "op": {
+          "type": "string",
+          "value": ">="
+        },
+        "value": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 44178,
+      "type": "FilterByTag",
+      "comment": "These and the ones before",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 134150.0,
+      "settings": {}
+    },
+    {
+      "id": 44200,
+      "type": "DistanceTo",
+      "comment": "All trees that rank before",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134250.0,
+      "settings": {
+        "attributeName": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "maxDistance": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "id": 44201,
+      "type": "FilterByAttribute",
+      "comment": "No two trees on one spot",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134300.0,
+      "settings": {
+        "attribute": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "op": {
+          "type": "string",
+          "value": ">="
+        },
+        "value": {
+          "type": "float",
+          "value": 1.0
+        }
+      }
+    },
+    {
+      "id": 44202,
+      "type": "FilterByTag",
+      "comment": "These and the ones before",
+      "debug": false,
+      "editorX": 520.0,
+      "editorY": 134350.0,
+      "settings": {}
+    },
+    {
+      "id": 44464,
+      "type": "DistanceTo",
+      "comment": "All trees that rank before",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 135650.0,
+      "settings": {
+        "attributeName": {
+          "type": "string",
+          "value": "toTree"
+        },
+        "maxDistance": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "id": 44465,
+      "type": "FilterByAttribute",
+      "comment": "No two trees on one spot",
+      "debug": false,
+      "editorX": 1300.0,
+      "editorY": 135700.0,
       "settings": {
         "attribute": {
           "type": "string",
@@ -47646,6 +51131,870 @@
       "toPin": "In"
     },
     {
+      "fromNode": 6012,
+      "fromPin": "Out",
+      "toNode": 6016,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6016,
+      "fromPin": "Out",
+      "toNode": 6017,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6006,
+      "fromPin": "Out",
+      "toNode": 6017,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6007,
+      "fromPin": "Out",
+      "toNode": 6017,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6017,
+      "fromPin": "Out",
+      "toNode": 6018,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6008,
+      "fromPin": "Out",
+      "toNode": 6018,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6018,
+      "fromPin": "Out",
+      "toNode": 6019,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6009,
+      "fromPin": "Out",
+      "toNode": 6019,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6019,
+      "fromPin": "Out",
+      "toNode": 6020,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6010,
+      "fromPin": "Out",
+      "toNode": 6020,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6020,
+      "fromPin": "Out",
+      "toNode": 6021,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6011,
+      "fromPin": "Out",
+      "toNode": 6021,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6021,
+      "fromPin": "Out",
+      "toNode": 6022,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6022,
+      "fromPin": "Out",
+      "toNode": 6023,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6023,
+      "fromPin": "Out",
+      "toNode": 6024,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6024,
+      "fromPin": "Out",
+      "toNode": 6025,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6025,
+      "fromPin": "Out",
+      "toNode": 6026,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44109,
+      "fromPin": "Out",
+      "toNode": 6027,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6022,
+      "fromPin": "Out",
+      "toNode": 6028,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6028,
+      "fromPin": "Out",
+      "toNode": 6029,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6029,
+      "fromPin": "Out",
+      "toNode": 6030,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6030,
+      "fromPin": "Out",
+      "toNode": 6031,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44129,
+      "fromPin": "Out",
+      "toNode": 6032,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6012,
+      "fromPin": "Out",
+      "toNode": 6033,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6033,
+      "fromPin": "Out",
+      "toNode": 6034,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6006,
+      "fromPin": "Out",
+      "toNode": 6034,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6007,
+      "fromPin": "Out",
+      "toNode": 6034,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6034,
+      "fromPin": "Out",
+      "toNode": 6035,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6008,
+      "fromPin": "Out",
+      "toNode": 6035,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6035,
+      "fromPin": "Out",
+      "toNode": 6036,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6009,
+      "fromPin": "Out",
+      "toNode": 6036,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6036,
+      "fromPin": "Out",
+      "toNode": 6037,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6010,
+      "fromPin": "Out",
+      "toNode": 6037,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6037,
+      "fromPin": "Out",
+      "toNode": 6038,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6011,
+      "fromPin": "Out",
+      "toNode": 6038,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6038,
+      "fromPin": "Out",
+      "toNode": 6039,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6039,
+      "fromPin": "Out",
+      "toNode": 6040,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6040,
+      "fromPin": "Out",
+      "toNode": 6041,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6041,
+      "fromPin": "Out",
+      "toNode": 6042,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6042,
+      "fromPin": "Out",
+      "toNode": 6043,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44177,
+      "fromPin": "Out",
+      "toNode": 6044,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6038,
+      "fromPin": "Out",
+      "toNode": 6045,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6045,
+      "fromPin": "Out",
+      "toNode": 6046,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6046,
+      "fromPin": "Out",
+      "toNode": 6047,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6047,
+      "fromPin": "Out",
+      "toNode": 6048,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6048,
+      "fromPin": "Out",
+      "toNode": 6049,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44201,
+      "fromPin": "Out",
+      "toNode": 6050,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6012,
+      "fromPin": "Out",
+      "toNode": 6051,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6051,
+      "fromPin": "Out",
+      "toNode": 6052,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6006,
+      "fromPin": "Out",
+      "toNode": 6052,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6007,
+      "fromPin": "Out",
+      "toNode": 6052,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6052,
+      "fromPin": "Out",
+      "toNode": 6053,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6008,
+      "fromPin": "Out",
+      "toNode": 6053,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6053,
+      "fromPin": "Out",
+      "toNode": 6054,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6009,
+      "fromPin": "Out",
+      "toNode": 6054,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6054,
+      "fromPin": "Out",
+      "toNode": 6055,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6010,
+      "fromPin": "Out",
+      "toNode": 6055,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6055,
+      "fromPin": "Out",
+      "toNode": 6056,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6056,
+      "fromPin": "Out",
+      "toNode": 6057,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6057,
+      "fromPin": "Out",
+      "toNode": 6058,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6058,
+      "fromPin": "Out",
+      "toNode": 6059,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6059,
+      "fromPin": "Out",
+      "toNode": 6060,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6060,
+      "fromPin": "Out",
+      "toNode": 6061,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6056,
+      "fromPin": "Out",
+      "toNode": 6062,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6062,
+      "fromPin": "Out",
+      "toNode": 6063,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6063,
+      "fromPin": "Out",
+      "toNode": 6064,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6064,
+      "fromPin": "Out",
+      "toNode": 6065,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6065,
+      "fromPin": "Out",
+      "toNode": 6066,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6013,
+      "fromPin": "Out",
+      "toNode": 6067,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6067,
+      "fromPin": "Out",
+      "toNode": 6068,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6006,
+      "fromPin": "Out",
+      "toNode": 6068,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6007,
+      "fromPin": "Out",
+      "toNode": 6068,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6068,
+      "fromPin": "Out",
+      "toNode": 6069,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6008,
+      "fromPin": "Out",
+      "toNode": 6069,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6069,
+      "fromPin": "Out",
+      "toNode": 6070,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6009,
+      "fromPin": "Out",
+      "toNode": 6070,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6070,
+      "fromPin": "Out",
+      "toNode": 6071,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6010,
+      "fromPin": "Out",
+      "toNode": 6071,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6071,
+      "fromPin": "Out",
+      "toNode": 6072,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6072,
+      "fromPin": "Out",
+      "toNode": 6073,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6073,
+      "fromPin": "Out",
+      "toNode": 6074,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6074,
+      "fromPin": "Out",
+      "toNode": 6075,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6075,
+      "fromPin": "Out",
+      "toNode": 6076,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6076,
+      "fromPin": "Out",
+      "toNode": 6077,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6072,
+      "fromPin": "Out",
+      "toNode": 6078,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6078,
+      "fromPin": "Out",
+      "toNode": 6079,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6079,
+      "fromPin": "Out",
+      "toNode": 6080,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6080,
+      "fromPin": "Out",
+      "toNode": 6081,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6081,
+      "fromPin": "Out",
+      "toNode": 6082,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6072,
+      "fromPin": "Out",
+      "toNode": 6083,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6083,
+      "fromPin": "Out",
+      "toNode": 6084,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6084,
+      "fromPin": "Out",
+      "toNode": 6085,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6085,
+      "fromPin": "Out",
+      "toNode": 6086,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6086,
+      "fromPin": "Out",
+      "toNode": 6087,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6014,
+      "fromPin": "Out",
+      "toNode": 6088,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6088,
+      "fromPin": "Out",
+      "toNode": 6089,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6006,
+      "fromPin": "Out",
+      "toNode": 6089,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6007,
+      "fromPin": "Out",
+      "toNode": 6089,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6089,
+      "fromPin": "Out",
+      "toNode": 6090,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6008,
+      "fromPin": "Out",
+      "toNode": 6090,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6090,
+      "fromPin": "Out",
+      "toNode": 6091,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6009,
+      "fromPin": "Out",
+      "toNode": 6091,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6091,
+      "fromPin": "Out",
+      "toNode": 6092,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6010,
+      "fromPin": "Out",
+      "toNode": 6092,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6092,
+      "fromPin": "Out",
+      "toNode": 6093,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6093,
+      "fromPin": "Out",
+      "toNode": 6094,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6094,
+      "fromPin": "Out",
+      "toNode": 6095,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6095,
+      "fromPin": "Out",
+      "toNode": 6096,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6096,
+      "fromPin": "Out",
+      "toNode": 6097,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6097,
+      "fromPin": "Out",
+      "toNode": 6098,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6093,
+      "fromPin": "Out",
+      "toNode": 6099,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6099,
+      "fromPin": "Out",
+      "toNode": 6100,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6100,
+      "fromPin": "Out",
+      "toNode": 6101,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6101,
+      "fromPin": "Out",
+      "toNode": 6102,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6102,
+      "fromPin": "Out",
+      "toNode": 6103,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6093,
+      "fromPin": "Out",
+      "toNode": 6104,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6104,
+      "fromPin": "Out",
+      "toNode": 6105,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6105,
+      "fromPin": "Out",
+      "toNode": 6106,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6106,
+      "fromPin": "Out",
+      "toNode": 6107,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6107,
+      "fromPin": "Out",
+      "toNode": 6108,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6108,
+      "fromPin": "Out",
+      "toNode": 6109,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6109,
+      "fromPin": "Out",
+      "toNode": 6110,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6093,
+      "fromPin": "Out",
+      "toNode": 6111,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6111,
+      "fromPin": "Out",
+      "toNode": 6112,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6112,
+      "fromPin": "Out",
+      "toNode": 6113,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6113,
+      "fromPin": "Out",
+      "toNode": 6114,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6114,
+      "fromPin": "Out",
+      "toNode": 6115,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44465,
+      "fromPin": "Out",
+      "toNode": 6116,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6015,
+      "fromPin": "Out",
+      "toNode": 6117,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6117,
+      "fromPin": "Out",
+      "toNode": 6118,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6006,
+      "fromPin": "Out",
+      "toNode": 6118,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6007,
+      "fromPin": "Out",
+      "toNode": 6118,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6118,
+      "fromPin": "Out",
+      "toNode": 6119,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6008,
+      "fromPin": "Out",
+      "toNode": 6119,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6119,
+      "fromPin": "Out",
+      "toNode": 6120,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6009,
+      "fromPin": "Out",
+      "toNode": 6120,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6120,
+      "fromPin": "Out",
+      "toNode": 6121,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6010,
+      "fromPin": "Out",
+      "toNode": 6121,
+      "toPin": "Subtract"
+    },
+    {
+      "fromNode": 6121,
+      "fromPin": "Out",
+      "toNode": 6122,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6122,
+      "fromPin": "Out",
+      "toNode": 6123,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6123,
+      "fromPin": "Out",
+      "toNode": 6124,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6124,
+      "fromPin": "Out",
+      "toNode": 6125,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6125,
+      "fromPin": "Out",
+      "toNode": 6126,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6126,
+      "fromPin": "Out",
+      "toNode": 6127,
+      "toPin": "In"
+    },
+    {
       "fromNode": 201,
       "fromPin": "Out",
       "toNode": 20808,
@@ -49131,6 +53480,156 @@
       "fromNode": 43956,
       "fromPin": "Out",
       "toNode": 43957,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43350,
+      "fromPin": "Out",
+      "toNode": 43958,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43957,
+      "fromPin": "Out",
+      "toNode": 43958,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6026,
+      "fromPin": "Out",
+      "toNode": 44108,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43958,
+      "fromPin": "Out",
+      "toNode": 44108,
+      "toPin": "Target"
+    },
+    {
+      "fromNode": 44108,
+      "fromPin": "Out",
+      "toNode": 44109,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 43958,
+      "fromPin": "Out",
+      "toNode": 44110,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44109,
+      "fromPin": "Out",
+      "toNode": 44110,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6031,
+      "fromPin": "Out",
+      "toNode": 44128,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44110,
+      "fromPin": "Out",
+      "toNode": 44128,
+      "toPin": "Target"
+    },
+    {
+      "fromNode": 44128,
+      "fromPin": "Out",
+      "toNode": 44129,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44110,
+      "fromPin": "Out",
+      "toNode": 44130,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44129,
+      "fromPin": "Out",
+      "toNode": 44130,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6043,
+      "fromPin": "Out",
+      "toNode": 44176,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44130,
+      "fromPin": "Out",
+      "toNode": 44176,
+      "toPin": "Target"
+    },
+    {
+      "fromNode": 44176,
+      "fromPin": "Out",
+      "toNode": 44177,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44130,
+      "fromPin": "Out",
+      "toNode": 44178,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44177,
+      "fromPin": "Out",
+      "toNode": 44178,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6049,
+      "fromPin": "Out",
+      "toNode": 44200,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44178,
+      "fromPin": "Out",
+      "toNode": 44200,
+      "toPin": "Target"
+    },
+    {
+      "fromNode": 44200,
+      "fromPin": "Out",
+      "toNode": 44201,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44178,
+      "fromPin": "Out",
+      "toNode": 44202,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44201,
+      "fromPin": "Out",
+      "toNode": 44202,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 6115,
+      "fromPin": "Out",
+      "toNode": 44464,
+      "toPin": "In"
+    },
+    {
+      "fromNode": 44202,
+      "fromPin": "Out",
+      "toNode": 44464,
+      "toPin": "Target"
+    },
+    {
+      "fromNode": 44464,
+      "fromPin": "Out",
+      "toNode": 44465,
       "toPin": "In"
     }
   ],
