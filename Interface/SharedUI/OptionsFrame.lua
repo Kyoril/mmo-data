@@ -274,8 +274,9 @@ OPTIONS_CATEGORIES = {
 				type = "toggleslider",
 				labelKey = "OPTIONS_TARGET_FPS",
 				tooltipKey = "OPTIONS_TT_TARGET_FPS",
+				-- Not every platform measures what this needs, so the client says whether it is on by default.
 				enableCvar = "gxTargetFpsEnabled",
-				enableDefault = "0",
+				enableDefault = GetGraphicsHardwareInfo().dynamicResolution and "1" or "0",
 				cvar = "gxTargetFps",
 				defaultValue = "60",
 				min = 20,
