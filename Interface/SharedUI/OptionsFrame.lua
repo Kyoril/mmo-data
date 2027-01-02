@@ -774,6 +774,39 @@ OPTIONS_CATEGORIES = {
 				defaultValue = "1",
 			},
 
+			{ type = "header", labelKey = "OPTIONS_HEADER_PERFORMANCE" },
+			{
+				type = "toggle",
+				labelKey = "OPTIONS_PERFORMANCE_DISPLAY",
+				tooltipKey = "OPTIONS_TT_PERFORMANCE_DISPLAY",
+				cvar = "PerformanceDisplay",
+				defaultValue = "0",
+			},
+			{
+				type = "toggle",
+				labelKey = "OPTIONS_PERFORMANCE_FPS",
+				tooltipKey = "OPTIONS_TT_PERFORMANCE_FPS",
+				cvar = "PerformanceShowFps",
+				defaultValue = "1",
+				dependsOn = "PerformanceDisplay",
+			},
+			{
+				type = "toggle",
+				labelKey = "OPTIONS_PERFORMANCE_LATENCY",
+				tooltipKey = "OPTIONS_TT_PERFORMANCE_LATENCY",
+				cvar = "PerformanceShowLatency",
+				defaultValue = "1",
+				dependsOn = "PerformanceDisplay",
+			},
+			{
+				type = "toggle",
+				labelKey = "OPTIONS_PERFORMANCE_TRAFFIC",
+				tooltipKey = "OPTIONS_TT_PERFORMANCE_TRAFFIC",
+				cvar = "PerformanceShowTraffic",
+				defaultValue = "1",
+				dependsOn = "PerformanceDisplay",
+			},
+
 			{ type = "header", labelKey = "OPTIONS_HEADER_NAMEPLATES" },
 			{
 				type = "toggle",
