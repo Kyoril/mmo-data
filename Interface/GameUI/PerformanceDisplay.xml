@@ -1,0 +1,105 @@
+<?xml version="1.0" ?>
+<UiLayout xmlns="http://www.w3schools.com/Ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.w3schools.com/Ui.xsd file:///F:/mmo/data/client/Interface/Ui.xsd">
+	<Script file="PerformanceDisplay.lua" />
+
+	<!-- A picture coloured by its property. The colour only follows the property in frames that inherit it. -->
+	<Frame name="PerformanceDisplayGlyphTemplate" renderer="DefaultRenderer">
+		<Property name="Clickable" value="false" />
+		<Property name="MousePassThrough" value="true" />
+		<Property name="GlyphImage" />
+		<Property name="GlyphTint" value="FFE8E2D2" />
+		<Visual>
+			<ImagerySection name="Glyph">
+				<ImageComponent tint="$GlyphTint"><PropertyValue property="GlyphImage" /></ImageComponent>
+			</ImagerySection>
+			<StateImagery name="Enabled"><Layer><Section section="Glyph" /></Layer></StateImagery>
+		</Visual>
+	</Frame>
+
+	<Frame name="PerformanceDisplayTextTemplate" inherits="TextSmall">
+		<Property name="Font" value="CombatHudTextFont" />
+		<Property name="HorzAlign" value="RIGHT" />
+		<Property name="VertAlign" value="CENTER" />
+		<Property name="TextColor" value="FFE8E2D2" />
+		<Property name="Clickable" value="false" />
+		<Property name="MousePassThrough" value="true" />
+	</Frame>
+
+	<!-- Frame rate, latency and traffic in the lower right corner. The dot stays in its place, the texts
+	     grow to the left. The script sets the widths, so that only what is seen reacts to the mouse. -->
+	<Frame name="PerformanceDisplayFrame" parent="GameParent" renderer="DefaultRenderer">
+		<Property name="Visible" value="false" />
+		<Area>
+			<Size><AbsDimension x="30" y="28" /></Size>
+			<Anchor point="RIGHT" offset="-16" />
+			<Anchor point="BOTTOM" offset="-6" />
+		</Area>
+		<Frame name="PerformanceDisplayDot" inherits="PerformanceDisplayGlyphTemplate">
+			<Property name="GlyphImage" value="Interface/GameUI/round_mask_result.htex" />
+			<Area>
+				<Size><AbsDimension x="16" y="16" /></Size>
+				<Anchor point="RIGHT" offset="-4" />
+				<Anchor point="V_CENTER" />
+			</Area>
+		</Frame>
+		<Frame name="PerformanceDisplaySent" inherits="PerformanceDisplayTextTemplate">
+			<Area>
+				<Size><AbsDimension x="10" y="28" /></Size>
+				<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="PerformanceDisplayDot" offset="-10" />
+				<Anchor point="V_CENTER" />
+			</Area>
+		</Frame>
+		<Frame name="PerformanceDisplaySentArrow" inherits="PerformanceDisplayGlyphTemplate">
+			<Property name="GlyphImage" value="Interface/GlueUI/Art/ChevronUp.htex" />
+			<Area>
+				<Size><AbsDimension x="26" y="26" /></Size>
+				<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="PerformanceDisplaySent" offset="-4" />
+				<Anchor point="V_CENTER" />
+			</Area>
+		</Frame>
+		<Frame name="PerformanceDisplayReceived" inherits="PerformanceDisplayTextTemplate">
+			<Area>
+				<Size><AbsDimension x="10" y="28" /></Size>
+				<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="PerformanceDisplaySentArrow" offset="-12" />
+				<Anchor point="V_CENTER" />
+			</Area>
+		</Frame>
+		<Frame name="PerformanceDisplayReceivedArrow" inherits="PerformanceDisplayGlyphTemplate">
+			<Property name="GlyphImage" value="Interface/GlueUI/Art/ChevronDown.htex" />
+			<Area>
+				<Size><AbsDimension x="26" y="26" /></Size>
+				<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="PerformanceDisplayReceived" offset="-4" />
+				<Anchor point="V_CENTER" />
+			</Area>
+		</Frame>
+		<Frame name="PerformanceDisplayText" inherits="PerformanceDisplayTextTemplate">
+			<Area>
+				<Size><AbsDimension x="10" y="28" /></Size>
+				<Anchor point="RIGHT" relativePoint="LEFT" relativeTo="PerformanceDisplayDot" offset="-10" />
+				<Anchor point="V_CENTER" />
+			</Area>
+		</Frame>
+		<Scripts>
+			<OnLoad>
+				return function(this)
+					PerformanceDisplay_UpdateSettings();
+				end
+			</OnLoad>
+			<OnUpdate>
+				return function(this, elapsed)
+					PerformanceDisplay_OnUpdate(this, elapsed);
+				end
+			</OnUpdate>
+			<OnEnter>
+				return function(this)
+					PerformanceDisplay_OnEnter(this);
+				end
+			</OnEnter>
+			<OnLeave>
+				return function(this)
+					PerformanceDisplay_OnLeave(this);
+				end
+			</OnLeave>
+		</Scripts>
+	</Frame>
+</UiLayout>

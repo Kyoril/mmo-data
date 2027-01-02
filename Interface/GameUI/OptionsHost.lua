@@ -9,6 +9,10 @@ local TOOLTIP_WIDTH = 760;
 local APPLY_CVAR = {
 	ShowActionBar2 = function() ActionBar_UpdateSecondBarVisibility(); end,
 	ActionBarShowCost = function() ActionBar_UpdateButtons(); end,
+	PerformanceDisplay = function() PerformanceDisplay_UpdateSettings(); end,
+	PerformanceShowFps = function() PerformanceDisplay_UpdateSettings(); end,
+	PerformanceShowLatency = function() PerformanceDisplay_UpdateSettings(); end,
+	PerformanceShowTraffic = function() PerformanceDisplay_UpdateSettings(); end,
 };
 
 OptionsHost.Show = function(frame)
